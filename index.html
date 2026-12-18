@@ -1,6 +1,2678 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
+<head><!DOCTYPE html>
+<html lang="zh-Hant">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>東京電車咖啡地圖</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FAF7F2;
+      color: #2C1E16;
+    }
+    #map {
+      width: 100%;
+      height: 460px;
+      border-radius: 1rem;
+      z-index: 1;
+    }
+    @media (min-width: 1024px) {
+      #map {
+        height: 650px;
+      }
+    }
+    .leaflet-popup-content-wrapper {
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(44, 30, 22, 0.16);
+      border: 1px solid #EDE4D8;
+      padding: 2px;
+    }
+    .leaflet-popup-content {
+      margin: 12px 14px;
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      color: #2C1E16;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #D8C9B8;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Landing Page (首頁) -->
+  <section id="landing-page" class="min-h-screen flex flex-col justify-between bg-[#FAF7F2] px-6 py-10 relative overflow-hidden">
+    <div class="pointer-events-none absolute -top-32 -right-32 w-96 h-96 rounded-full bg-[#C87D4B]/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-32 -left-32 w-96 h-96 rounded-full bg-[#2C1E16]/5 blur-3xl"></div>
+
+    <div class="max-w-2xl w-full mx-auto flex-1 flex flex-col items-center justify-center text-center relative z-10 py-10">
+      <div class="w-16 h-16 rounded-2xl bg-[#2C1E16] text-[#FAF7F2] flex items-center justify-center text-3xl shadow-md mb-6 border border-[#C87D4B]/40">
+        ☕
+      </div>
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E2D6C8] text-[11px] font-semibold tracking-widest uppercase text-[#8C7565] mb-5 shadow-sm">
+        <span>Tokyo Rail Coffee Map</span>
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-[#2C1E16] leading-tight mb-6">
+        東京電車咖啡地圖
+      </h1>
+      <p class="text-base sm:text-lg text-[#5C4538] leading-relaxed max-w-xl mb-8 font-medium">
+        旅居東京一年，想要留下些什麼，<br class="hidden sm:inline" />
+        於是「每天認真地喝咖啡」成了我生活的一部分。
+      </p>
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EFE6DA] text-[#5C4538] text-xs font-semibold mb-9">
+        <span id="landing-stats">75 間咖啡店 · 44 座車站</span>
+      </div>
+      <button id="btn-enter-map" type="button"
+              class="px-8 py-3.5 rounded-2xl bg-[#C87D4B] hover:bg-[#B56B3A] active:scale-[0.98] text-white text-sm sm:text-base font-bold tracking-wide shadow-lg hover:shadow-xl transition cursor-pointer">
+        進入地圖探索 →
+      </button>
+    </div>
+
+    <footer class="max-w-2xl w-full mx-auto text-center pt-6 border-t border-[#E2D6C8]/70 relative z-10">
+      <p class="text-xs text-[#8C7565]">
+        記錄與整理 · Threads：
+        <a href="https://www.threads.com/@orlando071233" target="_blank" rel="noopener noreferrer"
+           class="font-semibold text-[#5C4538] hover:text-[#C87D4B] underline decoration-[#C87D4B]/60 underline-offset-2 transition">
+          @orlando071233
+        </a>
+      </p>
+    </footer>
+  </section>
+
+  <!-- Main App Shell -->
+  <div id="app-shell" class="hidden min-h-screen flex-col">
+
+  <!-- Header -->
+  <header class="bg-[#2C1E16] text-[#FAF7F2] border-b border-[#443025] sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <button id="btn-back-home" type="button" class="flex items-center gap-3 text-left group cursor-pointer" title="返回首頁">
+        <div class="w-10 h-10 rounded-xl bg-[#C87D4B] flex items-center justify-center text-xl shadow-sm shrink-0 group-hover:bg-[#B56B3A] transition">
+          ☕
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight leading-snug group-hover:text-white">
+            東京電車咖啡地圖
+          </h1>
+          <div class="flex items-center gap-2 text-xs text-[#E3D5C5]">
+            <span id="header-stats">75 間咖啡店 · 44 座車站</span>
+          </div>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <div class="inline-flex rounded-lg bg-[#3E2B20] p-0.5 border border-[#543B2D]">
+          <button id="btn-view-map" type="button"
+                  class="px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition cursor-pointer bg-[#C87D4B] text-white shadow-sm">
+            🗺️ 地圖探索
+          </button>
+          <button id="btn-view-ranking" type="button"
+                  class="px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition cursor-pointer text-[#E3D5C5] hover:text-white">
+            🏆 咖啡排行榜
+          </button>
+        </div>
+        <button id="btn-open-modal" type="button"
+                class="px-3.5 py-2 rounded-lg bg-[#C87D4B] hover:bg-[#B56B3A] text-white text-xs sm:text-sm font-medium transition shadow-sm cursor-pointer">
+          💌 東京跑咖人回饋
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 flex-1 flex flex-col gap-4">
+
+    <!-- Filter Bar -->
+    <section class="bg-white rounded-2xl border border-[#EDE4D8] p-3.5 sm:p-4 shadow-sm flex flex-col gap-3">
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pb-2.5 border-b border-[#F3ECE2]">
+        <div class="relative flex-1">
+          <input id="search-input" type="text" placeholder="輸入咖啡店名（如 BAGGAGE、猿田彦、藍瓶）或地鐵站、關鍵字..."
+                 class="w-full pl-9 pr-16 py-2 text-sm rounded-xl border border-[#E2D6C8] bg-[#FAF7F2] focus:outline-none focus:ring-2 focus:ring-[#C87D4B]/40 focus:border-[#C87D4B]" />
+          <span class="absolute left-3 top-2.5 text-sm text-[#8C7565]">🔍</span>
+          <button id="btn-clear-search" type="button"
+                  class="hidden absolute right-2 top-1.5 px-2 py-1 rounded-lg text-xs font-medium bg-[#EFE6DA] hover:bg-[#E2D6C8] text-[#5C4538] cursor-pointer">
+            ✕ 清除
+          </button>
+        </div>
+        <button id="btn-name-only" type="button"
+                class="px-3 py-2 rounded-xl text-xs font-medium border border-[#E2D6C8] bg-[#FAF7F2] text-[#5C4538] hover:bg-[#EFE6DA] transition cursor-pointer shrink-0">
+          🏷️ 只搜店名：關
+        </button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5" id="line-filters">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-[#F3ECE2]" id="roast-filters">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-[#F3ECE2]" id="rating-filters">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- Map + List Grid -->
+    <section id="map-view-section" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- Left: Shop List -->
+      <div class="lg:col-span-5 flex flex-col gap-3 order-2 lg:order-1">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-sm font-semibold text-[#5C4538]" id="list-heading">已標註咖啡店 (75)</h2>
+          <span class="text-xs text-[#8C7565]">點選卡片飛躍至該站</span>
+        </div>
+        <div id="shop-list" class="flex flex-col gap-3 lg:max-h-[610px] lg:overflow-y-auto custom-scrollbar pr-0.5">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Right: Map -->
+      <div class="lg:col-span-7 order-1 lg:order-2 flex flex-col gap-2.5">
+        <div class="bg-white rounded-2xl border border-[#EDE4D8] p-2.5 shadow-sm relative">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 px-1">
+            <div class="flex items-center gap-3 text-xs text-[#6E5648]">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-[#2C1E16] inline-block border border-white shadow-sm"></span> 咖啡店
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-white border-2 border-[#009BBF] inline-block"></span> 地鐵／鐵道站
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-4 border-t-2 border-dashed border-[#C87D4B] inline-block"></span> 徒步路線
+              </span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btn-fit-tokyo" type="button"
+                      class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#FAF7F2] hover:bg-[#EFE6DA] text-[#5C4538] border border-[#E2D6C8] transition cursor-pointer">
+                僅東京地鐵
+              </button>
+              <button id="btn-fit-karuizawa" type="button"
+                      class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#FAF7F2] hover:bg-[#EFE6DA] text-[#5C4538] border border-[#E2D6C8] transition cursor-pointer">
+                輕井澤
+              </button>
+              <button id="btn-fit-fuji" type="button"
+                      class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#FAF7F2] hover:bg-[#EFE6DA] text-[#5C4538] border border-[#E2D6C8] transition cursor-pointer">
+                富士山
+              </button>
+              <button id="btn-fit-all" type="button"
+                      class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#2C1E16] hover:bg-[#443025] text-white transition cursor-pointer">
+                顯示全部
+              </button>
+            </div>
+          </div>
+          <div id="map"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Ranking View Section -->
+    <section id="ranking-view-section" class="hidden flex-col gap-4">
+      <div class="bg-white rounded-2xl border border-[#EDE4D8] p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-[#2C1E16]">🏆 東京咖啡店訪客評分排行榜</h2>
+          <p class="text-xs text-[#8C7565] mt-0.5">依平均星等與評論數即時排序，並統計環境、風味與價格投票標籤</p>
+        </div>
+        <span id="ranking-summary-badge" class="px-3 py-1 rounded-full bg-[#FAF7F2] border border-[#E2D6C8] text-xs font-semibold text-[#5C4538]">
+          共 52 間咖啡店
+        </span>
+      </div>
+      <div id="ranking-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+  </main>
+  </div><!-- /#app-shell -->
+
+  <!-- Feedback Modal (東京跑咖人回饋 - Google 表單嵌入) -->
+  <div id="add-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-3 sm:p-4">
+    <div class="bg-white rounded-2xl border border-[#EDE4D8] max-w-2xl w-full p-4 sm:p-5 shadow-xl max-h-[92vh] flex flex-col">
+      <div class="flex items-start justify-between gap-3 mb-2 shrink-0">
+        <div>
+          <h3 class="text-base font-bold text-[#2C1E16]">💌 東京跑咖人回饋</h3>
+          <p class="text-xs text-[#8C7565] mt-0.5">有推薦的東京咖啡廳嗎？填寫後就會直接傳送給我參考！</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSe9-aAG2rOZavCUM_iCjCBZiyO3oXW1arA8KSIFVfB6tSQJYg/viewform" target="_blank" rel="noopener noreferrer"
+             class="px-2.5 py-1.5 rounded-lg bg-[#FAF7F2] border border-[#E2D6C8] text-xs font-medium text-[#5C4538] hover:bg-[#F3ECE2] transition-colors whitespace-nowrap">
+            另開新視窗 ↗
+          </a>
+          <button id="btn-close-modal" type="button" aria-label="關閉回饋表單"
+                  class="text-[#8C7565] hover:text-[#2C1E16] text-lg px-2 py-0.5 cursor-pointer">✕</button>
+        </div>
+      </div>
+      <div class="flex-1 min-h-0 rounded-xl overflow-hidden border border-[#EDE4D8] bg-[#FAF7F2]">
+        <iframe id="google-feedback-iframe"
+                data-src="https://docs.google.com/forms/d/e/1FAIpQLSe9-aAG2rOZavCUM_iCjCBZiyO3oXW1arA8KSIFVfB6tSQJYg/viewform?embedded=true"
+                src="about:blank"
+                title="東京跑咖人回饋 Google 表單"
+                class="w-full h-[68vh] min-h-[420px] border-0"
+                loading="lazy">載入中…</iframe>
+      </div>
+      <div class="flex items-center justify-between gap-2 pt-3 shrink-0">
+        <span class="text-[11px] text-[#A08A78]">若表單無法正常顯示，請點上方「另開新視窗 ↗」填寫。</span>
+        <button id="btn-cancel-modal" type="button"
+                class="px-4 py-1.5 rounded-xl border border-[#E2D6C8] text-xs font-medium text-[#5C4538] hover:bg-[#FAF7F2] cursor-pointer">
+          關閉
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Review Modal -->
+  <div id="review-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+    <div class="bg-white rounded-2xl border border-[#EDE4D8] max-w-md w-full p-5 shadow-xl max-h-[88vh] flex flex-col">
+      <div class="flex items-start justify-between gap-2 mb-3">
+        <div>
+          <h3 id="review-modal-title" class="text-base font-bold text-[#2C1E16]">咖啡店評分與留言</h3>
+          <p id="review-modal-summary" class="text-xs text-[#8C7565] mt-0.5">尚無訪客評分</p>
+        </div>
+        <button id="btn-close-review" type="button" class="text-[#8C7565] hover:text-[#2C1E16] text-lg px-2 cursor-pointer">✕</button>
+      </div>
+
+      <form id="review-form" class="flex flex-col gap-3 text-sm pb-3.5 border-b border-[#F3ECE2]">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-medium text-[#5C4538]">你的評分：</span>
+          <div id="star-picker" class="flex items-center gap-1 text-xl">
+            <button type="button" data-star="1" class="star-btn text-[#D8C9B8] hover:scale-110 transition cursor-pointer">★</button>
+            <button type="button" data-star="2" class="star-btn text-[#D8C9B8] hover:scale-110 transition cursor-pointer">★</button>
+            <button type="button" data-star="3" class="star-btn text-[#D8C9B8] hover:scale-110 transition cursor-pointer">★</button>
+            <button type="button" data-star="4" class="star-btn text-[#D8C9B8] hover:scale-110 transition cursor-pointer">★</button>
+            <button type="button" data-star="5" class="star-btn text-[#D8C9B8] hover:scale-110 transition cursor-pointer">★</button>
+          </div>
+          <span id="star-label" class="text-xs text-[#C87D4B] font-semibold ml-1">5 顆星</span>
+        </div>
+
+        <div class="flex flex-col gap-2 bg-[#FAF7F2] rounded-xl p-3 border border-[#EFE6DA]">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-[#5C4538] shrink-0">1. 環境</span>
+            <div class="flex flex-wrap gap-1.5" id="tag-group-env">
+              <button type="button" data-group="env" data-val="環境舒服" class="quick-tag-btn px-2.5 py-1 rounded-full text-xs font-medium border transition cursor-pointer">環境舒服</button>
+              <button type="button" data-group="env" data-val="擁擠" class="quick-tag-btn px-2.5 py-1 rounded-full text-xs font-medium border transition cursor-pointer">擁擠</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-[#5C4538] shrink-0">2. 咖啡</span>
+            <div class="flex flex-wrap gap-1.5" id="tag-group-taste">
+              <button type="button" data-group="taste" data-val="咖啡偏酸" class="quick-tag-btn px-2.5 py-1 rounded-full text-xs font-medium border transition cursor-pointer">偏酸</button>
+              <button type="button" data-group="taste" data-val="咖啡偏苦" class="quick-tag-btn px-2.5 py-1 rounded-full text-xs font-medium border transition cursor-pointer">偏苦</button>
+              <button type="button" data-group="taste" data-val="咖啡順口" class="quick-tag-btn px-2.5 py-1 rounded-full text-xs font-medium border transition cursor-pointer">順口</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-[#5C4538] shrink-0">3. 價格</span>
+            <div class="flex flex-wrap gap-1.5" id="tag-group-price">
+              <button type="button" data-group="price" data-val="價格偏貴" class="quick-tag-btn px-2.5 py-1 rounded-full text-xs font-medium border transition cursor-pointer">偏貴</button>
+              <button type="button" data-group="price" data-val="價格合理" class="quick-tag-btn px-2.5 py-1 rounded-full text-xs font-medium border transition cursor-pointer">合理</button>
+              <button type="button" data-group="price" data-val="價格便宜" class="quick-tag-btn px-2.5 py-1 rounded-full text-xs font-medium border transition cursor-pointer">便宜</button>
+            </div>
+          </div>
+        </div>
+
+        <input id="review-author" type="text" maxlength="24" placeholder="暱稱（選填，預設：咖啡旅人）"
+               class="w-full px-3 py-1.5 text-xs rounded-xl border border-[#E2D6C8] bg-[#FAF7F2] focus:outline-none focus:border-[#C87D4B]" />
+        <button type="submit"
+                class="w-full py-2 rounded-xl bg-[#C87D4B] hover:bg-[#B56B3A] text-white text-xs font-semibold transition cursor-pointer">
+          送出評分與選擇結果
+        </button>
+      </form>
+
+      <div id="review-list" class="flex-1 overflow-y-auto custom-scrollbar pt-3 flex flex-col gap-2.5">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-[#2C1E16] text-white text-xs sm:text-sm shadow-lg"></div>
+
+  <script>
+    const LINE_META = {
+      ALL: { code: 'ALL', label: '全部路線', color: '#2C1E16' },
+      T:   { code: 'T',   label: '東西線',   color: '#009BBF' },
+      G:   { code: 'G',   label: '銀座線',   color: '#FF9500' },
+      M:   { code: 'M',   label: '丸之內線', color: '#F62E36' },
+      H:   { code: 'H',   label: '日比谷線', color: '#8C8C8C' },
+      C:   { code: 'C',   label: '千代田線', color: '#00BB85' },
+      Z:   { code: 'Z',   label: '半藏門線', color: '#8F76D6' },
+      N:   { code: 'N',   label: '南北線',   color: '#00AC9B' },
+      Y:   { code: 'Y',   label: '有樂町線', color: '#C1A470' },
+      F:   { code: 'F',   label: '副都心線', color: '#9C5E31' },
+      A:   { code: 'A',   label: '淺草線',   color: '#EC6E65' },
+      I:   { code: 'I',   label: '三田線',   color: '#0079C2' },
+      S:   { code: 'S',   label: '新宿線',   color: '#B0BF1E' },
+      E:   { code: 'E',   label: '大江戶線', color: '#B6007A' },
+      MM:  { code: 'MM',  label: '港未來線', color: '#003B95' },
+      SR:  { code: 'SR',  label: '信濃鐵道', color: '#6B7280' },
+      FJ:  { code: 'FJ',  label: '富士急行線', color: '#1E88E5' },
+      IN:  { code: 'IN',  label: '井之頭線',   color: '#1E4E8C' },
+      OH:  { code: 'OH',  label: '小田急線',   color: '#2185D0' },
+      IK:  { code: 'IK',  label: '東急池上線', color: '#EE86A7' },
+      TY:  { code: 'TY',  label: '東急東橫線', color: '#DA0442' },
+      U:   { code: 'U',   label: '海鷗線',     color: '#00A0E9' },
+      JB:  { code: 'JB',  label: '中央總武線', color: '#E6B800' },
+      KS:  { code: 'KS',  label: '京成千葉線', color: '#005AAA' },
+      SS:  { code: 'SS',  label: '西武新宿線', color: '#0099CC' },
+      TJ:  { code: 'TJ',  label: '東武東上線', color: '#004098' },
+      KW:  { code: 'KW',  label: '川越線',     color: '#808080' }
+    };
+
+    const INITIAL_SHOPS = [
+      {
+        id: 'hill-pines-espresso',
+        date: '2026.12.18',
+        name: "HILL PINE'S ESPRESSO",
+        area: '川越老街 / 連雀町 · 埼玉縣川越市',
+        station: '本川越駅',
+        stationCoords: [35.914113, 139.48134],
+        stations: [{ name: '本川越駅', coords: [35.914113, 139.48134], lines: ['SS'] }, { name: '川越駅', coords: [35.907122, 139.482913], lines: ['TJ', 'KW'] }],
+        shopCoords: [35.919782, 139.483383],
+        lines: [LINE_META.SS, LINE_META.TJ, LINE_META.KW],
+        walkText: '東口徒步約 9 分（大正浪漫夢通）',
+        address: '埼玉県川越市連雀町13-1',
+        hours: '07:30–18:00（L.O. 17:45）',
+        lattePrice: '冰拿鐵 (L) ¥800 / 熱拿鐵 (R) ¥650',
+        roastTag: '中深焙 DARK STAR · 微甜巧克力堅果',
+        roastGroups: ['DARK'],
+        notes: '川越老街旁的美式咖啡店，每日早上 7:30 開門，只使用單一豆種「DARK STAR」並於店內紅外線烘豆、以少見的全手動義式咖啡機萃取！入口帶微甜巧克力味與堅果口感、無焦苦味，冰拿鐵也不易稀釋，兩杯都超順口！',
+        threadsUrl: 'https://www.threads.com/share/GDs0t5fug',
+        mapUrl: '',
+        region: 'saitama'
+      },
+      {
+        id: 'coin-coffee-bar-shop',
+        date: '2026.12.17',
+        name: 'Coin Coffee Bar & Shop Coffee bar & Shop coin',
+        area: '日本橋兜町 / 茅場町 · 中央區',
+        station: '茅場町駅',
+        stationCoords: [35.680268, 139.779376],
+        shopCoords: [35.681845, 139.77869],
+        lines: [LINE_META.T, LINE_META.H],
+        walkText: '10番出口徒步約 3 分',
+        address: '東京都中央区日本橋兜町6-7 兜町第7平和ビルB1F',
+        hours: '08:00–18:00（週三公休）',
+        lattePrice: '咖啡歐蕾 ¥750',
+        roastTag: '中深焙 · 滴濾濃醇順口',
+        roastGroups: ['DARK'],
+        notes: '舊銀行改建的地下一樓文青安靜空間（樓上是 Bank Bakery 可買麵包下樓配咖啡），內設花店「fête」與香氛選物區。沒有義式濃縮，咖啡歐蕾使用中深焙滴濾咖啡加牛奶，仍保有濃醇咖啡香與特殊香氣，整體非常順口好喝！',
+        threadsUrl: 'https://www.threads.com/share/HXtf_Bjfp',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'paul-bassett-shinjuku',
+        date: '2026.12.16',
+        name: 'Paul Bassett 新宿',
+        area: '西新宿 · 新宿區',
+        station: '西新宿駅',
+        stationCoords: [35.694276, 139.693046],
+        stations: [{ name: '西新宿駅', coords: [35.694276, 139.693046], lines: ['M'] }, { name: '都庁前駅', coords: [35.690558, 139.692629], lines: ['E'] }],
+        shopCoords: [35.69282, 139.695257],
+        lines: [LINE_META.M, LINE_META.E],
+        walkText: '2番出口地下連通徒步約 4 分',
+        address: '東京都新宿区西新宿1-26-2 新宿野村ビルB1F',
+        hours: '平日 07:30–20:30 / 土 08:00–20:00 / 日祝 09:00–19:00',
+        lattePrice: '熱拿鐵 (R) ¥600',
+        roastTag: '中偏深焙 · 可可濃醇不焦苦',
+        roastGroups: ['DARK'],
+        notes: '世界咖啡師大賽冠軍 Paul Bassett 開設的精品咖啡店，位於西新宿野村大樓地下室（直通地鐵且有挑高玻璃天井與自家烘豆機）。熱拿鐵使用冠軍招牌中偏深焙 Signature Blend，入口濃醇可可咖啡香、完全無焦苦，融奶後咖啡味仍香醇超順口！',
+        threadsUrl: 'https://www.threads.com/share/BAWQtzyW3v',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'off-coffee-stand-aoyama',
+        date: '2026.12.15',
+        name: 'Off coffee stand Minami Aoyama',
+        area: '南青山 / 青山一丁目 · 港區',
+        station: '青山一丁目駅',
+        stationCoords: [35.672843, 139.724031],
+        shopCoords: [35.670777, 139.726266],
+        lines: [LINE_META.Z, LINE_META.G, LINE_META.E],
+        walkText: '4番出口徒步約 4 分',
+        address: '東京都港区南青山1-10-3 橋本ビル1F',
+        hours: '平日 08:00–18:00 / 週末 09:00–18:00',
+        lattePrice: '熱拿鐵 (L) ¥650',
+        roastTag: '深焙 Dark Blend · 小布施牛乳黑巧克力',
+        roastGroups: ['DARK'],
+        notes: '讓心情切換成 OFF 的放鬆咖啡店，使用長野縣成分無調整小布施牛乳與每日限量 12 顆可麗露（前往六本木櫸樹坂看聖誕點燈順路推薦）。深焙 Dark Blend 熱拿鐵上層奶泡厚實，入口香濃鮮甜牛奶感與厚重黑巧克力風味融合，完全不被牛奶蓋掉且滑順順口！',
+        threadsUrl: 'https://www.threads.com/share/BAAx4SVeo0',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'sedai-coffee-roasters',
+        date: '2026.12.13',
+        name: 'Sedai Coffee & Roasters',
+        area: '神宮前 / 貓街 · 渋谷區',
+        station: '明治神宮前駅',
+        stationCoords: [35.669214, 139.703858],
+        shopCoords: [35.664262, 139.703166],
+        lines: [LINE_META.F, LINE_META.C],
+        walkText: '明治神宮前徒步約 6 分 / 原宿約 9 分',
+        address: '東京都渋谷区神宮前5-29-9 1F',
+        hours: '平日 09:00–19:00 / 週末 10:00–18:00',
+        lattePrice: '熱拿鐵 ¥833 / 開心果拿鐵 ¥909',
+        roastTag: '偏中焙 · 85%黑巧克力 / 開心果',
+        roastGroups: ['OTHER'],
+        notes: '原宿商圈巷弄的親切小店，戶外有小空地可坐著喝咖啡。熱拿鐵偏中焙，入口有黑巧克力苦澀感而非焦苦，慢慢呈現如 85% 巧克力苦中帶酸的層次；招牌 Dirty Pistachio Latte 開心果拿鐵堅果香與濃縮完美融合、甜度適中超好喝！',
+        threadsUrl: 'https://www.threads.com/share/_sFSni4ii',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'verve-newoman-shinjuku',
+        date: '2026.12.12',
+        name: 'VERVE COFFEE ROASTERS NEWoMan SHINJUKU',
+        area: '新宿 · 渋谷區 / 新宿區',
+        station: '新宿駅',
+        stationCoords: [35.689579, 139.700676],
+        stations: [{ name: '新宿駅', coords: [35.689579, 139.700676], lines: ['M', 'S'] }, { name: '新宿三丁目駅', coords: [35.690868, 139.704851], lines: ['M', 'F', 'S'] }],
+        shopCoords: [35.688771, 139.70122],
+        lines: [LINE_META.M, LINE_META.F, LINE_META.S],
+        walkText: '新南口 / 新宿三丁目徒步約 1–6 分',
+        address: '東京都渋谷区千駄ヶ谷5-24-55 NEWoMan2F',
+        hours: '07:00–22:00',
+        lattePrice: '熱拿鐵 ¥860',
+        roastTag: '淺焙 HOLIDAY · 茶香鮮奶茶感',
+        roastGroups: ['LIGHT'],
+        notes: '來自美國西岸的精品咖啡，位於 NEWoMan 新宿 2 樓檢票口外（7點開到22點），風格現代潮又精緻，吧台提供多種豆子試飲！熱拿鐵用淺焙 SEASONAL BLEND-HOLIDAY，入口清香如茶，融奶後似茶味重的鮮奶茶且無果酸，滑順好喝！',
+        threadsUrl: 'https://www.threads.com/share/BAcPL-bgDE',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'jm-coffee-ginza-lounge',
+        date: '2026.12.11',
+        name: 'JM Coffee Ginza Lounge JMコーヒー日本・銀座店',
+        area: '有樂町 / 銀座 · 千代田區',
+        station: '有楽町駅',
+        stationCoords: [35.674778, 139.762862],
+        stations: [{ name: '有楽町駅', coords: [35.674778, 139.762862], lines: ['Y'] }, { name: '日比谷駅', coords: [35.674311, 139.758945], lines: ['H', 'C', 'I'] }],
+        shopCoords: [35.674287, 139.763753],
+        lines: [LINE_META.Y, LINE_META.H, LINE_META.C, LINE_META.I],
+        walkText: '銀座口徒步約 1 分',
+        address: '東京都千代田区有楽町2-7-1 有楽町イトシア1F',
+        hours: '09:00–21:30（週五六至22:00）',
+        lattePrice: '外帶熱拿鐵 ¥350 / 內用 Flat White ¥650–700',
+        roastTag: '中焙 BLEND TOKYO · 順口高CP值',
+        roastGroups: ['OTHER'],
+        notes: '來自釜山的精品咖啡品牌，分平價外帶機台區與寬敞舒適內用區（內用可選 STRADA／PRIMO）。外帶熱拿鐵使用中焙 BLEND TOKYO，有咖啡香不被牛奶蓋過，份量足且只要 ¥350 非常順口、CP 值超高！',
+        threadsUrl: 'https://www.threads.com/share/_vvFLl9IA',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'unison-tailor-ningyocho',
+        date: '2026.12.10',
+        name: 'Unison Tailor Ningyocho',
+        area: '人形町 · 中央區',
+        station: '人形町駅',
+        stationCoords: [35.68632, 139.782547],
+        shopCoords: [35.686966, 139.782445],
+        lines: [LINE_META.H, LINE_META.A],
+        walkText: 'A4出口徒步約 1 分',
+        address: '東京都中央区日本橋人形町3-9-8',
+        hours: '火–金 08:00–18:00 / 土日祝 08:30–18:00 / 月 10:00–17:00',
+        lattePrice: '熱拿鐵 ¥680（加大 +¥100）',
+        roastTag: '中偏淺焙 瓜地馬拉 · 紅茶口感順口',
+        roastGroups: ['LIGHT'],
+        notes: '人形町站出口旁的復古風格名店，咖啡豆由 PASSAGE COFFEE 供應，店內法式吐司偏軟（目前還是最愛花ナ々ナ的酥脆口感）。熱拿鐵使用瓜地馬拉中偏淺焙豆子，咖啡香不被牛奶蓋過，無果酸無焦苦且帶點紅茶口感，順口好喝！',
+        threadsUrl: 'https://www.threads.com/share/BAmpq-31f_',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'hamano-coffee-stand',
+        date: '2026.12.9',
+        name: 'HAMANO COFFEE STAND',
+        area: '幕張 · 千葉市',
+        station: '幕張駅',
+        stationCoords: [35.659369, 140.057962],
+        stations: [{ name: '幕張駅', coords: [35.659369, 140.057962], lines: ['JB'] }, { name: '京成幕張駅', coords: [35.660948, 140.055657], lines: ['KS'] }],
+        shopCoords: [35.657901, 140.054166],
+        lines: [LINE_META.JB, LINE_META.KS],
+        walkText: '幕張/京成幕張徒步約 6 分',
+        address: '千葉県千葉市花見川区幕張町5-465-1 リブポート幕張108',
+        hours: '08:00–20:00',
+        lattePrice: '熱拿鐵 混合豆 ¥550 / 單品 ¥660',
+        roastTag: '中偏淺焙 · 淺焙鮮奶茶感 CP值極高',
+        roastGroups: ['LIGHT'],
+        notes: '幕張住宅區巷弄的工業風開闊咖啡店，提供混合豆與四種單品豆，旁邊還有更近車站的烘豆場 HAMANO COFFEE ROASTERY！混合豆中偏淺焙溫潤不酸不苦；衣索比亞單品淺焙有鮮奶茶口感、香甜無果酸且超順口，¥550–660 CP 值爆表！',
+        threadsUrl: 'https://www.threads.com/share/BAV-nf-lIw',
+        mapUrl: '',
+        region: 'chiba'
+      },
+      {
+        id: 'sr-coffee-roaster',
+        date: '2026.12.7',
+        name: 'SR Coffee Roaster',
+        area: '日本橋兜町 / 茅場町 · 中央區',
+        station: '茅場町駅',
+        stationCoords: [35.680268, 139.779376],
+        shopCoords: [35.682069, 139.779113],
+        lines: [LINE_META.T, LINE_META.H],
+        walkText: '10番出口徒步約 3 分',
+        address: '東京都中央区日本橋兜町6-5 兜町第6平和ビル1F',
+        hours: '09:00–18:00',
+        lattePrice: '熱拿鐵 ¥750',
+        roastTag: '中偏深焙 · 黑巧克力渾厚不焦苦',
+        roastGroups: ['DARK'],
+        notes: '源自瑞典 STOCKHOLM ROAST AB，挑高北歐簡約空間座位多且店員親切，鄰近求股票長紅的日本橋日枝神社（還買了蘿蔔御守）。熱拿鐵用中偏深焙 BRAZIL TRANSATLANTIC BLEND，帶黑巧克力風味與渾厚咖啡味，完全無焦苦、順口好喝！',
+        threadsUrl: 'https://www.threads.com/share/BAapLChr27',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'lou-nakano',
+        date: '2026.12.6',
+        name: 'LOU',
+        area: '中野 · 中野區',
+        station: '中野駅',
+        stationCoords: [35.705816, 139.66594],
+        shopCoords: [35.709174, 139.66649],
+        lines: [LINE_META.T],
+        walkText: '北口徒步約 5 分',
+        address: '東京都中野区中野5-53-4',
+        hours: '平日 09:00–16:00 / 週末 08:00–16:00（週三公休）',
+        lattePrice: '熱拿鐵 ¥700',
+        roastTag: '偏中焙 DOUBLE KNEE · 濃郁順口',
+        roastGroups: ['OTHER'],
+        notes: 'Paddlers Coffee 姊妹店！木製裝潢特色十足，戶外座位還備有暖氣機，提供蔬菜季節碗、貝果三明治等豐富餐點。使用自有品牌 DOUBLE KNEE COFFEE 委託名師烘焙的豆子，熱拿鐵偏中焙、咖啡香濃郁且口感獨特，無果酸無焦苦非常順口！',
+        threadsUrl: 'https://www.threads.com/share/BAEXkYxrbJ',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'rec-coffee-suidobashi',
+        date: '2026.12.5',
+        name: 'REC COFFEE Suidobashi REC COFFEE 水道橋店',
+        area: '水道橋 / 飯田橋 · 千代田區',
+        station: '水道橋駅',
+        stationCoords: [35.701996, 139.753772],
+        stations: [{ name: '水道橋駅', coords: [35.701996, 139.753772], lines: ['I'] }, { name: '飯田橋駅', coords: [35.701333, 139.744387], lines: ['N', 'T', 'Y', 'E'] }],
+        shopCoords: [35.7016, 139.7509],
+        lines: [LINE_META.I, LINE_META.N, LINE_META.T, LINE_META.Y, LINE_META.E],
+        walkText: '西口徒步約 3 分',
+        address: '東京都千代田区神田三崎町3-10-1',
+        hours: '平日 08:00–20:00 / 週末 09:00–20:00',
+        lattePrice: '熱拿鐵 (L) ¥870',
+        roastTag: '中焙 Hakata Blend · 堅果香甜不膩',
+        roastGroups: ['OTHER'],
+        notes: '來自福岡的精品咖啡名店，鄰近東京巨蛋與神田川河畔，靠窗座位能賞河景且店員親切，提供自家豆試飲（買200g以上贈咖啡）。熱拿鐵使用中焙 Hakata Blend，濃醇堅果香無焦苦無酸味，搭牛奶帶香甜感、順口不膩！',
+        threadsUrl: 'https://www.threads.com/share/BBWD0OHTxc',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'blue-bottle-toyosu',
+        date: '2026.12.4',
+        name: '藍瓶咖啡 豐洲公園店 ブルーボトルコーヒー 豊洲パーク',
+        area: '豐洲公園 · 江東區',
+        station: '豊洲駅',
+        stationCoords: [35.653758, 139.795476],
+        shopCoords: [35.653545, 139.793151],
+        lines: [LINE_META.Y, LINE_META.U],
+        walkText: '7番口徒步約 3 分',
+        address: '東京都江東区豊洲2-3-6 豊洲公園内',
+        hours: '08:00–19:00',
+        lattePrice: '熱拿鐵 Blend ¥690 / 單品 ¥810',
+        roastTag: '冬季偏淺焙 · 果香鮮奶茶 / 莓果',
+        roastGroups: ['LIGHT'],
+        notes: '緊鄰豐洲公園大草皮與河岸，旁有兒童遊樂區與 LaLaport，傍晚看天色漸暗與飛機飛過超舒適！冬季偏淺焙熱拿鐵：Winter Blend 無酸無焦苦、果香偏甜似鮮奶茶；衣索比亞單品帶明顯莓果風味與微酸感，兩款都很順口好喝！',
+        threadsUrl: 'https://www.threads.com/share/BAbWpJCrix',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'sidewalk-coffee-stand',
+        date: '2026.12.3',
+        name: 'SIDEWALK COFFEE STAND',
+        area: '青葉台 / 目黑川 · 目黑區',
+        station: '中目黒駅',
+        stationCoords: [35.644211, 139.698927],
+        shopCoords: [35.646917, 139.696679],
+        lines: [LINE_META.H, LINE_META.TY],
+        walkText: '徒步約 5 分',
+        address: '東京都目黒区青葉台1-23-14',
+        hours: '09:00–19:00',
+        lattePrice: '熱拿鐵 ¥650',
+        roastTag: '中偏深焙 · 黑巧克力越喝越順口',
+        roastGroups: ['DARK'],
+        notes: '目黑川步道旁的外帶咖啡站，戶外長椅可賞川景（櫻花季必來！），店員親切英文好且熱壓三明治酥脆肉量多。熱拿鐵偏中偏深焙，入口是醇厚黑巧克力感、稍微焦苦但與牛奶融合後越喝越順口！',
+        threadsUrl: 'https://www.threads.com/share/BAV6P2q3cL',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'onibus-nakameguro',
+        date: '2026.12.3',
+        name: 'ONIBUS COFFEE 中目黒駅前店',
+        area: '中目黑 · 目黑區',
+        station: '中目黒駅',
+        stationCoords: [35.644211, 139.698927],
+        shopCoords: [35.643391, 139.698167],
+        lines: [LINE_META.H, LINE_META.TY],
+        walkText: '東口2徒步約 2 分',
+        address: '東京都目黒区上目黒2-14-1',
+        hours: '09:00–18:00',
+        lattePrice: '冰拿鐵 ¥680',
+        roastTag: '淺焙 STEP BLEND · 鮮甜無果酸',
+        roastGroups: ['LIGHT'],
+        notes: '鐵軌旁的傳統木造古民家改建精品咖啡店，2樓可近距離看電車、1樓有開放式吧台與戶外木椅，也可外帶到旁邊公園，氛圍輕鬆舒適。冰拿鐵使用自家烘焙淺焙 STEP BLEND，無果酸感反而有鮮甜感，咖啡香不被冰塊牛奶蓋過，非常順口好喝！',
+        threadsUrl: 'https://www.threads.com/share/BAaIbn1WKk',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'coffee-stand-oz',
+        date: '2026.12.2',
+        name: 'Coffee Stand OZ',
+        area: '清澄白河 · 江東區',
+        station: '清澄白河駅',
+        stationCoords: [35.682246, 139.798779],
+        shopCoords: [35.68295, 139.802909],
+        lines: [LINE_META.Z, LINE_META.E],
+        walkText: 'B2出口徒步約 5 分',
+        address: '東京都江東区白河2-4-12',
+        hours: '11:30–18:00（依店家 IG 限動公告為主）',
+        lattePrice: '冰／熱拿鐵 均 ¥760',
+        roastTag: '中偏深焙 · 可可厚重無焦苦',
+        roastGroups: ['DARK'],
+        notes: '清澄白河巷弄內的外帶專門店，店主親切（僅收現金或 PayPay，營業日以 IG 限動為主），除美式、拿鐵外還有竹炭、芝麻拿鐵。中偏深焙冰／熱拿鐵都是厚重可可風味，冰拿鐵口感似 Dirty，完全無焦苦味且非常順口！',
+        threadsUrl: 'https://www.threads.com/share/BAXX5ONWES',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'carruatge-espresso',
+        date: '2026.12.1',
+        name: 'Carruatge ESPRESSO カルアジャア エスプレッソ',
+        area: '北砂 / 砂町銀座 · 江東區',
+        station: '西大島駅',
+        stationCoords: [35.689382, 139.826327],
+        stations: [{ name: '西大島駅', coords: [35.689382, 139.826327], lines: ['S'] }, { name: '南砂町駅', coords: [35.668711, 139.830484], lines: ['T'] }],
+        shopCoords: [35.679741, 139.827699],
+        lines: [LINE_META.S, LINE_META.T],
+        walkText: '西大島/南砂町徒步約 12–15 分',
+        address: '東京都江東区北砂3-1-35',
+        hours: '13:00–19:00 / 週五六至22:00（週三四休）',
+        lattePrice: 'Double Espresso Iced ¥900 / 熱拿鐵 ¥600',
+        roastTag: '中偏深焙 · 黑巧克力焦糖順口',
+        roastGroups: ['DARK'],
+        notes: '非觀光區 Espresso 專門店，由日本義式咖啡名家吉見紀昭先生親自挑豆烘焙萃取，Lounge Bar 氛圍！Double Espresso Iced Latte 像 Dirty 別攪拌，渾厚咖啡香搭牛奶香甜；熱拿鐵初入口厚重黑巧克力香無焦苦、融合後帶焦糖風味超順口！',
+        threadsUrl: 'https://www.threads.com/share/_pbgRt55D',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'miyano-yu-nezu',
+        date: '2026.11.30',
+        name: 'MATCHA&ESPRESSO MIYANO-YU',
+        area: '根津 · 文京區',
+        station: '根津駅',
+        stationCoords: [35.71737, 139.76575],
+        shopCoords: [35.718224, 139.765379],
+        lines: [LINE_META.C],
+        walkText: '1號出口徒步約 1 分',
+        address: '東京都文京区根津2-19-8 SENTOビル1C',
+        hours: '09:30–18:00',
+        lattePrice: '熱拿鐵 ¥800',
+        roastTag: '偏中深焙 · 醇厚黑巧克力微焦苦',
+        roastGroups: ['DARK'],
+        notes: '超過 75 年歷史的錢湯「宮の湯」改建！木造鞋櫃當點餐櫃台、舊鞋櫃鑰匙當號碼牌、浴槽變身脫鞋座位區，還有靜岡有機單一品種抹茶「奧綠」。熱拿鐵為偏中深焙原創配方豆，醇厚黑巧克力風味帶微焦苦但整體順口！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DgXWBjOksHJ?invite=0',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'coffee-swamp-nishishinjuku',
+        date: '2026.11.29',
+        name: 'coffee swamp',
+        area: '西新宿 · 新宿區',
+        station: '西新宿駅',
+        stationCoords: [35.694276, 139.693046],
+        shopCoords: [35.694375, 139.694739],
+        lines: [LINE_META.M],
+        walkText: '1號出口徒步約 2 分',
+        address: '東京都新宿区西新宿7-21-12 れんげ荘105号',
+        hours: '07:00–17:00',
+        lattePrice: '熱拿鐵 (L) ¥800（¥700+¥100）',
+        roastTag: '中至中深焙 · 黑巧克力轉可可牛奶',
+        roastGroups: ['DARK'],
+        notes: '藏身西新宿安靜老舊大樓一樓的復古小店，Google Maps 超過千則評論高達 4.9 顆星！使用巴西、衣索比亞、哥倫比亞混合豆（中至中深焙），初入口厚重黑巧克力與堅果香帶微焦苦，後段融合牛奶轉為香甜圓潤的可可牛奶口感，非常有層次！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DgU1pC1khYh?invite=0',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'nog-coffee-togoshi',
+        date: '2026.11.28',
+        name: 'NOG COFFEE ROASTERS 戸越銀座',
+        area: '戶越銀座 · 品川區',
+        station: '戸越駅',
+        stationCoords: [35.614582, 139.716404],
+        stations: [{ name: '戸越駅', coords: [35.614582, 139.716404], lines: ['A'] }, { name: '戸越銀座駅', coords: [35.615773, 139.714872], lines: ['IK'] }],
+        shopCoords: [35.615659, 139.716256],
+        lines: [LINE_META.A, LINE_META.IK],
+        walkText: '戶越站徒步約 2 分 / 戶越銀座約 1 分',
+        address: '東京都品川区平塚1-6-23 ハウスプリムロース1F',
+        hours: '08:30–18:00（無公休）',
+        lattePrice: '熱拿鐵 (中深焙/中淺焙) ¥700',
+        roastTag: 'The Merry 中深焙 / Last Island 中淺焙',
+        roastGroups: ['DARK', 'LIGHT'],
+        notes: '澳式風格早午餐與自家烘焙名店，8:30 開門且座位多，還有澳洲 Magic 咖啡！The Merry 中深焙帶可可堅果香與衣索比亞日曬甜感、無焦苦不酸；Last Island 中淺焙有明顯果香、微冷依然順口，兩款都超好喝！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DgRxk0_ErC9?invite=0',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'brewman-tokyo-ginza',
+        date: '2026.11.27',
+        name: 'Brewman Tokyo - GINZA',
+        area: '東銀座 / 銀座 · 中央區',
+        station: '東銀座駅',
+        stationCoords: [35.669434, 139.767314],
+        stations: [{ name: '東銀座駅', coords: [35.669434, 139.767314], lines: ['H', 'A'] }, { name: '銀座駅', coords: [35.672996, 139.763833], lines: ['G', 'H', 'M'] }, { name: '新富町駅', coords: [35.670624, 139.773448], lines: ['Y'] }],
+        shopCoords: [35.671294, 139.769494],
+        lines: [LINE_META.H, LINE_META.A, LINE_META.G, LINE_META.Y],
+        walkText: '東銀座/銀座一丁目徒步約 3 分',
+        address: '東京都中央区銀座2-13-7 石渡ビル1F',
+        hours: '08:00–16:00',
+        lattePrice: '熱拿鐵 ¥750',
+        roastTag: '中焙 · 鮮奶茶茶香滑順',
+        roastGroups: ['OTHER'],
+        notes: '日本咖啡沖煮冠軍小野光開設的名店，店員熱情英文好且外國人友善！熱拿鐵用中焙 Yellow Catuai（Orange/Brown Sugar/Almond），完全不酸不苦、口感像帶茶香的鮮奶茶，層次豐富滑順好喝（偏小杯、價位略高）。另有代代木本店與西參道分店。',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DgPwFb8kjyW?invite=0',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'roji-coffee-kinshicho',
+        date: '2026.11.25',
+        name: 'Roji Coffee ロジコーヒー，',
+        area: '錦系町南口 · 墨田區',
+        station: '錦糸町駅',
+        stationCoords: [35.696755, 139.814007],
+        shopCoords: [35.695967, 139.810784],
+        lines: [LINE_META.Z],
+        walkText: '南口徒步約 4 分',
+        address: '東京都墨田区江東橋1-13-7 荒井ビル1F',
+        hours: '09:00–16:00（2026年12月底暫停營業）',
+        lattePrice: '熱拿鐵 M ¥530 / L ¥630',
+        roastTag: '鮮奶茶口感 · 不酸不苦順口',
+        roastGroups: ['OTHER'],
+        notes: '錦系町南口巷弄復古咖啡店（IKI CULTURE WORKS 旗下），使用 NOG COFFEE 豆子並售有貝果與可租借小房間；2026 年 12 月底將暫停營業、預計 2027 年 4 月以新形式重新開幕。熱拿鐵有鮮奶茶口感且不酸不苦超順口，價格實惠！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DgKmNI5knVs?invite=0',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'monnaka-coffee',
+        date: '2026.11.24',
+        name: 'MONNAKA COFFEE',
+        area: '門前仲町 · 江東區',
+        station: '門前仲町駅',
+        stationCoords: [35.672078, 139.795636],
+        shopCoords: [35.672785, 139.795342],
+        lines: [LINE_META.T, LINE_META.E],
+        walkText: '5號出口徒步約 1 分',
+        address: '東京都江東区門前仲町2-6-11',
+        hours: '平日 08:00–22:00 / 週末 10:00–20:00',
+        lattePrice: '熱拿鐵 ¥737',
+        roastTag: '偏深焙 · 亦有淺焙可選',
+        roastGroups: ['DARK', 'LIGHT'],
+        notes: '少見營業到晚上10點的精品咖啡店，二樓有大面玻璃窗、質感輕鬆且提供 Wi-Fi！熱拿鐵為偏深焙豆子，拉花漂亮、入口圓潤順口且咖啡香濃厚完全無焦苦味；下次想試招牌花果香 MONNAKA LATTE！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DgH-Is8kvSh?invite=0',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'urban-coffee-roaster-tokyo',
+        date: '2026.11.23',
+        name: 'Urban Coffee Roaster Tokyo',
+        area: '南青山 / 外苑前 · 港區',
+        station: '青山一丁目駅',
+        stationCoords: [35.672843, 139.724031],
+        shopCoords: [35.67147, 139.721029],
+        lines: [LINE_META.Z, LINE_META.E, LINE_META.G],
+        walkText: '青山一丁目/外苑前徒步約 3–4 分',
+        address: '東京都港区南青山2-11-14 シグマ南青山ビル1F',
+        hours: '平日 08:00–18:00 / 週末 10:00–18:00',
+        lattePrice: '熱拿鐵 (中淺焙/中焙) ¥850',
+        roastTag: '中淺焙果香 / 中焙堅果',
+        roastGroups: ['LIGHT', 'OTHER'],
+        notes: '明治神宮外苑銀杏道對面剛開幕的香港精品咖啡（香港咖啡師冠軍創立），使用不對稱「2-Way Cup」感受不同杯緣口感層次。熱拿鐵可選中淺焙（衣索比亞酸甜果香順口不膩）或中焙（偏厚重典型堅果味無焦苦），兩款都很推薦！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DgFpx52Ek9g?invite=0',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'allways-cafecito-roasters',
+        date: '2026.11.22',
+        name: 'Allways Cafecito Roasters',
+        area: '入谷 · 台東區',
+        station: '入谷駅',
+        stationCoords: [35.720829, 139.784691],
+        shopCoords: [35.719408, 139.78668],
+        lines: [LINE_META.H],
+        walkText: '1號出口徒步約 3 分',
+        address: '東京都台東区入谷1-4-4',
+        hours: '平日 10:00–17:00 / 週末 10:00–18:00（週三公休）',
+        lattePrice: '熱拿鐵 ¥680',
+        roastTag: '中深焙 · 無焦苦帶清爽果香',
+        roastGroups: ['DARK'],
+        notes: '日籍咖啡師與智利烘焙主廚夫妻共同經營，店內位子不多氛圍輕鬆舒適，還有異國小點心。熱拿鐵雖使用中深焙豆子卻完全沒有焦苦味，也沒有傳統可可堅果感，反而帶有清爽果香且非常順口！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DgCfxxAkvFE?invite=0',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: '1414-coffee-roastery',
+        date: '2026.11.21',
+        name: '1.414 Coffee Roastery',
+        area: '扇橋 / 住吉 · 江東區',
+        station: '住吉駅',
+        stationCoords: [35.689001, 139.81573],
+        shopCoords: [35.682564, 139.815589],
+        lines: [LINE_META.Z, LINE_META.S],
+        walkText: 'B1出口徒步約 7 分',
+        address: '東京都江東区扇橋2-21-7 木下ビル1F',
+        hours: '平日 08:00–16:00 / 週末 08:00–18:00',
+        lattePrice: '1.414 ¥600 / 1.618 ¥700',
+        roastTag: '1.414 中深焙 / 1.618 中淺焙',
+        roastGroups: ['DARK', 'LIGHT'],
+        notes: '建築背景老闆以日本傳統建築「白銀比 1.414」命名（豆號也採 1.414 倍數），安靜住宅區內挑高且有烘豆機。1.414 中深焙醇厚無焦苦且有層次；1.618（黃金比例）中淺焙果香明顯清爽不酸，兩款都圓潤順口！（近期也在澀谷開了分店）',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DgAEaJdkvRh',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'bear-pond-espresso',
+        date: '2026.11.20',
+        name: 'BEAR POND ESPRESSO',
+        area: '下北澤 · 世田谷區',
+        station: '下北沢駅',
+        stationCoords: [35.661605, 139.666747],
+        shopCoords: [35.663963, 139.66784],
+        lines: [LINE_META.IN, LINE_META.OH],
+        walkText: '徒步約 4 分',
+        address: '東京都世田谷区北沢',
+        hours: '11:00–17:30（週二公休）',
+        lattePrice: 'Dirty ¥790',
+        roastTag: '中偏深焙 · 厚重香甜順口',
+        roastGroups: ['DARK'],
+        notes: 'Dirty 發源地！梅森罐裝冰鎮全脂鮮奶＋兩層濃縮咖啡且不加冰塊，美式風格店面。使用 Flower Child 配方豆（中偏深焙），不攪拌直接喝，入口厚重有咖啡香且帶特別香甜味、搭配牛奶超順口！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/Df90dxtEi3i',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'parkstand-coffee-bakery',
+        date: '2026.11.19',
+        name: 'PARKSTAND COFFEE&BAKERY',
+        area: '平野 / 木場 · 江東區',
+        station: '木場駅',
+        stationCoords: [35.66938, 139.806735],
+        stations: [{ name: '木場駅', coords: [35.66938, 139.806735], lines: ['T'] }, { name: '清澄白河駅', coords: [35.682246, 139.798779], lines: ['Z', 'E'] }],
+        shopCoords: [35.678255, 139.803791],
+        lines: [LINE_META.T, LINE_META.Z, LINE_META.E],
+        walkText: '木場/清澄白河徒步約 9–11 分',
+        address: '東京都江東区平野2-13-3 東ビル1F',
+        hours: '09:00–18:00',
+        lattePrice: '熱拿鐵 ¥600',
+        roastTag: '中偏深焙 · 渾厚微苦順口',
+        notes: 'PARK STAND TOKYO 體系分店，挑高開闊且門口有座位，販售多種麵包、蛋糕、大份量三明治 Set 與服飾周邊；期待今年冬天在木場公園旁開的第一間 Roastery！中偏深焙熱拿鐵渾厚有咖啡香、微焦苦但整體順口。',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/Df676O5EvkS',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'sarutahiko-kokyo',
+        date: '2026.11.18',
+        name: '猿田彦珈琲 皇居東御苑店',
+        area: '皇居東御苑 · 千代田區',
+        station: '大手町駅',
+        stationCoords: [35.686719, 139.76625],
+        shopCoords: [35.678924, 139.761635],
+        lines: [LINE_META.M, LINE_META.T, LINE_META.C, LINE_META.Z, LINE_META.I],
+        walkText: '大手門進入 · 徒步約 8 分',
+        address: '東京都千代田区千代田1-9 皇居東御苑 大手休憩所内',
+        hours: '09:00–16:00（週一、週五公休）',
+        lattePrice: '熱拿鐵 ¥680',
+        roastTag: '皇居限定淺焙 · 濃醇清爽順口',
+        roastGroups: ['LIGHT'],
+        notes: '早上9點隨皇居大手門開門（內用限時30分鐘），有皇居限定點心與淺/深焙咖啡豆。皇居限定淺焙熱拿鐵愛心拉花漂亮，濃醇清爽不膩口、每天喝也可以！',
+        threadsUrl: 'https://www.threads.com/share/BAenQvdnkI',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'tiny-paradise',
+        date: '2026.11.17',
+        name: 'Tiny Paradise Coffee',
+        area: '門前仲町 · 江東區',
+        station: '門前仲町駅',
+        stationCoords: [35.672078, 139.795636],
+        shopCoords: [35.670205, 139.799419],
+        lines: [LINE_META.T, LINE_META.E],
+        walkText: '徒步約 4 分',
+        address: '東京都江東区富岡1-26-12 101',
+        hours: '08:00–19:00（週一公休）',
+        lattePrice: '熱拿鐵 ¥700',
+        roastTag: '偏深焙 · 帶焦苦味',
+        notes: '早上8點即開門。熱拿鐵偏深焙帶點焦苦味，適合早上迅速補充咖啡因；下次想試試冰拿鐵與 Caffè latte shakerato！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/Df1up1okmvL',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'coffee-stain',
+        date: '近期貼文',
+        name: 'COFFEE STAIN',
+        area: '本駒込 · 文京區',
+        station: '本駒込駅',
+        stationCoords: [35.725523, 139.753671],
+        shopCoords: [35.7259, 139.7535],
+        lines: [LINE_META.N],
+        walkText: '2號出口徒步約 30 秒',
+        address: '東京都文京区本駒込3-1-1',
+        hours: '08:00–18:00（週二公休）',
+        lattePrice: '咖啡拿鐵',
+        roastTag: '淺/中/深可選',
+        roastGroups: ['DARK'],
+        notes: '本鄉通旁的淡色系溫馨咖啡吧（約 7 席），常備淺、中、深三種烘焙豆，搭配手作香蕉麵包與肉桂南瓜起司蛋糕。',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DfzO1kxEqo1',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'coffee-elementary-school',
+        date: '近期貼文',
+        name: 'Coffee Elementary School 私立珈琲小学校',
+        area: '錦糸町 · 墨田區',
+        station: '錦糸町駅',
+        stationCoords: [35.696755, 139.814007],
+        shopCoords: [35.697702, 139.817846],
+        lines: [LINE_META.Z],
+        walkText: '5號出口徒步約 4–5 分',
+        address: '東京都墨田区錦糸4-9-9 宮本マンション2 102',
+        hours: '平日 08:00–16:00 / 週末 08:00–17:00',
+        lattePrice: '精品拿鐵 / 手沖',
+        roastTag: '精品咖啡',
+        notes: '以懷舊小學為主題的精品咖啡館，主打精品手沖、滑順拿鐵與自製吐司烘焙點心。',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DfweRaukk_W',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'monz-cafe',
+        date: '2026.11.12',
+        name: 'Monz Cafe',
+        area: '門前仲町 · 江東區',
+        station: '門前仲町駅',
+        stationCoords: [35.672078, 139.795636],
+        shopCoords: [35.67229, 139.797825],
+        lines: [LINE_META.T, LINE_META.E],
+        walkText: '徒步約 2 分',
+        address: '東京都江東区富岡1-14-5',
+        hours: '平日 08:00–19:00 / 週末 09:00–18:00',
+        lattePrice: '熱拿鐵 ¥700',
+        roastTag: '中偏中深焙 · 可可微果香',
+        notes: '深川不動堂參道人氣店（花ナ々ナ隔壁），早上8點即開門。使用 Allpress Espresso 配方豆，帶可可香氣不苦，尾韻微果香卻不酸，滑順好喝。',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DfpG7WmElIQ',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'baggage-coffee',
+        date: '2026.11.11',
+        name: 'BAGGAGE COFFEE',
+        area: '表參道 / 原宿 · 渋谷區',
+        station: '表参道駅',
+        stationCoords: [35.665295, 139.712604],
+        stations: [{ name: '表参道駅', coords: [35.665295, 139.712604], lines: ['C', 'Z', 'G'] }, { name: '明治神宮前駅', coords: [35.669214, 139.703858], lines: ['F', 'C'] }],
+        shopCoords: [35.6708, 139.7106],
+        lines: [LINE_META.C, LINE_META.Z, LINE_META.G, LINE_META.F],
+        walkText: '表參道/明治神宮前徒步約 5 分',
+        address: '東京都渋谷区神宮前3-14-17 1F',
+        hours: '08:00–18:00',
+        lattePrice: '熱拿鐵 ¥690',
+        roastTag: '中淺焙 · 鮮奶茶尾韻',
+        notes: '美式復古結合足球、單車與藝術選物，有可愛店狗與中文店員！中淺焙熱拿鐵尾韻像果香茶香鮮奶茶，超值必再訪。',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/Dfml6W_Ehmu',
+        mapUrl: 'https://maps.app.goo.gl/5cWpoRdztNHJd1AJ7?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'all-seasons-coffee',
+        date: '2026.11.10',
+        name: 'All Seasons Coffee オールシーズンズコーヒー',
+        area: '新宿三丁目 / 新宿御苑 · 新宿區',
+        station: '新宿三丁目駅',
+        stationCoords: [35.690868, 139.704851],
+        shopCoords: [35.689798, 139.70793],
+        lines: [LINE_META.M, LINE_META.F, LINE_META.S],
+        walkText: 'C8出口徒步約 3 分',
+        address: '東京都新宿区新宿2-7-7 1F',
+        hours: '09:00–19:00',
+        lattePrice: '熱拿鐵 M ¥700 / L ¥800',
+        roastTag: '中淺焙 · 花果味不酸',
+        notes: '2025 Tabelog 東日本咖啡百名店，大杯容量足且布丁經典。中淺焙豆帶花果香氣，變冷後依然不酸，順口好喝。',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DflFj2LEhb8',
+        mapUrl: 'https://maps.app.goo.gl/bw5oWCkDuBU7VBYm8?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'paiks-dabang-shinbashi',
+        date: '2026.11.08',
+        name: "Paik's DABANG COFFEE Shinbashi 新橋店",
+        area: '新橋 · 港區',
+        station: '新橋駅',
+        stationCoords: [35.666536, 139.758178],
+        shopCoords: [35.666838, 139.75681],
+        lines: [LINE_META.G, LINE_META.A],
+        walkText: '烏森口徒步約 2 分',
+        address: '東京都港区新橋2丁目（烏森神社旁）',
+        hours: '07:30 起營業',
+        lattePrice: '熱拿鐵 M ¥380 / 冰 L ¥600',
+        roastTag: '中深焙 · CP值最高',
+        notes: '烏森神社旁白種元咖啡，桌面投影叫號超酷。中深焙順口不焦苦，冰塊融化仍有咖啡味，¥380 心目中 CP 值最高拿鐵！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DfezlIwGOaS',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'single-o-kanda-awaji',
+        date: '2026.11.07',
+        name: 'Single O Kanda Awaji',
+        area: '神田淡路町 · 千代田區',
+        station: '淡路町駅 / 新御茶ノ水駅',
+        stationCoords: [35.694732, 139.767475],
+        stations: [{ name: '淡路町駅', coords: [35.694732, 139.767475], lines: ['M'] }, { name: '新御茶ノ水駅', coords: [35.6969, 139.7642], lines: ['C'] }, { name: '小川町駅', coords: [35.694976, 139.766493], lines: ['S'] }],
+        shopCoords: [35.697384, 139.767392],
+        lines: [LINE_META.M, LINE_META.C, LINE_META.S],
+        walkText: 'A5 / B2出口徒步約 4 分',
+        address: '東京都千代田区神田淡路町2-101 WATERRAS TOWER 3F',
+        hours: '依 WATERRAS 營業時段',
+        lattePrice: '熱拿鐵 L ¥880',
+        roastTag: '堅果香 · 不焦苦',
+        notes: '澳洲雪梨品牌東京旗艦店，挑高商辦空間舒適（店內禁筆電）。熱拿鐵帶堅果香與特別甜感牛奶，招牌香蕉蛋糕必點！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DfcK1dhktCr',
+        mapUrl: 'https://maps.app.goo.gl/cFyypR9tK3UDX6Pz7?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'yeast-side-donuts',
+        date: '2026.11.06',
+        name: 'Yeast Side Donuts',
+        area: '木場 / 東陽 · 江東區',
+        station: '木場駅',
+        stationCoords: [35.66938, 139.806735],
+        shopCoords: [35.668581, 139.808574],
+        lines: [LINE_META.T],
+        walkText: '1號出口徒步約 3 分',
+        address: '東京都江東区東陽3-1-7',
+        hours: '週四–週六 11:00–17:00',
+        lattePrice: '熱拿鐵 ¥500',
+        roastTag: '中深焙 · 焦糖味不苦',
+        notes: '住處附近的手工甜甜圈名店（蓬鬆不油膩），驚喜發現中深焙熱拿鐵有濃厚咖啡香與焦糖味、不焦苦，¥500 CP 值極高！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DfZFHPSElYV',
+        mapUrl: 'https://maps.app.goo.gl/tRSBvdNPtHExBo6o6?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'bongen-nihonbashi',
+        date: '2026.11.05',
+        name: 'BONGENCOFFEE Tokyo Nihonbashi',
+        area: '日本橋 / 京橋 · 中央區',
+        station: '宝町駅 / 日本橋駅',
+        stationCoords: [35.676198, 139.772599],
+        stations: [{ name: '宝町駅', coords: [35.676198, 139.772599], lines: ['A'] }, { name: '日本橋駅', coords: [35.682527, 139.773717], lines: ['T', 'G', 'A'] }, { name: '八丁堀駅', coords: [35.6746, 139.777629], lines: ['H'] }],
+        shopCoords: [35.6776, 139.7745],
+        lines: [LINE_META.A, LINE_META.T, LINE_META.G, LINE_META.H],
+        walkText: '寶町徒步約 3 分 / 日本橋徒步約 7 分',
+        address: '東京都中央区京橋1-19-4',
+        hours: '依門市公告',
+        lattePrice: '冰BONGEN招牌(深焙) ¥990',
+        roastTag: '深焙 · KOPIKO咖啡糖甜',
+        notes: '盆栽美學排隊名店二號店（座位比本店多）。深焙冰拿鐵仍濃醇香，帶有 KOPIKO 咖啡糖的甜味且不焦苦，人生冰拿鐵之一！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DfWnjHJFLzI',
+        mapUrl: 'https://maps.app.goo.gl/K6WTh1tq5kR2biGQ9?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'roppongi-coffee',
+        date: '2026.11.04',
+        name: 'Roppongi Coffee 本店',
+        area: '六本木 · 港區',
+        station: '六本木駅',
+        stationCoords: [35.662685, 139.731131],
+        shopCoords: [35.662675, 139.730491],
+        lines: [LINE_META.H, LINE_META.E],
+        walkText: '2號出口徒步約 1 分',
+        address: '東京都港区六本木7-15-12 JSSビル1F',
+        hours: '平日 08:30–18:00 / 週末 10:00–18:00',
+        lattePrice: '熱拿鐵 (M) ¥720',
+        roastTag: '中/中深焙 · 奶感順口',
+        notes: '主打快速外帶的半開放式咖啡吧。牛奶味較明顯、順口不苦，中規中矩適合上班族日常外帶；想重一點可試 Flat White。',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DfT5evbkqWR',
+        mapUrl: 'https://maps.app.goo.gl/GZ6zD2iuEJmYiVJC9?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'think-coffee',
+        date: '2026.11.02',
+        name: 'think coffee',
+        area: '神田錦町 · 千代田區',
+        station: '竹橋駅',
+        stationCoords: [35.690195, 139.758401],
+        stations: [{ name: '竹橋駅', coords: [35.690195, 139.758401], lines: ['T'] }, { name: '神保町駅', coords: [35.695963, 139.758061], lines: ['Z', 'I', 'S'] }, { name: '淡路町駅', coords: [35.694732, 139.767475], lines: ['M'] }],
+        shopCoords: [35.691358, 139.762944],
+        lines: [LINE_META.T, LINE_META.Z, LINE_META.I, LINE_META.S, LINE_META.M],
+        walkText: '3b出口徒步約 5 分',
+        address: '東京都千代田区神田錦町2-9-15 1-2F',
+        hours: '07:30 起營業（平日至 18:30）',
+        lattePrice: '熱拿鐵 (M) ¥650（外帶+¥50）',
+        roastTag: '中焙 · 可可味無苦感',
+        notes: '紐約曼哈頓品牌日本首店，採光挑高且親子友善（6樓有可預約兒童空間）。中焙熱拿鐵有可可香、順口無苦味，內用較划算！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DfPISbdEuT7',
+        mapUrl: 'https://maps.app.goo.gl/yUG8w6fVhJhS4iLD7?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'streamer-shintora',
+        date: '2026.11.01',
+        name: 'Streamer Coffee Company 新虎店',
+        area: '虎之門 / 西新橋 · 港區',
+        station: '虎ノ門駅',
+        stationCoords: [35.670185, 139.74988],
+        stations: [{ name: '虎ノ門駅', coords: [35.670185, 139.74988], lines: ['G'] }, { name: '虎ノ門ヒルズ駅', coords: [35.667486, 139.74778], lines: ['H'] }],
+        shopCoords: [35.664691, 139.751312],
+        lines: [LINE_META.G, LINE_META.H],
+        walkText: '虎之門/新橋徒步約 7–10 分',
+        address: '東京都港区西新橋3-5-9 HOYO新虎ビル1F',
+        hours: '08:00–18:00',
+        lattePrice: '招牌 ¥820 / 蘋果拿鐵 ¥980',
+        roastTag: '中深焙 · 牛奶糖甜',
+        notes: '拉花世界冠軍創辦！21g 豆取前中段精華萃取完全不苦：招牌拿鐵帶牛奶糖甜感，限定肉桂蘋果拿鐵拉花超精緻，必內用！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DfMh05wElg9',
+        mapUrl: 'https://maps.app.goo.gl/BbbCz68GY3GRwhFq6?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'iki-espresso',
+        date: '2026.10.31',
+        name: 'iki Espresso',
+        area: '清澄白河 · 江東區',
+        station: '清澄白河駅',
+        stationCoords: [35.682246, 139.798779],
+        stations: [{ name: '清澄白河駅', coords: [35.682246, 139.798779], lines: ['Z', 'E'] }, { name: '森下駅', coords: [35.688011, 139.79825], lines: ['E', 'S'] }],
+        shopCoords: [35.684506, 139.796685],
+        lines: [LINE_META.Z, LINE_META.E, LINE_META.S],
+        walkText: 'A1出口徒步約 4 分',
+        address: '東京都江東区常盤2-2-12 1F',
+        hours: '平日 08:00–17:00 / 週末 08:00–18:00',
+        lattePrice: '冰拿鐵 ¥750',
+        roastTag: '中深焙 · 尾韻煙燻感',
+        notes: '紐澳系親子寵物友善名店，外帶可掃 QR Code 分流超快。冰拿鐵冰塊不多且咖啡香濃醇，尾韻帶獨特煙燻味很有特色！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DfKMwdhEiZt',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'mermaid-ikebukuro',
+        date: '2026.10.30',
+        name: 'Mermaid Coffee Roasters 池袋本店',
+        area: '東池袋 · 豐島區',
+        station: '池袋駅',
+        stationCoords: [35.729253, 139.712038],
+        shopCoords: [35.729266, 139.716029],
+        lines: [LINE_META.M, LINE_META.Y, LINE_META.F],
+        walkText: '東口徒步約 4–5 分',
+        address: '東京都豊島区東池袋1-23-4',
+        hours: '08:00 / 09:00–22:00',
+        lattePrice: '熱拿鐵 (淺焙) ¥690',
+        roastTag: '淺焙 · 果香鮮奶茶感',
+        notes: '滿滿美人魚元素與試飲吧檯，服務熱情滿分！選衣索比亞淺焙豆做熱拿鐵，入口有果香不酸，尾韻像在喝鮮奶茶超好喝！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DfHvj0Nknve',
+        mapUrl: 'https://maps.app.goo.gl/DH6QkCbFnq4n2XeC8?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'donish-kagurazaka',
+        date: '2026.10.27',
+        name: 'Donish 神楽坂コーヒースタンド',
+        area: '神樂坂 · 新宿區',
+        station: '神楽坂駅',
+        stationCoords: [35.703819, 139.734656],
+        stations: [{ name: '神楽坂駅', coords: [35.703819, 139.734656], lines: ['T'] }, { name: '牛込神楽坂駅', coords: [35.700993, 139.736131], lines: ['E'] }],
+        shopCoords: [35.700844, 139.738162],
+        lines: [LINE_META.T, LINE_META.E],
+        walkText: '牛込神樂坂/神樂坂徒步約 4–6 分',
+        address: '東京都新宿区袋町5-1 Faro神楽坂1F',
+        hours: '10:00–17:00',
+        lattePrice: '熱拿鐵 ¥700（冰 ¥750）',
+        roastTag: '醇厚 · 入口偏苦',
+        notes: '神樂坂巷弄內的隱密小店，氛圍舒適並有季節水果美式（如芒果美式）。熱拿鐵拉花漂亮但入口偏苦，下次改試水果美式。',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/De_WSdFkqf-',
+        mapUrl: 'https://maps.app.goo.gl/EaEwZSisxH3u1Bay7?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'good-coffee-farms',
+        date: '2026.10.26',
+        name: 'GOOD COFFEE FARMS Cafe & Bar',
+        area: '日本橋 · 中央區',
+        station: '日本橋駅',
+        stationCoords: [35.682527, 139.773717],
+        shopCoords: [35.679735, 139.773161],
+        lines: [LINE_META.T, LINE_META.G, LINE_META.A],
+        walkText: 'B1出口徒步約 3 分',
+        address: '東京都中央区日本橋3-1-3 1F',
+        hours: '平日 07:00–21:30 / 8點早開',
+        lattePrice: '大杯中焙總計 ¥1,540(未稅)',
+        roastTag: '中焙 · 黑巧克力偏苦',
+        notes: '與中南美洲小農合作的永續咖啡，全機台點餐。中焙大杯拿鐵非常醇厚偏黑巧克力苦味；加價換豆與加大後整體價位偏高。',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/De8Ws3Tko2B',
+        mapUrl: 'https://maps.app.goo.gl/Vfq23JoVDcRn8Lqt6?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'walkabout',
+        date: '2026.10.26',
+        name: 'Walkabout',
+        area: '神田錦町 · 千代田區',
+        station: '竹橋駅',
+        stationCoords: [35.690195, 139.758401],
+        shopCoords: [35.691799, 139.763182],
+        lines: [LINE_META.T],
+        walkText: '3b出口徒步約 5 分',
+        address: '東京都千代田区神田錦町2-5-16 名古路ビル新館1F',
+        hours: '平日 07:00–19:00 / 週末 08:00–18:00',
+        lattePrice: '拿鐵 ¥750 / Magic ¥800',
+        roastTag: '白巧克力西瓜蜂蜜',
+        notes: '喝到墨爾本隱藏版「Magic」（double shot 取前中段精華）！當日豆子竟有真實西瓜果香卻不酸，Magic 比拿鐵更香醇！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/De7o8X3E4Yb',
+        mapUrl: 'https://maps.app.goo.gl/sgnCf7ztjrPHzHaU9?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'roar-coffee-ginza',
+        date: '2026.10.23',
+        name: 'ROAR COFFEE Tokyo Ginza',
+        area: '東銀座 · 中央區',
+        station: '東銀座駅',
+        stationCoords: [35.669434, 139.767314],
+        shopCoords: [35.670788, 139.769237],
+        lines: [LINE_META.A, LINE_META.H],
+        walkText: 'A7出口徒步約 2 分',
+        address: '東京都中央区銀座3-12-5 1F',
+        hours: '08:00–18:30',
+        lattePrice: '熱拿鐵 ¥620',
+        roastTag: '中焙堅果 / 中淺焙果香',
+        notes: '純白極簡風卻擺了日本甲冑超酷，彩虹拉花有名！中焙堅果香溫潤、中淺焙果香不酸，¥620 自家烘焙水準超高！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/De049lMEreA',
+        mapUrl: 'https://maps.app.goo.gl/kZ91dimNsiieKc317?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'kielo-coffee-asakusa',
+        date: '2026.10.22',
+        name: 'KIELO COFFEE ASAKUSA',
+        area: '淺草 · 台東區',
+        station: '浅草駅',
+        stationCoords: [35.7107, 139.797703],
+        shopCoords: [35.709879, 139.795479],
+        lines: [LINE_META.G, LINE_META.A],
+        walkText: '徒步約 3–4 分',
+        address: '東京都台東区浅草エリア',
+        hours: '09:00–18:00',
+        lattePrice: '冰拿鐵 ¥900',
+        roastTag: 'GUJI HAMBELA · 莓果味',
+        notes: '淺草雷門旁精品咖啡（內用位少且每人需點一份，帶小孩需注意）。選無焦苦的 GUJI HAMBELA 豆，冰拿鐵大冰塊融慢且莓果香十足！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DeylWm8kgL2',
+        mapUrl: 'https://maps.app.goo.gl/KDDEHVCM5KPZ4sLL6?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'maruzen-tea-asakusa',
+        date: '2026.10.22',
+        name: 'MARUZEN Tea Roastery 浅草',
+        area: '淺草 · 台東區',
+        station: '浅草駅',
+        stationCoords: [35.7107, 139.797703],
+        shopCoords: [35.712765, 139.796713],
+        lines: [LINE_META.G, LINE_META.A],
+        walkText: '徒步約 3 分',
+        address: '東京都台東区浅草1-36-2 1-2F',
+        hours: '10:00–18:00',
+        lattePrice: '宇治抹茶 GELATO ¥1,800',
+        roastTag: '現刷抹茶 · 濃郁不苦澀',
+        notes: '淺草抹茶專門店，店員面前現刷介紹。宇治抹茶 Gelato 搭一球抹茶一球牛奶冰淇淋與現沖宇治抹茶，濃郁卻完全不苦澀！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DeylWm8kgL2',
+        mapUrl: 'https://maps.app.goo.gl/nwx6xUhT8FZ4FggKA?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'cafe-suu-stay',
+        date: '2026.10.21',
+        name: 'cafe SUU & stay',
+        area: '押上 / 晴空塔 · 墨田區',
+        station: '押上駅',
+        stationCoords: [35.710541, 139.813352],
+        shopCoords: [35.710933, 139.815721],
+        lines: [LINE_META.Z, LINE_META.A],
+        walkText: '徒步約 3 分',
+        address: '東京都墨田区押上エリア',
+        hours: '09:00–16:00（依公告）',
+        lattePrice: '熱拿鐵 ¥700',
+        roastTag: '醇厚 · 略帶焦苦味',
+        notes: '晴空塔旁藍色獨立建築結合旅店，店內也賣百名店 HARE GINZA 配方咖哩。熱拿鐵醇厚有香但略帶焦苦，空間舒適還巧遇台灣人！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DewIZECEkd_',
+        mapUrl: 'https://maps.app.goo.gl/xrtGJ7bhRMwFyHrg8?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'selection-coffee',
+        date: '2026.10.20',
+        name: 'SELECTION Coffee',
+        area: '人形町 / 日本橋堀留町 · 中央區',
+        station: '人形町駅',
+        stationCoords: [35.68632, 139.782547],
+        shopCoords: [35.687558, 139.780154],
+        lines: [LINE_META.H, LINE_META.A],
+        walkText: 'A5出口徒步約 4 分',
+        address: '東京都中央区日本橋堀留町1-9-2 1F',
+        hours: '平日 08:45–17:00 / 週末 09:15–17:30',
+        lattePrice: '熱拿鐵(今日2號豆) ¥1,180',
+        roastTag: '肉桂果香 · 層次豐富',
+        notes: '精選全球烘焙廠豆單且英文極佳！聞香挑選 2 號豆做拿鐵，帶肉桂與果香層次、口齒留香；下次想試招牌藝伎蒙布朗！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DetmkVSkqyU',
+        mapUrl: 'https://maps.app.goo.gl/4bd14eweJLAt5ijX8?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'depot-tokyo',
+        date: '2026.10.19',
+        name: 'DEPOT',
+        area: '東京車站 B1 · 千代田區',
+        station: '東京駅 / 大手町駅',
+        stationCoords: [35.68104, 139.767106],
+        shopCoords: [35.6816, 139.7681],
+        lines: [LINE_META.M, LINE_META.T, LINE_META.C, LINE_META.Z, LINE_META.I],
+        walkText: '東京站 B1 站內直通',
+        address: '東京都千代田区丸の内1-9-1 東京駅 B1F',
+        hours: '07:00 起營業',
+        lattePrice: '熱拿鐵 ¥680 / 布丁 ¥550',
+        roastTag: '濃厚偏苦 · 配焦糖布丁',
+        notes: '早上7點開門的咖啡百名店！拿鐵濃厚但偏苦，搭配淋上咖啡焦糖醬的苦甜大人系布丁剛剛好，來東京站必吃一顆！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DeqAQZckvb2',
+        mapUrl: 'https://maps.app.goo.gl/d8ThTbzxo3Vq1Arf6?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'sunday-zoo',
+        date: '2026.10.17',
+        name: 'sunday zoo',
+        area: '木場公園 / 平野 · 江東區',
+        station: '木場駅',
+        stationCoords: [35.66938, 139.806735],
+        stations: [{ name: '木場駅', coords: [35.66938, 139.806735], lines: ['T'] }, { name: '清澄白河駅', coords: [35.682246, 139.798779], lines: ['Z', 'E'] }],
+        shopCoords: [35.676809, 139.803007],
+        lines: [LINE_META.T, LINE_META.Z, LINE_META.E],
+        walkText: '木場/清澄白河徒步約 8–10 分',
+        address: '東京都江東区平野2-17-4-101',
+        hours: '週五–週日 12:00–17:00',
+        lattePrice: '熱拿鐵 (濃) ¥650',
+        roastTag: '濃厚順口 · 老夫妻手作',
+        notes: '木場公園旁一對熱情老夫妻經營的小店，可選一般或濃拿鐵。濃拿鐵第一口微苦但隨即散發濃厚咖啡香，非常順口！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/Dell1MYEhu4',
+        mapUrl: 'https://maps.app.goo.gl/KfWMn2HqvrN2t24r5?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'byronbay-nihonbashi',
+        date: '2026.10.16',
+        name: 'BYRONBAY coffee COMPANY 日本橋店',
+        area: '日本橋本町 / 三越前 · 中央區',
+        station: '日本橋駅',
+        stationCoords: [35.682527, 139.773717],
+        stations: [{ name: '日本橋駅', coords: [35.682527, 139.773717], lines: ['G', 'T', 'A'] }, { name: '三越前駅', coords: [35.686534, 139.773836], lines: ['G', 'Z'] }],
+        shopCoords: [35.68511, 139.777624],
+        lines: [LINE_META.G, LINE_META.Z, LINE_META.T, LINE_META.A],
+        walkText: '三越前/日本橋徒步約 5–6 分',
+        address: '東京都中央区日本橋本町1-5-2 3F',
+        hours: '平日 08:00 / 週末 08:30 起',
+        lattePrice: '熱拿鐵 小 ¥530 / 中 ¥580',
+        roastTag: '焦糖味 · 渾厚滑順不苦',
+        notes: '澳洲海邊風格咖啡店，使用自家莊園有機豆並濾除苦澀尾段！拿鐵充滿我最愛的焦糖味，渾厚滑順完全不苦，非常好喝！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DejJ_p5EjBb',
+        mapUrl: 'https://maps.app.goo.gl/HEMPGgVSepCB6LUVA?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'rokumei-coffee',
+        date: '2026.10.14',
+        name: 'ROKUMEI COFFEE グランスタ丸の内店',
+        area: '東京車站 B1 · 千代田區',
+        station: '東京駅 / 大手町駅',
+        stationCoords: [35.68104, 139.767106],
+        shopCoords: [35.6805, 139.7662],
+        lines: [LINE_META.M, LINE_META.T, LINE_META.C, LINE_META.Z, LINE_META.I],
+        walkText: '東京站丸之內地下1樓',
+        address: '東京都千代田区丸の内1-9-1 GRANSTA Marunouchi B1F',
+        hours: '07:00 起營業',
+        lattePrice: '深焙 / 淺焙熱拿鐵 均 ¥680',
+        roastTag: '深焙巧克力 / 淺焙果香',
+        notes: '1974 奈良發跡的鹿商標名店，早上7點即營業。深焙有巧克力香不苦、淺焙有果香不酸，兩種都濃醇順口好喝，一定再訪！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/Dedmpl-EoEO',
+        mapUrl: 'https://maps.app.goo.gl/V3Wfo1n84mjRW7VR7?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'aozora-kiba',
+        date: '2026.10.13',
+        name: 'ロースターコーヒー AOZORA',
+        area: '東陽 / 木場 · 江東區',
+        station: '木場駅',
+        stationCoords: [35.66938, 139.806735],
+        shopCoords: [35.669167, 139.81093],
+        lines: [LINE_META.T],
+        walkText: '木場/東陽町徒步約 5 分',
+        address: '東京都江東区東陽3-20-4',
+        hours: '週一公休',
+        lattePrice: '熱拿鐵 ¥450',
+        roastTag: '自家烘焙 · 順口不苦',
+        notes: '木場站與東陽町站中間的自家烘焙店，進門就聞到濃厚咖啡香。熱拿鐵順口不苦且 ¥450 CP 值極高，住處附近隨時想喝的好選擇！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DebGe1akp6I',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'mikado-nihonbashi',
+        date: '2026.10.12',
+        name: 'MIKADO 咖啡館 日本橋本店 ミカド珈琲店',
+        area: '日本橋室町 / 三越前 · 中央區',
+        station: '日本橋駅',
+        stationCoords: [35.682527, 139.773717],
+        stations: [{ name: '日本橋駅', coords: [35.682527, 139.773717], lines: ['G', 'T', 'A'] }, { name: '三越前駅', coords: [35.686534, 139.773836], lines: ['G', 'Z'] }],
+        shopCoords: [35.685799, 139.775169],
+        lines: [LINE_META.G, LINE_META.Z, LINE_META.T, LINE_META.A],
+        walkText: '三越前/日本橋徒步約 3–5 分',
+        address: '東京都中央区日本橋室町1-6-7',
+        hours: '07:00 起營業',
+        lattePrice: '熱拿鐵 ¥600',
+        roastTag: '經典洋式 · 中規中矩',
+        notes: '1948 年創業的傳統日本洋式咖啡廳，早上7點即開門。熱拿鐵偏小杯中規中矩，最受歡迎的是招牌摩卡咖啡＋冰淇淋，下次要試！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DeY0Z2JEmKC',
+        mapUrl: 'https://maps.app.goo.gl/3TVxaeMyGr8RkFXR7?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'roastery-nozy',
+        date: '2026.10.11',
+        name: 'THE ROASTERY by NOZY COFFEE',
+        area: '原宿 / 神宮前 · 渋谷區',
+        station: '明治神宮前駅',
+        stationCoords: [35.669214, 139.703858],
+        shopCoords: [35.665554, 139.70476],
+        lines: [LINE_META.C, LINE_META.F],
+        walkText: '徒步約 5 分',
+        address: '東京都渋谷区神宮前5-17-13',
+        hours: '10:00–20:00',
+        lattePrice: '冰拿鐵 (少冰 12oz) ¥980',
+        roastTag: '巴西豆 · 像淺焙奶油香',
+        roastGroups: ['LIGHT'],
+        notes: '原宿明治神宮前質感精品咖啡，每日兩種豆可選。選巴西豆做少冰冰拿鐵，像淺焙帶特殊奶油香卻完全不酸，還可免費補牛奶！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DeWJpb8klzF',
+        mapUrl: 'https://maps.app.goo.gl/iTm1ZURvVVbEjpfG7?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'fabcafe-fuji',
+        date: '2026.10.9',
+        name: 'FabCafe Fuji',
+        area: '下吉田 · 山梨縣富士吉田市',
+        station: '下吉田駅',
+        stationCoords: [35.497681, 138.803314],
+        shopCoords: [35.49312, 138.804026],
+        lines: [LINE_META.FJ],
+        walkText: '徒步約 6 分（日川時計店旁）',
+        address: '山梨県富士吉田市下吉田3-5-16',
+        hours: '08:00–17:00（週二公休）',
+        lattePrice: '冰拿鐵 (少冰) ¥650',
+        roastTag: '濃醇順口 · 完全不苦',
+        notes: '日川時計店富士山斑馬線旁的文青咖啡館（旁有 Hostel）。少冰冰拿鐵順口有特殊香味、完全不苦，邊喝咖啡邊賞富士山超讚！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DeQ_WCDEoRD',
+        mapUrl: 'https://maps.app.goo.gl/WS9ncfPSBKbBEGPW7?g_st',
+        region: 'fuji'
+      },
+      {
+        id: 'chooze-coffee',
+        date: '2026.10.7',
+        name: 'CHOOZE COFFEE',
+        area: '日本橋 · 中央區',
+        station: '日本橋駅',
+        stationCoords: [35.682527, 139.773717],
+        shopCoords: [35.68232, 139.775535],
+        lines: [LINE_META.T, LINE_META.G, LINE_META.A],
+        walkText: 'D4出口旁徒步約 1 分',
+        address: '東京都中央区日本橋1-13-1 日鉄日本橋ビル1F',
+        hours: '平日 07:30 起營業',
+        lattePrice: '熱拿鐵 (L) ¥590',
+        roastTag: '厚重濃醇 · 略有苦味',
+        notes: '日本橋站 D4 出口旁，現代簡潔風格且可客製化咖啡因濃度！大杯熱拿鐵濃醇香屬厚重型、略有苦味，適合運動完或上班前來一杯。',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DeK-_xikuvm',
+        mapUrl: 'https://maps.app.goo.gl/9uuYkWBbQoLiHkx77?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'blue-bottle-kiyosumi',
+        date: '2026.10.3',
+        name: '藍瓶咖啡 清澄白河 Blue Bottle Coffee',
+        area: '清澄白河 / 平野 · 江東區',
+        station: '清澄白河駅',
+        stationCoords: [35.682246, 139.798779],
+        shopCoords: [35.677784, 139.800607],
+        lines: [LINE_META.Z, LINE_META.E],
+        walkText: '徒步約 6 分',
+        address: '東京都江東区平野1-4-8',
+        hours: '08:00–19:00',
+        lattePrice: '熱拿鐵 Blend ¥690',
+        roastTag: '經典配方 · 厚實不苦',
+        notes: '朝聖日本第一家藍瓶！熱拿鐵 Blend 一如往常咖啡味厚實且不苦又順口，店外還有咖啡豆販賣機，店員英文很好。',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DeDnWiTEqOn',
+        mapUrl: 'https://maps.app.goo.gl/vpwR85N7MddSsYKt8?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'baku-coffee-roasters',
+        date: '2026.10.2',
+        name: 'BAKU Coffee Roasters 莫珈琲焙煎所',
+        area: '門前仲町 · 江東區',
+        station: '門前仲町駅',
+        stationCoords: [35.672078, 139.795636],
+        shopCoords: [35.67063, 139.800372],
+        lines: [LINE_META.T, LINE_META.E],
+        walkText: '徒步約 5 分',
+        address: '東京都江東区富岡エリア',
+        hours: '依門市公告',
+        lattePrice: '熱拿鐵 ¥600–700 / 布丁 ¥400',
+        roastTag: '厚重濃醇 · 特別香氣不苦',
+        notes: 'Threads 網友推薦名店，老闆很有個性。熱拿鐵厚重且有特別香味、完全不苦，搭配經典手工布丁非常合拍！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DeAuSgREhOg',
+        mapUrl: 'https://maps.app.goo.gl/q6MP6ju1B3uYHfgF8?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'egg-baby-cafe',
+        date: '2026.10.1',
+        name: 'egg baby café',
+        area: '御徒町 / 上野 · 台東區',
+        station: '仲御徒町駅',
+        stationCoords: [35.706588, 139.776202],
+        stations: [{ name: '仲御徒町駅', coords: [35.706588, 139.776202], lines: ['H'] }, { name: '上野広小路駅', coords: [35.707653, 139.773014], lines: ['G'] }],
+        shopCoords: [35.70526, 139.774281],
+        lines: [LINE_META.H, LINE_META.G],
+        walkText: '徒步約 3–4 分',
+        address: '東京都台東区上野5-10-9',
+        hours: '10:00–22:00',
+        lattePrice: '早午餐加點熱拿鐵 +¥380',
+        roastTag: '拉花漂亮 · 咖啡味偏淡',
+        notes: '御徒町高架橋下人氣早午餐店。熱拿鐵拉花漂亮但咖啡味較淡，感覺像全自動咖啡機出品，比較推薦專程來吃早午餐與布丁！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/Dd9AvL4EjWe',
+        mapUrl: 'https://maps.app.goo.gl/zjNjVvRNND1xw3ME7?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'shi-ten-coffee',
+        date: '2026.10.1',
+        name: 'SHI-TEN coffee',
+        area: '末廣町 / 外神田 · 千代田區',
+        station: '末広町駅',
+        stationCoords: [35.702943, 139.771672],
+        stations: [{ name: '末広町駅', coords: [35.702943, 139.771672], lines: ['G'] }, { name: '仲御徒町駅', coords: [35.706588, 139.776202], lines: ['H'] }],
+        shopCoords: [35.703286, 139.772083],
+        lines: [LINE_META.G, LINE_META.H],
+        walkText: '末廣町徒步約 2 分',
+        address: '東京都千代田区外神田5-4-12',
+        hours: '平日 08:00–17:00 / 週末 09:00–17:00',
+        lattePrice: '冰拿鐵 (L) ¥700',
+        roastTag: '奶味較重 · 順口親民',
+        notes: '末廣町與仲御徒町之間的小巧咖啡吧。大杯冰拿鐵奶味較重、喝起來順口，價格親民 CP 值不錯，上班前順路外帶很方便。',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/Dd9Bsd-kjE-',
+        mapUrl: 'https://maps.app.goo.gl/eDTgg6qcx4mghCir6?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'raw-coffee',
+        date: '2026.9.30',
+        name: 'RAW COFFEE',
+        area: '木場公園 / 平野 · 江東區',
+        station: '木場駅',
+        stationCoords: [35.66938, 139.806735],
+        stations: [{ name: '木場駅', coords: [35.66938, 139.806735], lines: ['T'] }, { name: '清澄白河駅', coords: [35.682246, 139.798779], lines: ['Z', 'E'] }],
+        shopCoords: [35.676356, 139.806724],
+        lines: [LINE_META.T, LINE_META.Z, LINE_META.E],
+        walkText: '木場/清澄白河徒步約 8–10 分',
+        address: '東京都江東区平野3-2-10 ヒマワリビル1F',
+        hours: '依門市公告',
+        lattePrice: '熱拿鐵 ¥700 / 柳橙美式 ¥850',
+        roastTag: '焦糖味 · 惜無大杯',
+        notes: '木場公園旁的質感小店。熱拿鐵帶有喜歡的焦糖香氣且順口，也有清爽的柳橙美式，可惜沒有大杯規格可以點。',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/Dd6mP_-EkVI',
+        mapUrl: 'https://maps.app.goo.gl/UErmw7YnhxZViZmD9?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'goodcoffee-toyocho',
+        date: '2026.9.29',
+        name: 'goodcoffee 東陽町 by goodroom',
+        area: '東陽町 / 南砂 · 江東區',
+        station: '東陽町駅',
+        stationCoords: [35.669631, 139.817706],
+        shopCoords: [35.671464, 139.819929],
+        lines: [LINE_META.T],
+        walkText: '3號出口徒步約 3 分',
+        address: '東京都江東区南砂2-5-14 Toyocho green+ 1F',
+        hours: '依門市公告',
+        lattePrice: '熱拿鐵 ¥600',
+        roastTag: '醇厚不苦 · 帶果香',
+        notes: '店員仔細秤量咖啡豆與牛奶比例，用心製作每一杯。熱拿鐵喝起來醇厚不苦，還帶點果香尾韻，非常好喝！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/Dd246aIkvYe',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
+        id: 'b2-toyocho',
+        date: '2026.9.17',
+        name: 'B² ビースクエアード 東陽町店',
+        area: '東陽町 · 江東區',
+        station: '東陽町駅',
+        stationCoords: [35.669631, 139.817706],
+        shopCoords: [35.669445, 139.820793],
+        lines: [LINE_META.T],
+        walkText: '徒步約 3 分',
+        address: '東京都江東区東陽5-29-17',
+        hours: '08:00 起營業',
+        lattePrice: '熱拿鐵 M ¥500 / L ¥650',
+        roastTag: '中深焙 · 第一口微苦後順',
+        notes: '清澄白河名店分店，早上8點開門且有賣現烤麵包與肉桂捲！中深焙熱拿鐵第一口微苦，但後面越喝越順口。',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DdiRs6gEhs2',
+        mapUrl: 'https://maps.app.goo.gl/eMrzGv2CMpQuKkJE8?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'hanabana-monnaka',
+        date: '2026.9.16',
+        name: '花ナ々ナ 門前仲町',
+        area: '門前仲町 · 江東區',
+        station: '門前仲町駅',
+        stationCoords: [35.672078, 139.795636],
+        shopCoords: [35.672155, 139.797742],
+        lines: [LINE_META.T, LINE_META.E],
+        walkText: '徒步約 2 分',
+        address: '東京都江東区富岡1-14-5',
+        hours: '08:00–18:00',
+        lattePrice: '雞腿法式吐司 ¥1,300 / 熱拿鐵 +¥500',
+        roastTag: '濃醇不苦 · 搭法式吐司絕配',
+        notes: '「パンとエスプレッソと」體系花藝咖啡廳，窗外有公園遊樂場！熱拿鐵濃醇不苦，搭配雞腿法式吐司超級好吃！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DdgMHc_EjeV',
+        mapUrl: 'https://maps.app.goo.gl/nypQbvB2mAa55wXA6?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'wood-grain-kiba',
+        date: '2026.9.15',
+        name: 'wood grain',
+        area: '木場 · 江東區',
+        station: '木場駅',
+        stationCoords: [35.66938, 139.806735],
+        shopCoords: [35.669185, 139.80604],
+        lines: [LINE_META.T],
+        walkText: '4b出口徒步約 1 分',
+        address: '東京都江東区木場5-2-5 阿部ビル 1F',
+        hours: '07:00 起營業',
+        lattePrice: '熱拿鐵 ¥400 / 三明治 ¥700–800',
+        roastTag: '溫潤平衡 · 不苦不酸',
+        notes: '木場站 4b 出口旁早上7點就開門！熱拿鐵只要 ¥400，不苦不酸非常順口，搭配手作三明治是上班前超棒的早餐選擇。',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/Ddh41trkoSs',
+        mapUrl: 'https://maps.app.goo.gl/FeGzNLNouxJCSFZ58?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'watson-caffe-todaimae',
+        date: '2026.9.15',
+        name: 'Watson Caffe 東大前店',
+        area: '本鄉 / 東大前 · 文京區',
+        station: '東大前駅',
+        stationCoords: [35.717757, 139.75806],
+        shopCoords: [35.714674, 139.75879],
+        lines: [LINE_META.N],
+        walkText: '1號出口徒步約 4 分',
+        address: '東京都文京区本郷6-25-14',
+        hours: '10:00–19:00（週三公休）',
+        lattePrice: '冰拿鐵 ¥700',
+        roastTag: '順口不苦不酸 · 附巧克力',
+        notes: '東京大學本鄉校區旁的古民家風咖啡巧克力專門店。冰拿鐵順口不苦不酸，點咖啡還會貼心附贈一小塊自家巧克力！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DdgKYl6klLC',
+        mapUrl: 'https://maps.app.goo.gl/79HDmYkMf5vea8Ti6?g_st',
+        region: 'tokyo'
+      },
+      {
+        id: 'uni-coffee-akarenga',
+        date: '近期貼文',
+        name: 'UNI COFFEE ROASTERY 横浜赤レンガ倉庫店',
+        area: '新港 · 橫濱市',
+        station: '馬車道駅',
+        stationCoords: [35.450167, 139.636165],
+        shopCoords: [35.452143, 139.642751],
+        lines: [LINE_META.MM],
+        walkText: '6號出口徒步約 10 分',
+        address: '神奈川県横浜市中区新港1-1-1 横浜赤レンガ倉庫1号館 1F',
+        hours: '09:00–20:00',
+        lattePrice: '飲品 / 生甜甜圈',
+        roastTag: '橫濱限定',
+        notes: '位於橫濱紅磚倉庫 1 號館 1 樓的布魯克林風格空間，提供紅磚倉庫限定飲品與話題人氣「生甜甜圈」。',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/Dfrs9SMEqA8',
+        mapUrl: '',
+        region: 'yokohama'
+      },
+      {
+        id: 'sawamura-roastery',
+        date: '2026.10.29',
+        name: 'Sawamura Roastery 沢村ロースタリー 軽井沢',
+        area: '舊輕井澤 · 長野縣',
+        station: '軽井沢駅 (舊輕井澤)',
+        stationCoords: [36.3426, 138.635],
+        shopCoords: [36.35489, 138.6334],
+        lines: [LINE_META.SR],
+        walkText: '舊輕井澤區域',
+        address: '長野県北佐久郡軽井沢町軽井沢8-11',
+        hours: '07:00–20:00 / 21:00',
+        lattePrice: '熱拿鐵 ¥715',
+        roastTag: '中淺焙 · 佛手柑鮮奶茶感',
+        notes: '店內巨大烘豆機超壯觀！中淺焙衣索比亞豆帶佛手柑、茉莉花、白桃與紅茶香氣，配鮮奶呈現驚豔的「鮮奶茶」口感！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DfEe9_kEmdW',
+        mapUrl: 'https://maps.app.goo.gl/CBqgVNLb8VJM8pcd6?g_st',
+        region: 'karuizawa'
+      },
+      {
+        id: 'some-of-life-brewers',
+        date: '2026.10.28',
+        name: 'SOME of LIFE BREWERS',
+        area: '中輕井澤 · 長野縣',
+        station: '中軽井沢駅',
+        stationCoords: [36.347594, 138.592555],
+        shopCoords: [36.3498, 138.5908],
+        lines: [LINE_META.SR],
+        walkText: '徒步約 2–4 分',
+        address: '長野県北佐久郡軽井沢町中軽井沢17-8',
+        hours: '08:30–17:00',
+        lattePrice: '熱拿鐵 ¥700',
+        roastTag: '中深焙 · 焦糖滑順',
+        notes: '靜岡 NOMAD COFFEE 旗下分店，復古電視播經典 MV 氛圍慵懶。中深焙熱拿鐵濃醇滑順不焦苦，帶迷人焦糖味！',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/Dfhc-FnEhh4',
+        mapUrl: 'https://maps.app.goo.gl/476jyjdeuoc9xUZi8?g_st',
+        region: 'karuizawa'
+      },
+      {
+        id: 'maruyama-harunire',
+        date: '2026.10.28',
+        name: '丸山珈琲 ハルニレテラス店 (榆樹街小鎮)',
+        area: '星野榆樹街小鎮 · 輕井澤',
+        station: '中軽井沢駅',
+        stationCoords: [36.347594, 138.592555],
+        shopCoords: [36.359048, 138.590487],
+        lines: [LINE_META.SR],
+        walkText: '榆樹街小鎮內',
+        address: '長野県北佐久郡軽井沢町長倉2145-5 ハルニレテラス',
+        hours: '08:00 起營業',
+        lattePrice: '熱拿鐵 (M) ¥650',
+        roastTag: '中深焙 · 醇厚微苦',
+        notes: '輕井澤賞楓必踩在地名店，早上8點開門並售有限定咖啡豆與霜淇淋。咖啡香氣非常醇厚、拉花漂亮，但屬中深焙略有苦味。',
+        threadsUrl: 'https://www.threads.com/@orlando071233/post/DfCWcv0EqxK',
+        mapUrl: 'https://maps.app.goo.gl/wj1rPzZAn3KGNPWV6?g_st',
+        region: 'karuizawa'
+      }
+    ];
+
+    const STORAGE_KEY = 'threads_tokyo_coffee_map_v49';
+    const REVIEWS_STORAGE_KEY = 'threads_tokyo_coffee_reviews_v1';
+    // 若要讓所有訪客共享評分與留言，填入 Supabase 專案 URL 與 Anon Key 即可自動同步
+    const SUPABASE_URL = '';
+    const SUPABASE_ANON_KEY = '';
+    // 「東京跑咖人回饋」已改為嵌入 Google 表單（回覆會自動通知作者信箱）
+    const OWNER_EMAIL = 'chiangyuchen923@gmail.com';
+    const GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSe9-aAG2rOZavCUM_iCjCBZiyO3oXW1arA8KSIFVfB6tSQJYg/viewform';
+
+    function loadReviews() {
+      try {
+        const saved = localStorage.getItem(REVIEWS_STORAGE_KEY);
+        if (saved) return JSON.parse(saved) || {};
+      } catch (e) {}
+      return {};
+    }
+
+    function saveReviews(data) {
+      try {
+        localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    let reviewsByShop = loadReviews();
+    let reviewTargetShopId = null;
+    let selectedStars = 5;
+
+    function getShopReviewStats(shopId) {
+      const list = reviewsByShop[shopId] || [];
+      if (list.length === 0) return { avg: 0, count: 0, list };
+      const sum = list.reduce((acc, r) => acc + Number(r.rating || 0), 0);
+      return { avg: (sum / list.length).toFixed(1), count: list.length, list };
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[m]);
+    }
+
+    async function syncReviewsFromSupabase() {
+      if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return;
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/coffee_reviews?select=*&order=created_at.desc`, {
+          headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` }
+        });
+        if (!res.ok) return;
+        const rows = await res.json();
+        const grouped = {};
+        rows.forEach(r => {
+          if (!grouped[r.shop_id]) grouped[r.shop_id] = [];
+          grouped[r.shop_id].push({
+            rating: r.rating,
+            author: r.author || '咖啡旅人',
+            comment: r.comment,
+            date: (r.created_at || '').slice(0, 10)
+          });
+        });
+        reviewsByShop = grouped;
+        saveReviews(reviewsByShop);
+        renderAll(false);
+      } catch (e) {}
+    }
+
+    function loadShops() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length >= INITIAL_SHOPS.length) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return [...INITIAL_SHOPS];
+    }
+
+    function saveShops(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    let shops = loadShops();
+    let selectedLine = 'ALL';
+    let selectedRoast = 'ALL';
+    let selectedRating = 'ALL';
+    let currentView = 'map';
+    let searchQuery = '';
+    let searchNameOnly = false;
+    let selectedQuickTags = { env: '環境舒服', taste: '咖啡順口', price: '價格合理' };
+    let activeShopId = null;
+
+    // Initialize Leaflet Map with keyless ArcGIS World Topo Map tiles
+    const map = L.map('map', { zoomControl: true }).setView([35.685, 139.76], 12);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Tiles &copy; Esri',
+      maxZoom: 19
+    }).addTo(map);
+
+    const markersLayer = L.layerGroup().addTo(map);
+    const shopMarkerMap = new Map();
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    const ROAST_META = {
+      ALL:   { code: 'ALL',   label: '全部烘焙',       color: '#2C1E16', icon: '☕' },
+      DARK:  { code: 'DARK',  label: '深焙＋中深焙',   color: '#6F3E22', icon: '🔥' },
+      LIGHT: { code: 'LIGHT', label: '中淺焙＋淺焙',   color: '#C87D4B', icon: '🌿' },
+      OTHER: { code: 'OTHER', label: '中焙／其他風味', color: '#8C7565', icon: '🫘' }
+    };
+
+    function getShopRoastGroups(shop) {
+      if (Array.isArray(shop.roastGroups) && shop.roastGroups.length > 0) return shop.roastGroups;
+      const text = (shop.roastTag || '').replace(/不焦苦/g, '');
+      const groups = [];
+      const isLight = ['淺焙', '中淺焙', 'GUJI', '西瓜', '肉桂果香', '果香鮮奶茶'].some(k => text.includes(k));
+      const isDark = ['深焙', '中深焙', '中偏深焙', '中偏中深焙', '偏苦', '焦苦', '厚重', '濃厚', '黑巧克力'].some(k => text.includes(k));
+      if (isDark) groups.push('DARK');
+      if (isLight) groups.push('LIGHT');
+      if (groups.length === 0) groups.push('OTHER');
+      return groups;
+    }
+
+    function renderRoastFilters() {
+      const container = document.getElementById('roast-filters');
+      const keys = Object.keys(ROAST_META);
+      container.innerHTML = '<span class="text-xs font-medium text-[#8C7565] mr-1">烘焙度：</span>' + keys.map(k => {
+        const meta = ROAST_META[k];
+        const active = selectedRoast === k;
+        const count = k === 'ALL'
+          ? shops.length
+          : shops.filter(s => getShopRoastGroups(s).includes(k)).length;
+        return `
+          <button type="button" data-roast="${k}"
+            class="roast-filter-btn px-2.5 py-1 rounded-full text-xs font-medium transition flex items-center gap-1 cursor-pointer border ${
+              active
+                ? 'text-white border-transparent shadow-sm'
+                : 'bg-[#FAF7F2] text-[#5C4538] border-[#E2D6C8] hover:bg-[#EFE6DA]'
+            }"
+            style="${active ? `background-color:${meta.color}` : ''}">
+            <span>${meta.icon}</span>
+            <span>${meta.label}</span>
+            <span class="opacity-75">(${count})</span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.roast-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedRoast = btn.dataset.roast;
+          renderAll(true);
+        });
+      });
+    }
+
+    const RATING_META = {
+      ALL:     { code: 'ALL',     label: '全部評分',   icon: '⭐', color: '#2C1E16' },
+      HIGH45:  { code: 'HIGH45',  label: '4.5★ 以上',  icon: '🌟', color: '#D97706' },
+      HIGH40:  { code: 'HIGH40',  label: '4.0★ 以上',  icon: '✨', color: '#C87D4B' },
+      HIGH30:  { code: 'HIGH30',  label: '3.0★ 以上',  icon: '👍', color: '#8C4A22' },
+      UNRATED: { code: 'UNRATED', label: '尚未評分',   icon: '🆕', color: '#8C7565' }
+    };
+
+    function matchesRatingFilter(shop, code) {
+      if (code === 'ALL') return true;
+      const st = getShopReviewStats(shop.id);
+      if (code === 'UNRATED') return st.count === 0;
+      if (st.count === 0) return false;
+      const avg = Number(st.avg);
+      if (code === 'HIGH45') return avg >= 4.5;
+      if (code === 'HIGH40') return avg >= 4.0;
+      if (code === 'HIGH30') return avg >= 3.0;
+      return true;
+    }
+
+    function renderRatingFilters() {
+      const container = document.getElementById('rating-filters');
+      const keys = Object.keys(RATING_META);
+      container.innerHTML = '<span class="text-xs font-medium text-[#8C7565] mr-1">評分：</span>' + keys.map(k => {
+        const meta = RATING_META[k];
+        const active = selectedRating === k;
+        const count = shops.filter(s => matchesRatingFilter(s, k)).length;
+        return `
+          <button type="button" data-rating="${k}"
+            class="rating-filter-btn px-2.5 py-1 rounded-full text-xs font-medium transition flex items-center gap-1 cursor-pointer border ${
+              active
+                ? 'text-white border-transparent shadow-sm'
+                : 'bg-[#FAF7F2] text-[#5C4538] border-[#E2D6C8] hover:bg-[#EFE6DA]'
+            }"
+            style="${active ? `background-color:${meta.color}` : ''}">
+            <span>${meta.icon}</span>
+            <span>${meta.label}</span>
+            <span class="opacity-75">(${count})</span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.rating-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedRating = btn.dataset.rating;
+          renderAll(true);
+        });
+      });
+    }
+
+    function renderRankingView() {
+      const container = document.getElementById('ranking-list');
+      const badge = document.getElementById('ranking-summary-badge');
+      const filtered = getFilteredShops();
+      const sorted = [...filtered].sort((a, b) => {
+        const sa = getShopReviewStats(a.id);
+        const sb = getShopReviewStats(b.id);
+        if (sb.count === 0 && sa.count > 0) return -1;
+        if (sa.count === 0 && sb.count > 0) return 1;
+        if (Number(sb.avg) !== Number(sa.avg)) return Number(sb.avg) - Number(sa.avg);
+        return sb.count - sa.count;
+      });
+      const ratedCount = sorted.filter(s => getShopReviewStats(s.id).count > 0).length;
+      badge.textContent = `顯示 ${sorted.length} 間（已有評分 ${ratedCount} 間）`;
+
+      container.innerHTML = sorted.map((shop, idx) => {
+        const st = getShopReviewStats(shop.id);
+        const medal = st.count === 0 ? `#${idx + 1}` : (idx === 0 ? '🥇 #1' : idx === 1 ? '🥈 #2' : idx === 2 ? '🥉 #3' : `#${idx + 1}`);
+        const tagCounts = {};
+        st.list.forEach(r => {
+          (r.comment || '').split('｜').forEach(t => {
+            const clean = t.trim();
+            if (clean) tagCounts[clean] = (tagCounts[clean] || 0) + 1;
+          });
+        });
+        const topTagsHtml = Object.entries(tagCounts)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 4)
+          .map(([t, c]) => `<span class="px-2 py-0.5 rounded-md bg-[#F6EFE6] text-[#8C4A22] text-[11px] font-medium">${escapeHtml(t)} (${c})</span>`)
+          .join('');
+
+        return `
+          <article class="bg-white rounded-2xl border border-[#EDE4D8] p-4 shadow-sm flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold ${st.count > 0 && idx < 3 ? 'bg-[#C87D4B] text-white' : 'bg-[#EFE6DA] text-[#5C4538]'}">${medal}</span>
+                  <span class="text-xs font-bold text-[#2C1E16]">🚇 ${shop.station}</span>
+                </div>
+                <span class="text-sm font-bold ${st.count > 0 ? 'text-[#D97706]' : 'text-[#8C7565]'}">
+                  ${st.count > 0 ? `★ ${st.avg} <span class="text-xs font-normal text-[#8C7565]">(${st.count} 則)</span>` : '☆ 尚未評分'}
+                </span>
+              </div>
+              <h3 class="text-base font-bold text-[#2C1E16] mb-1">${shop.name}</h3>
+              <p class="text-xs text-[#6E5648] mb-2">${shop.lattePrice} · ${shop.roastTag}</p>
+              ${topTagsHtml ? `<div class="flex flex-wrap gap-1.5 mb-1">${topTagsHtml}</div>` : ''}
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-[#F3ECE2]">
+              <button type="button" onclick="jumpToMapShop('${shop.id}')"
+                      class="px-3 py-1.5 rounded-lg bg-[#FAF7F2] hover:bg-[#EFE6DA] border border-[#E2D6C8] text-xs font-semibold text-[#5C4538] transition cursor-pointer">
+                📍 在地圖查看
+              </button>
+              <button type="button" onclick="openReviewModal('${shop.id}')"
+                      class="px-3 py-1.5 rounded-lg bg-[#C87D4B] hover:bg-[#B56B3A] text-white text-xs font-semibold transition cursor-pointer">
+                ★ 我要評分
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function getFilteredShops() {
+      const q = searchQuery.trim().toLowerCase();
+      return shops.filter(shop => {
+        const lineOk = selectedLine === 'ALL' || shop.lines.some(l => l.code === selectedLine);
+        if (!lineOk) return false;
+        const roastOk = selectedRoast === 'ALL' || getShopRoastGroups(shop).includes(selectedRoast);
+        if (!roastOk) return false;
+        const ratingOk = matchesRatingFilter(shop, selectedRating);
+        if (!ratingOk) return false;
+        if (!q) return true;
+        if (searchNameOnly) {
+          return shop.name.toLowerCase().includes(q);
+        }
+        return (
+          shop.name.toLowerCase().includes(q) ||
+          shop.station.toLowerCase().includes(q) ||
+          shop.area.toLowerCase().includes(q) ||
+          shop.roastTag.toLowerCase().includes(q) ||
+          shop.notes.toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function renderLineFilters() {
+      const container = document.getElementById('line-filters');
+      const keys = Object.keys(LINE_META);
+      container.innerHTML = keys.map(k => {
+        const meta = LINE_META[k];
+        const active = selectedLine === k;
+        const count = k === 'ALL'
+          ? shops.length
+          : shops.filter(s => s.lines.some(l => l.code === k)).length;
+        if (k !== 'ALL' && count === 0) return '';
+        return `
+          <button type="button" data-line="${k}"
+            class="line-filter-btn px-2.5 py-1 rounded-full text-xs font-medium transition flex items-center gap-1.5 cursor-pointer border ${
+              active
+                ? 'text-white border-transparent shadow-sm'
+                : 'bg-[#FAF7F2] text-[#5C4538] border-[#E2D6C8] hover:bg-[#EFE6DA]'
+            }"
+            style="${active ? `background-color:${meta.color}` : ''}">
+            ${k !== 'ALL' ? `<span class="w-2 h-2 rounded-full inline-block" style="background-color:${active ? '#fff' : meta.color}"></span>` : ''}
+            <span>${meta.label}</span>
+            <span class="opacity-75">(${count})</span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.line-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedLine = btn.dataset.line;
+          renderAll(true);
+        });
+      });
+    }
+
+    function getDisplayStation(shop, lineCode) {
+      if (lineCode && lineCode !== 'ALL' && Array.isArray(shop.stations) && shop.stations.length > 0) {
+        const matched = shop.stations.find(st => Array.isArray(st.lines) && st.lines.includes(lineCode));
+        if (matched) return { name: matched.name, coords: matched.coords };
+      }
+      return { name: shop.station, coords: shop.stationCoords };
+    }
+
+    function createLineBadgesHtml(lines) {
+      return lines.map(l => `
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold text-white"
+              style="background-color:${l.color}">
+          ${l.code} ${l.label}
+        </span>
+      `).join('');
+    }
+
+    function renderShopList(filtered) {
+      const container = document.getElementById('shop-list');
+      const heading = document.getElementById('list-heading');
+      const stats = document.getElementById('header-stats');
+      const uniqueStations = new Set(shops.map(s => s.station)).size;
+      stats.textContent = `${shops.length} 間咖啡店 · ${uniqueStations} 座車站`;
+      const landingStats = document.getElementById('landing-stats');
+      if (landingStats) landingStats.textContent = `${shops.length} 間咖啡店 · ${uniqueStations} 座車站`;
+      heading.textContent = `已標註咖啡店 (${filtered.length})`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-[#EDE4D8] p-6 text-center text-sm text-[#8C7565]">
+            找不到符合條件的咖啡店，試試切換其他地鐵路線或清除搜尋關鍵字。
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(shop => {
+        const isActive = shop.id === activeShopId;
+        const queryLoc = (shop.address.includes('エリア') || shop.address.includes('旁') || shop.address === '自訂地址')
+          ? shop.station
+          : shop.address;
+        const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(shop.name + ' ' + queryLoc)}`;
+        const isDirectThreads = shop.threadsUrl && (shop.threadsUrl.includes('/share/') || shop.threadsUrl.includes('/post/'));
+        const st = getShopReviewStats(shop.id);
+        return `
+          <article data-id="${shop.id}"
+            class="shop-card bg-white rounded-2xl border p-4 transition cursor-pointer shadow-sm hover:shadow-md ${
+              isActive ? 'border-[#C87D4B] ring-2 ring-[#C87D4B]/25 bg-[#FFFCF8]' : 'border-[#EDE4D8]'
+            }">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold bg-[#2C1E16] text-[#FAF7F2]">
+                  🚇 ${getDisplayStation(shop, selectedLine).name}
+                </span>
+                ${createLineBadgesHtml(shop.lines)}
+              </div>
+              <span class="text-[11px] font-medium text-[#8C7565]">${shop.walkText}</span>
+            </div>
+
+            <h3 class="text-base font-bold text-[#2C1E16] mb-1.5">${shop.name}</h3>
+            <div class="flex flex-wrap items-center gap-1.5 mb-2">
+              <span class="px-2 py-0.5 rounded-md bg-[#F6EFE6] text-[#8C4A22] text-[11px] font-semibold">${shop.lattePrice}</span>
+              <span class="px-2 py-0.5 rounded-md bg-[#EFE6DA] text-[#5C4538] text-[11px] font-medium">${shop.roastTag}</span>
+            </div>
+            <p class="text-xs text-[#6E5648] leading-relaxed mb-2.5">${shop.notes}</p>
+
+            <div class="text-[11px] text-[#7D6658] space-y-1 mb-3 pt-2 border-t border-[#F3ECE2]">
+              <div>📍 ${shop.address}</div>
+              <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
+                <span>🕒 ${shop.hours} · 📅 ${shop.date}</span>
+                <span>${shop.area}</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="${shop.threadsUrl}" target="_blank" rel="noopener noreferrer"
+                 class="shop-card-link px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-white transition hover:opacity-90"
+                 style="background:${isDirectThreads ? '#C87D4B' : '#5C4538'};">
+                ${isDirectThreads ? '查看該篇 Threads' : 'Threads 主頁'}
+              </a>
+              <a href="${gmapUrl}" target="_blank" rel="noopener noreferrer"
+                 class="shop-card-link px-2.5 py-1.5 rounded-lg bg-[#FAF7F2] hover:bg-[#EFE6DA] border border-[#E2D6C8] text-[11px] font-semibold text-[#2C1E16] transition">
+                Google Maps
+              </a>
+              <button type="button" data-review-id="${shop.id}"
+                      class="btn-open-review px-2.5 py-1.5 rounded-lg bg-[#EFE6DA] hover:bg-[#E5D7C6] border border-[#E2D6C8] text-[11px] font-semibold text-[#5C4538] transition cursor-pointer">
+                ${st.count > 0 ? `★ ${st.avg} (${st.count}) 留言` : '☆ 評分/留言'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.shop-card').forEach(card => {
+        card.addEventListener('click', () => selectShop(card.dataset.id));
+      });
+      container.querySelectorAll('.shop-card-link').forEach(link => {
+        link.addEventListener('click', (e) => e.stopPropagation());
+      });
+      container.querySelectorAll('.btn-open-review').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openReviewModal(btn.dataset.reviewId);
+        });
+      });
+    }
+
+    function scrollToShopCard(id) {
+      const container = document.getElementById('shop-list');
+      if (!container) return;
+      const card = container.querySelector(`[data-id="${CSS.escape(id)}"]`);
+      if (!card) return;
+      const isScrollable = container.scrollHeight > container.clientHeight + 4;
+      if (isScrollable) {
+        const containerRect = container.getBoundingClientRect();
+        const cardRect = card.getBoundingClientRect();
+        const cardTop = cardRect.top - containerRect.top + container.scrollTop;
+        const target = cardTop - (container.clientHeight - card.offsetHeight) / 2;
+        container.scrollTo({ top: Math.max(0, target), behavior: 'smooth' });
+      } else {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function renderMapMarkers(filtered, fitMode = 'none') {
+      markersLayer.clearLayers();
+      shopMarkerMap.clear();
+      const bounds = [];
+      const drawnStations = new Set();
+
+      filtered.forEach(shop => {
+        const primaryColor = (selectedLine !== 'ALL' && LINE_META[selectedLine]?.color) || shop.lines[0]?.color || '#C87D4B';
+        const displayStation = getDisplayStation(shop, selectedLine);
+
+        // Dashed walking connector
+        L.polyline([displayStation.coords, shop.shopCoords], {
+          color: '#C87D4B',
+          weight: 2.2,
+          dashArray: '5, 6',
+          opacity: 0.85
+        }).addTo(markersLayer);
+
+        // Deduplicated Station badge marker
+        if (!drawnStations.has(displayStation.name)) {
+          drawnStations.add(displayStation.name);
+          const stationIcon = L.divIcon({
+            className: 'station-pin',
+            html: `<div style="background:#fff;border:2.5px solid ${primaryColor};color:#2C1E16;border-radius:9999px;padding:1.5px 6px;font-size:10.5px;font-weight:700;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,0.16);transform:translate(-50%,-50%);display:inline-block;">🚇 ${displayStation.name}</div>`,
+            iconSize: [0, 0]
+          });
+          L.marker(displayStation.coords, { icon: stationIcon }).addTo(markersLayer);
+        }
+
+        // Coffee shop marker
+        const shopIcon = L.divIcon({
+          className: 'coffee-pin',
+          html: `<div style="background:#2C1E16;color:#FAF7F2;border:2.5px solid #C87D4B;width:30px;height:30px;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 4px 10px rgba(44,30,22,0.35);transform:translate(-50%,-50%);">☕</div>`,
+          iconSize: [0, 0]
+        });
+
+        const popupHtml = `
+          <div style="font-size:13.5px;font-weight:700;color:#2C1E16;white-space:nowrap;padding:1px 2px;">${shop.name}</div>
+        `;
+
+        const marker = L.marker(shop.shopCoords, { icon: shopIcon })
+          .bindPopup(popupHtml)
+          .addTo(markersLayer);
+
+        marker.on('click', () => {
+          activeShopId = shop.id;
+          renderShopList(getFilteredShops());
+          requestAnimationFrame(() => scrollToShopCard(shop.id));
+        });
+
+        shopMarkerMap.set(shop.id, marker);
+        if (fitMode === 'all' || (fitMode === 'tokyo' && shop.region === 'tokyo') || (fitMode === 'karuizawa' && shop.region === 'karuizawa') || (fitMode === 'fuji' && shop.region === 'fuji')) {
+          bounds.push(shop.shopCoords, displayStation.coords);
+        }
+      });
+
+      if (fitMode !== 'none' && bounds.length > 0) {
+        map.fitBounds(bounds, { padding: [45, 45], maxZoom: 15 });
+      }
+    }
+
+    function selectShop(id) {
+      activeShopId = id;
+      const shop = shops.find(s => s.id === id);
+      if (!shop) return;
+      renderShopList(getFilteredShops());
+      map.flyTo(shop.shopCoords, 15, { duration: 0.7 });
+      const marker = shopMarkerMap.get(id);
+      if (marker) {
+        setTimeout(() => marker.openPopup(), 350);
+      }
+    }
+
+    function renderAll(fitFiltered = false, fitModeOverride = null) {
+      const filtered = getFilteredShops();
+      renderLineFilters();
+      renderRoastFilters();
+      renderRatingFilters();
+      renderShopList(filtered);
+      renderRankingView();
+      const mode = fitModeOverride || (fitFiltered ? 'all' : 'none');
+      renderMapMarkers(filtered, mode);
+    }
+
+    // Event bindings
+    const searchInputEl = document.getElementById('search-input');
+    const clearSearchBtn = document.getElementById('btn-clear-search');
+    const nameOnlyBtn = document.getElementById('btn-name-only');
+
+    searchInputEl.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !searchQuery.trim());
+      renderAll(false);
+    });
+
+    searchInputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const matches = getFilteredShops();
+        if (matches.length > 0) {
+          if (currentView === 'ranking') switchView('map');
+          selectShop(matches[0].id);
+        }
+      }
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderAll(false);
+    });
+
+    nameOnlyBtn.addEventListener('click', () => {
+      searchNameOnly = !searchNameOnly;
+      nameOnlyBtn.textContent = searchNameOnly ? '🏷️ 只搜店名：開' : '🏷️ 只搜店名：關';
+      if (searchNameOnly) {
+        nameOnlyBtn.classList.add('bg-[#2C1E16]', 'text-white', 'border-transparent');
+        nameOnlyBtn.classList.remove('bg-[#FAF7F2]', 'text-[#5C4538]', 'border-[#E2D6C8]');
+      } else {
+        nameOnlyBtn.classList.remove('bg-[#2C1E16]', 'text-white', 'border-transparent');
+        nameOnlyBtn.classList.add('bg-[#FAF7F2]', 'text-[#5C4538]', 'border-[#E2D6C8]');
+      }
+      renderAll(false);
+    });
+
+    document.getElementById('btn-fit-tokyo').addEventListener('click', () => {
+      const tokyoBounds = shops
+        .filter(s => s.region === 'tokyo')
+        .flatMap(s => [s.shopCoords, s.stationCoords]);
+      if (tokyoBounds.length > 0) {
+        map.fitBounds(tokyoBounds, { padding: [45, 45], maxZoom: 14 });
+      }
+    });
+
+    document.getElementById('btn-fit-karuizawa').addEventListener('click', () => {
+      const kBounds = shops
+        .filter(s => s.region === 'karuizawa')
+        .flatMap(s => [s.shopCoords, s.stationCoords]);
+      if (kBounds.length > 0) {
+        map.fitBounds(kBounds, { padding: [55, 55], maxZoom: 14 });
+      }
+    });
+
+    document.getElementById('btn-fit-fuji').addEventListener('click', () => {
+      const fBounds = shops
+        .filter(s => s.region === 'fuji')
+        .flatMap(s => [s.shopCoords, s.stationCoords]);
+      if (fBounds.length > 0) {
+        map.fitBounds(fBounds, { padding: [55, 55], maxZoom: 14 });
+      }
+    });
+
+    document.getElementById('btn-fit-all').addEventListener('click', () => {
+      selectedLine = 'ALL';
+      selectedRoast = 'ALL';
+      selectedRating = 'ALL';
+      searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderAll(true, 'all');
+    });
+
+    // Modal handlers
+    const modal = document.getElementById('add-modal');
+    function openModal() {
+      const iframe = document.getElementById('google-feedback-iframe');
+      if (iframe && iframe.getAttribute('src') === 'about:blank') {
+        iframe.setAttribute('src', iframe.getAttribute('data-src'));
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    document.getElementById('btn-open-modal').addEventListener('click', openModal);
+    document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+    document.getElementById('btn-cancel-modal').addEventListener('click', closeModal);
+
+    // Landing page <-> App Shell navigation
+    const landingPage = document.getElementById('landing-page');
+    const appShell = document.getElementById('app-shell');
+
+    function enterMapApp() {
+      landingPage.classList.add('hidden');
+      appShell.classList.remove('hidden');
+      appShell.classList.add('flex');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      setTimeout(() => {
+        map.invalidateSize();
+        renderAll(false, 'tokyo');
+      }, 60);
+    }
+
+    function backToHome() {
+      appShell.classList.add('hidden');
+      appShell.classList.remove('flex');
+      landingPage.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    document.getElementById('btn-enter-map').addEventListener('click', enterMapApp);
+    document.getElementById('btn-back-home').addEventListener('click', backToHome);
+
+    // Close feedback modal on backdrop click
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    // Review modal handlers
+    const reviewModal = document.getElementById('review-modal');
+    function updateStarPicker(val) {
+      selectedStars = val;
+      document.querySelectorAll('#star-picker .star-btn').forEach(btn => {
+        const s = Number(btn.dataset.star);
+        btn.style.color = s <= val ? '#E59A2B' : '#D8C9B8';
+      });
+      document.getElementById('star-label').textContent = `${val} 顆星`;
+    }
+
+    function renderReviewList() {
+      const shop = shops.find(s => s.id === reviewTargetShopId);
+      if (!shop) return;
+      const st = getShopReviewStats(shop.id);
+      document.getElementById('review-modal-title').textContent = shop.name;
+      document.getElementById('review-modal-summary').textContent =
+        st.count > 0 ? `平均 ★ ${st.avg} / 5.0 · 共 ${st.count} 則訪客評論` : '尚無訪客評分，成為第一位評論的人吧！';
+
+      const listEl = document.getElementById('review-list');
+      if (st.list.length === 0) {
+        listEl.innerHTML = '<div class="text-xs text-[#8C7565] text-center py-4">目前還沒有留言。</div>';
+        return;
+      }
+      listEl.innerHTML = st.list.map(r => `
+        <div class="rounded-xl border border-[#F3ECE2] bg-[#FAF7F2] p-3">
+          <div class="flex items-center justify-between text-xs mb-1">
+            <span class="font-bold text-[#2C1E16]">${escapeHtml(r.author)}</span>
+            <span class="text-[#E59A2B] font-semibold">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
+          </div>
+          <p class="text-xs text-[#5C4538] leading-relaxed">${escapeHtml(r.comment)}</p>
+          <div class="text-[10px] text-[#8C7565] mt-1">${escapeHtml(r.date)}</div>
+        </div>
+      `).join('');
+    }
+
+    window.openReviewModal = function(shopId) {
+      reviewTargetShopId = shopId;
+      updateStarPicker(5);
+      renderReviewList();
+      reviewModal.classList.remove('hidden');
+      reviewModal.classList.add('flex');
+    };
+
+    function closeReviewModal() {
+      reviewModal.classList.add('hidden');
+      reviewModal.classList.remove('flex');
+    }
+
+    document.getElementById('btn-close-review').addEventListener('click', closeReviewModal);
+    document.querySelectorAll('#star-picker .star-btn').forEach(btn => {
+      btn.addEventListener('click', () => updateStarPicker(Number(btn.dataset.star)));
+    });
+
+    function updateQuickTagsUI() {
+      document.querySelectorAll('.quick-tag-btn').forEach(btn => {
+        const grp = btn.dataset.group;
+        const val = btn.dataset.val;
+        const active = selectedQuickTags[grp] === val;
+        if (active) {
+          btn.style.backgroundColor = '#2C1E16';
+          btn.style.color = '#FFFFFF';
+          btn.style.borderColor = '#2C1E16';
+        } else {
+          btn.style.backgroundColor = '#FFFFFF';
+          btn.style.color = '#5C4538';
+          btn.style.borderColor = '#E2D6C8';
+        }
+      });
+    }
+
+    document.querySelectorAll('.quick-tag-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedQuickTags[btn.dataset.group] = btn.dataset.val;
+        updateQuickTagsUI();
+      });
+    });
+
+    const origOpenReview = window.openReviewModal;
+    window.openReviewModal = function(shopId) {
+      selectedQuickTags = { env: '環境舒服', taste: '咖啡順口', price: '價格合理' };
+      updateQuickTagsUI();
+      origOpenReview(shopId);
+    };
+
+    function switchView(view) {
+      currentView = view;
+      const mapSec = document.getElementById('map-view-section');
+      const rankSec = document.getElementById('ranking-view-section');
+      const btnMap = document.getElementById('btn-view-map');
+      const btnRank = document.getElementById('btn-view-ranking');
+      if (view === 'ranking') {
+        mapSec.classList.add('hidden');
+        rankSec.classList.remove('hidden');
+        rankSec.classList.add('flex');
+        btnRank.classList.add('bg-[#C87D4B]', 'text-white', 'shadow-sm');
+        btnRank.classList.remove('text-[#E3D5C5]');
+        btnMap.classList.remove('bg-[#C87D4B]', 'text-white', 'shadow-sm');
+        btnMap.classList.add('text-[#E3D5C5]');
+        renderRankingView();
+      } else {
+        rankSec.classList.add('hidden');
+        rankSec.classList.remove('flex');
+        mapSec.classList.remove('hidden');
+        btnMap.classList.add('bg-[#C87D4B]', 'text-white', 'shadow-sm');
+        btnMap.classList.remove('text-[#E3D5C5]');
+        btnRank.classList.remove('bg-[#C87D4B]', 'text-white', 'shadow-sm');
+        btnRank.classList.add('text-[#E3D5C5]');
+        setTimeout(() => map.invalidateSize(), 100);
+      }
+    }
+
+    document.getElementById('btn-view-map').addEventListener('click', () => switchView('map'));
+    document.getElementById('btn-view-ranking').addEventListener('click', () => switchView('ranking'));
+
+    window.jumpToMapShop = function(shopId) {
+      switchView('map');
+      setTimeout(() => selectShop(shopId), 150);
+    };
+
+    document.getElementById('review-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!reviewTargetShopId) return;
+      const author = document.getElementById('review-author').value.trim() || '咖啡旅人';
+      const comment = `${selectedQuickTags.env}｜${selectedQuickTags.taste}｜${selectedQuickTags.price}`;
+      const today = new Date().toISOString().slice(0, 10);
+      const entry = { rating: selectedStars, author, comment, date: today };
+
+      if (!reviewsByShop[reviewTargetShopId]) reviewsByShop[reviewTargetShopId] = [];
+      reviewsByShop[reviewTargetShopId].unshift(entry);
+      saveReviews(reviewsByShop);
+
+      if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+        try {
+          await fetch(`${SUPABASE_URL}/rest/v1/coffee_reviews`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              apikey: SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+            },
+            body: JSON.stringify({ shop_id: reviewTargetShopId, rating: selectedStars, author, comment })
+          });
+        } catch (err) {}
+      }
+
+      renderReviewList();
+      renderAll(false);
+      showToast('已送出你的評分與標籤選擇！');
+    });
+
+    // Initial render focused on Tokyo Metro area
+    window.addEventListener('load', () => {
+      renderAll(false, 'tokyo');
+      syncReviewsFromSupabase();
+    });
+  </script>
+</body>
+</html>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Threads 東京地鐵咖啡地圖 · @orlando071233</title>
