@@ -11,6 +11,16 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <style>
+    @font-face {
+      font-family: 'JasonHandwriting1';
+      src: url('https://cdn.jsdelivr.net/gh/max32002/JasonHandWritingFonts@20240409/webfont/JasonHandwriting1-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    #landing-page {
+      font-family: 'JasonHandwriting1', 'Noto Sans TC', sans-serif;
+    }
     body {
       font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #FAF7F2;
@@ -58,35 +68,38 @@
     <div class="pointer-events-none absolute -bottom-32 -left-32 w-96 h-96 rounded-full bg-[#2C1E16]/5 blur-3xl"></div>
 
     <div class="max-w-2xl w-full mx-auto flex-1 flex flex-col items-center justify-center text-center relative z-10 py-10">
-      <div class="w-16 h-16 rounded-2xl bg-[#2C1E16] text-[#FAF7F2] flex items-center justify-center text-3xl shadow-md mb-6 border border-[#C87D4B]/40">
-        ☕
+      <div class="w-[72px] h-[72px] rounded-2xl bg-[#2C1E16] flex items-center justify-center shadow-md mb-6 border border-[#C87D4B]/45">
+        <svg width="44" height="44" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18.5 14.5 C16.8 11.8 20.2 9.8 18.6 6.8" stroke="#E09A6A" stroke-width="2.1" stroke-linecap="round"/><path d="M24.2 13.8 C22.5 10.6 26.2 8.8 24.4 5.5" stroke="#E09A6A" stroke-width="2.1" stroke-linecap="round"/><path d="M29.8 14.8 C28.3 12.2 31.3 10.5 29.9 7.8" stroke="#E09A6A" stroke-width="2.1" stroke-linecap="round"/><path d="M11.8 19.6 C18.5 18.9 28.5 18.9 34.4 19.7 C34.9 27.6 32.8 34.2 27.8 36.2 C23.2 37.2 18.8 37.0 15.6 35.6 C12.4 33.4 11.2 26.8 11.8 19.6 Z" stroke="#FAF7F2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.2 21.8 C19.2 22.8 27.2 22.7 31.8 21.8" stroke="#E09A6A" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/><path d="M34.2 22.1 C39.4 21.5 40.9 26.0 38.8 29.2 C37.2 31.2 34.5 31.0 32.9 30.2" stroke="#FAF7F2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.6 38.8 C16.8 40.4 29.4 40.5 36.8 38.6" stroke="#FAF7F2" stroke-width="2.1" stroke-linecap="round"/><path d="M14.5 41.2 C20.4 42.1 26.8 42.0 31.8 41.0" stroke="#E09A6A" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/></svg>
       </div>
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E2D6C8] text-[11px] font-semibold tracking-widest uppercase text-[#8C7565] mb-5 shadow-sm">
         <span>Tokyo Rail Coffee Map</span>
       </div>
-      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-[#2C1E16] leading-tight mb-6">
+      <h1 class="text-5xl sm:text-6xl font-normal tracking-wide text-[#2C1E16] leading-tight mb-6">
         東京電車咖啡地圖
       </h1>
-      <p class="text-base sm:text-lg text-[#5C4538] leading-relaxed max-w-xl mb-8 font-medium">
+      <p class="text-xl sm:text-2xl text-[#5C4538] leading-relaxed max-w-xl mb-8">
         旅居東京一年，想要留下些什麼，<br class="hidden sm:inline" />
         於是「每天認真地喝咖啡」成了我生活的一部分。
       </p>
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EFE6DA] text-[#5C4538] text-xs font-semibold mb-9">
-        <span id="landing-stats">75 間咖啡店 · 44 座車站</span>
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EFE6DA] text-[#5C4538] text-sm mb-9">
+        <span id="landing-stats">76 間咖啡店 · 48 座車站</span>
       </div>
       <button id="btn-enter-map" type="button"
-              class="px-8 py-3.5 rounded-2xl bg-[#C87D4B] hover:bg-[#B56B3A] active:scale-[0.98] text-white text-sm sm:text-base font-bold tracking-wide shadow-lg hover:shadow-xl transition cursor-pointer">
+              class="px-8 py-3.5 rounded-2xl bg-[#C87D4B] hover:bg-[#B56B3A] active:scale-[0.98] text-white text-base sm:text-lg tracking-wider shadow-lg hover:shadow-xl transition cursor-pointer">
         進入地圖探索 →
       </button>
     </div>
 
-    <footer class="max-w-2xl w-full mx-auto text-center pt-6 border-t border-[#E2D6C8]/70 relative z-10">
-      <p class="text-xs text-[#8C7565]">
-        記錄與整理 · Threads：
+    <footer class="max-w-2xl w-full mx-auto text-center pt-6 border-t border-[#E2D6C8]/70 relative z-10 space-y-1.5">
+      <p class="text-sm sm:text-base text-[#8C7565]">
+        記錄與整理 · To be continued… · Threads：
         <a href="https://www.threads.com/@orlando071233" target="_blank" rel="noopener noreferrer"
-           class="font-semibold text-[#5C4538] hover:text-[#C87D4B] underline decoration-[#C87D4B]/60 underline-offset-2 transition">
+           class="text-[#5C4538] hover:text-[#C87D4B] underline decoration-[#C87D4B]/60 underline-offset-2 transition">
           @orlando071233
         </a>
+      </p>
+      <p class="text-sm sm:text-base text-[#A08A78]">
+        歡迎追蹤，也歡迎提供建議或推薦你的咖啡名單 ☕
       </p>
     </footer>
   </section>
@@ -98,15 +111,15 @@
   <header class="bg-[#2C1E16] text-[#FAF7F2] border-b border-[#443025] sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <button id="btn-back-home" type="button" class="flex items-center gap-3 text-left group cursor-pointer" title="返回首頁">
-        <div class="w-10 h-10 rounded-xl bg-[#C87D4B] flex items-center justify-center text-xl shadow-sm shrink-0 group-hover:bg-[#B56B3A] transition">
-          ☕
+        <div class="w-10 h-10 rounded-xl bg-[#C87D4B] flex items-center justify-center shadow-sm shrink-0 group-hover:bg-[#B56B3A] transition">
+          <svg width="26" height="26" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18.5 14.5 C16.8 11.8 20.2 9.8 18.6 6.8" stroke="#FFF1E3" stroke-width="2.4" stroke-linecap="round"/><path d="M24.2 13.8 C22.5 10.6 26.2 8.8 24.4 5.5" stroke="#FFF1E3" stroke-width="2.4" stroke-linecap="round"/><path d="M29.8 14.8 C28.3 12.2 31.3 10.5 29.9 7.8" stroke="#FFF1E3" stroke-width="2.4" stroke-linecap="round"/><path d="M11.8 19.6 C18.5 18.9 28.5 18.9 34.4 19.7 C34.9 27.6 32.8 34.2 27.8 36.2 C23.2 37.2 18.8 37.0 15.6 35.6 C12.4 33.4 11.2 26.8 11.8 19.6 Z" stroke="#FAF7F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.2 21.8 C19.2 22.8 27.2 22.7 31.8 21.8" stroke="#FFF1E3" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/><path d="M34.2 22.1 C39.4 21.5 40.9 26.0 38.8 29.2 C37.2 31.2 34.5 31.0 32.9 30.2" stroke="#FAF7F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.6 38.8 C16.8 40.4 29.4 40.5 36.8 38.6" stroke="#FAF7F2" stroke-width="2.4" stroke-linecap="round"/><path d="M14.5 41.2 C20.4 42.1 26.8 42.0 31.8 41.0" stroke="#FFF1E3" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/></svg>
         </div>
         <div>
           <h1 class="text-base sm:text-lg font-bold tracking-tight leading-snug group-hover:text-white">
             東京電車咖啡地圖
           </h1>
           <div class="flex items-center gap-2 text-xs text-[#E3D5C5]">
-            <span id="header-stats">75 間咖啡店 · 44 座車站</span>
+            <span id="header-stats">76 間咖啡店 · 48 座車站</span>
           </div>
         </div>
       </button>
@@ -364,10 +377,36 @@
       KS:  { code: 'KS',  label: '京成千葉線', color: '#005AAA' },
       SS:  { code: 'SS',  label: '西武新宿線', color: '#0099CC' },
       TJ:  { code: 'TJ',  label: '東武東上線', color: '#004098' },
-      KW:  { code: 'KW',  label: '川越線',     color: '#808080' }
+      KW:  { code: 'KW',  label: '川越線',       color: '#808080' },
+      TS:  { code: 'TS',  label: '東武晴空塔線', color: '#0F6EBC' },
+      KO:  { code: 'KO',  label: '京成押上線',   color: '#005AAA' }
     };
 
     const INITIAL_SHOPS = [
+      {
+        id: 'nomad-coffee-tokyo',
+        date: '2026.12.19',
+        name: 'NOMAD COFFEE TOKYO',
+        area: '晴空塔 / 業平 · 墨田區',
+        station: '押上駅',
+        stationCoords: [35.710332, 139.813297],
+        stations: [
+          { name: '押上駅', coords: [35.710332, 139.813297], lines: ['Z', 'A', 'KO', 'TS'] },
+          { name: 'とうきょうスカイツリー駅', coords: [35.7099, 139.8094], lines: ['TS'] }
+        ],
+        shopCoords: [35.7082752, 139.809304],
+        lines: [LINE_META.Z, LINE_META.A, LINE_META.TS, LINE_META.KO],
+        walkText: '押上站徒步約 5 分（晴空塔旁）',
+        address: '東京都墨田区業平1-14-9 RD place 1F',
+        hours: '09:00–17:00（無休）',
+        lattePrice: '熱拿鐵 ¥800 / 冰椰子拿鐵 ¥850',
+        roastTag: '中深焙 NOMAD BLEND · IIAC 連 2 年金賞',
+        roastGroups: ['DARK'],
+        notes: '晴空塔旁巷弄內的高評價咖啡店，一、三樓及頂樓都有座位，頂樓還能看到晴空塔！使用連 2 年獲得 IIAC 金賞的中深焙 NOMAD BLEND，熱拿鐵帶巧克力味與微甜特殊香氣、完全沒有焦苦味；冰椰子拿鐵甜度剛好且不蓋咖啡香，店員親切又熱情，店內還有不少可愛小玩具。',
+        threadsUrl: 'https://www.threads.com/share/BpgqkSH-wi',
+        mapUrl: '',
+        region: 'tokyo'
+      },
       {
         id: 'hill-pines-espresso',
         date: '2026.12.18',
@@ -1848,7 +1887,7 @@
       }
     ];
 
-    const STORAGE_KEY = 'threads_tokyo_coffee_map_v49';
+    const STORAGE_KEY = 'threads_tokyo_coffee_map_v50';
     const REVIEWS_STORAGE_KEY = 'threads_tokyo_coffee_reviews_v1';
     // 若要讓所有訪客共享評分與留言，填入 Supabase 專案 URL 與 Anon Key 即可自動同步
     const SUPABASE_URL = '';
@@ -2333,7 +2372,7 @@
         // Coffee shop marker
         const shopIcon = L.divIcon({
           className: 'coffee-pin',
-          html: `<div style="background:#2C1E16;color:#FAF7F2;border:2.5px solid #C87D4B;width:30px;height:30px;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 4px 10px rgba(44,30,22,0.35);transform:translate(-50%,-50%);">☕</div>`,
+          html: `<div style="background:#2C1E16;color:#FAF7F2;border:2px solid #C87D4B;width:32px;height:32px;border-radius:9999px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(44,30,22,0.35);transform:translate(-50%,-50%);"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18.5 14.5 C16.8 11.8 20.2 9.8 18.6 6.8" stroke="#E5A274" stroke-width="2.6" stroke-linecap="round"/><path d="M24.2 13.8 C22.5 10.6 26.2 8.8 24.4 5.5" stroke="#E5A274" stroke-width="2.6" stroke-linecap="round"/><path d="M29.8 14.8 C28.3 12.2 31.3 10.5 29.9 7.8" stroke="#E5A274" stroke-width="2.6" stroke-linecap="round"/><path d="M11.8 19.6 C18.5 18.9 28.5 18.9 34.4 19.7 C34.9 27.6 32.8 34.2 27.8 36.2 C23.2 37.2 18.8 37.0 15.6 35.6 C12.4 33.4 11.2 26.8 11.8 19.6 Z" stroke="#FAF7F2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.2 21.8 C19.2 22.8 27.2 22.7 31.8 21.8" stroke="#E5A274" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/><path d="M34.2 22.1 C39.4 21.5 40.9 26.0 38.8 29.2 C37.2 31.2 34.5 31.0 32.9 30.2" stroke="#FAF7F2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.6 38.8 C16.8 40.4 29.4 40.5 36.8 38.6" stroke="#FAF7F2" stroke-width="2.6" stroke-linecap="round"/><path d="M14.5 41.2 C20.4 42.1 26.8 42.0 31.8 41.0" stroke="#E5A274" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/></svg></div>`,
           iconSize: [0, 0]
         });
 
