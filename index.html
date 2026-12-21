@@ -175,6 +175,9 @@
       <div class="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-[#F3ECE2]" id="rating-filters">
         <!-- Rendered by JS -->
       </div>
+      <div class="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-[#F3ECE2]" id="petkid-filters">
+        <!-- Rendered by JS -->
+      </div>
     </section>
 
     <!-- Map + List Grid -->
@@ -1974,6 +1977,113 @@
       } catch (e) {}
     }
 
+
+    // Pet / kid friendliness checked 2026-12-21. Unknown = 未確認 (not 不可).
+    // Low-confidence entries are annotated （評論寫到）.
+    const PET_KID_INFO = {"peace-coffee-roasters-shinkawa":{"p":"未查到明確資訊","pn":"","k":"小孩可","kn":"有兒童飲品、推車可、無兒童椅、無尿布台","low":false,"pu":"","ku":"https://portal.brightone.co.jp/shop/16456/"},"nomad-coffee-tokyo":{"p":"未查到明確資訊","pn":"","k":"小孩可","kn":"推車可入店、有兒童椅、有玩具、無兒童菜單","low":true,"pu":"","ku":"https://www.babyccino.app/places/ChIJFxAoxtWPGGARU3hmZb3kf0E"},"hill-pines-espresso":{"p":"未查到明確資訊","pn":"","k":"有條件","kn":"推車来店時は外露台みたいな所で利用","low":true,"pu":"","ku":"https://restaurantguru.jp/HILL-PINES-ESPRESSO-Kawagoe/reviews"},"coin-coffee-bar-shop":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"paul-bassett-shinjuku":{"p":"戶外/露台可","pn":"戶外可帶狗；店內可否未明","k":"小孩可（嬰幼兒含）","kn":"嬰兒起可","low":false,"pu":"https://retty.me/area/PRE13/ARE1/SUB106/100000015053/reports/page-4/","ku":"https://www.ozmall.co.jp/restaurant/7877/?SPID=36683"},"off-coffee-stand-aoyama":{"p":"店內可","pn":"店內外都可帶狗；ドッグ用クッキー販売（官方IG）","k":"未查到明確資訊","kn":"","low":false,"pu":"https://www.instagram.com/reel/DRuCjXAk7HO/","ku":""},"sedai-coffee-roasters":{"p":"店內可","pn":"店內・露台席ともに同伴可、大中小型犬都可、椅子の上OK、床の上OK、カート不要","k":"未查到明確資訊","kn":"","low":false,"pu":"https://wanico.jp/spots/d/297/nearby","ku":""},"verve-newoman-shinjuku":{"p":"不可","pn":"NEWoMan 館內須用推車／提籃全遮蔽移動，餐飲店內不可","k":"小孩可（嬰幼兒含）","kn":"子供可（嬰兒可、學齡前可、小學生可）","low":false,"pu":"https://wantoko.com/play/newoman-shinjuku/","ku":"https://tabelog.com/tokyo/A1304/A130403/13193550/"},"jm-coffee-ginza-lounge":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"unison-tailor-ningyocho":{"p":"未查到明確資訊","pn":"","k":"有條件","kn":"店內での推車ご使用はお断りしております","low":false,"pu":"","ku":"https://tabelog.com/tokyo/A1302/A130204/13207561/dtlmap/"},"hamano-coffee-stand":{"p":"店內可","pn":"入口附近座位僅小型犬可","k":"小孩可","kn":"有兒童果汁；不帶推車較方便との子連れ紹介","low":false,"pu":"https://www.instagram.com/p/DTkV_Blk7Yo/","ku":"https://ameblo.jp/nkr1026/entry-12656111304.html"},"sr-coffee-roaster":{"p":"店內可","pn":"店內可帶寵物（大型犬可否未明）","k":"未查到明確資訊","kn":"","low":false,"pu":"https://wancle.jp/tokyo/%E4%BA%BA%E5%BD%A2%E7%94%BA/","ku":""},"lou-nakano":{"p":"戶外/露台可","pn":"寵物僅露台席可","k":"小孩可","kn":"推車可入店","low":false,"pu":"https://tabelog.com/tokyo/A1319/A131902/13261085/","ku":"https://tabelog.com/tokyo/A1319/A131902/13261085/"},"rec-coffee-suidobashi":{"p":"未查到明確資訊","pn":"","k":"小孩可","kn":"","low":false,"pu":"","ku":"https://tabelog.com/tokyo/A1309/A130905/13241893/"},"blue-bottle-toyosu":{"p":"戶外/露台可","pn":"僅露台席可帶寵物、店內不可","k":"小孩可（嬰幼兒含）","kn":"嬰幼兒可入店；兒童飲品（ベビチーノ等）、兒童椅、有尿布台","low":false,"pu":"https://www.navitime.co.jp/poi?spot=02301-r072261","ku":"https://veryweb.jp/kids/802672/"},"sidewalk-coffee-stand":{"p":"店內可","pn":"店內和戶外長椅可同伴","k":"小孩可","kn":"","low":false,"pu":"https://dognavi.com/omise-shokai/nakameguro-cafe/","ku":"https://kenko-noco.com/nakameguro-hanamikonzatu/"},"onibus-nakameguro":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"coffee-stand-oz":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"carruatge-espresso":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"miyano-yu-nezu":{"p":"可（店內或戶外未明）","pn":"","k":"小孩可","kn":"推車可入店","low":false,"pu":"https://tabelog.com/tokyo/A1311/A131106/13258721?cid=google_yoyaku","ku":"https://tabelog.com/tokyo/A1311/A131106/13258721?cid=google_yoyaku"},"coffee-swamp-nishishinjuku":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"nog-coffee-togoshi":{"p":"店內可","pn":"Dog Friendly，店頭有抱著／推車說明，狗同伴席以前方高桌為主","k":"小孩可","kn":"有兒童飲品（嬰幼兒未明）","low":false,"pu":"https://www.instagram.com/p/DchcekIvpIV/","ku":"https://www.instagram.com/reel/DaX-rujzHlY/"},"brewman-tokyo-ginza":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"roji-coffee-kinshicho":{"p":"未查到明確資訊","pn":"","k":"小孩可（嬰幼兒含）","kn":"嬰兒可、學齡前可、小學生可、推車可入店、無兒童菜單","low":false,"pu":"","ku":"https://tabelog.com/tokyo/A1312/A131201/13290548/"},"monnaka-coffee":{"p":"戶外/露台可","pn":"僅露台席可帶寵物","k":"小孩可（嬰幼兒含）","kn":"嬰兒可、學齡前可、小學生可","low":false,"pu":"https://rurubu.jp/andmore/spot/80132981","ku":"https://tabelog.com/en/tokyo/A1313/A131303/13278294/"},"urban-coffee-roaster-tokyo":{"p":"店內可","pn":"僅入口附近4席可帶狗、無狗菜單","k":"小孩可（嬰幼兒含）","kn":"嬰兒可、學齡前可、小學生可、推車可入店","low":false,"pu":"https://www.instagram.com/p/Dd6D9_7iUxM/","ku":"https://tabelog.com/tokyo/A1306/A130603/13326040/"},"allways-cafecito-roasters":{"p":"店內可","pn":"可帶狗的咖啡店；キャリー/抱っこでの店內利用報告あり","k":"小孩可","kn":"有兒童尺寸飲品（メニュー記載、嬰幼兒未明）","low":false,"pu":"https://www.instagram.com/reel/DVNPgR_iVuf/","ku":"https://www.instagram.com/p/DRyjBsUEiZu/"},"1414-coffee-roastery":{"p":"店內可","pn":"可帶寵物","k":"小孩可（嬰幼兒含）","kn":"嬰兒可、學齡前可、小學生可、推車可入店","low":false,"pu":"https://koto.goguynet.jp/2026/05/25/1-414coffee/","ku":"https://tabelog.com/tokyo/A1312/A131201/13289848/"},"bear-pond-espresso":{"p":"店內可","pn":"店內可帶狗","k":"有條件","kn":"推車及び8歳以下の小孩は入店をお断りする場合あり","low":false,"pu":"https://ameblo.jp/nanavanilla/entry-12907417761.html","ku":"https://tabelog.com/tokyo/A1318/A131802/13093829/"},"parkstand-coffee-bakery":{"p":"戶外/露台可","pn":"僅露台席可帶寵物（僅露台席可帶寵物）","k":"小孩可","kn":"小孩可（嬰幼兒未明）","low":false,"pu":"https://tabelog.com/en/tokyo/A1313/A131303/13322367/","ku":"https://tabelog.com/en/tokyo/A1313/A131303/13322367/"},"sarutahiko-kokyo":{"p":"不可","pn":"皇居東御苑除輔助犬外不可帶動物入園","k":"小孩可","kn":"有兒童飲品（12歲以下）；推車對應未確認","low":false,"pu":"https://www.kunaicho.go.jp:443/event/higashigyoen/pdf/koukaiyouryou.pdf","ku":"https://chiba-style.com/shop/22229/"},"tiny-paradise":{"p":"戶外/露台可","pn":"店頭に犬用リードフックあり；店內同伴可否未明","k":"小孩可（嬰幼兒含）","kn":"推車・赤ちゃんや帶小孩大歓迎；Babyccino提供の案内あり","low":false,"pu":"https://www.instagram.com/p/DSD7tFQE7D2/","ku":"https://www.instagram.com/p/DPpYh3PEw8Z/"},"coffee-stain":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"coffee-elementary-school":{"p":"未查到明確資訊","pn":"","k":"小孩可（嬰幼兒含）","kn":"推車可來店；店員說帶寶寶可入店（店內較窄）","low":false,"pu":"","ku":"https://ramip-life.com/journal/cafe-restaurant/8481.html/"},"monz-cafe":{"p":"戶外/露台可","pn":"寵物僅露台席可","k":"小孩可","kn":"","low":false,"pu":"https://tabelog.com/tokyo/A1313/A131303/13161831/","ku":"https://tabelog.com/tokyo/A1313/A131303/13161831/"},"baggage-coffee":{"p":"店內可","pn":"可帶狗進店內；有店狗","k":"小孩可","kn":"店內較寬，帶小孩好進との口コミ；推車／嬰幼兒對應未確認","low":false,"pu":"https://nademo.jp/petevent_bowwowmrktv3/","ku":"https://www.tripadvisor.jp/Restaurant_Review-g1066456-d27434587-Reviews-Baggage_Cafe_Market-Shibuya_Tokyo_Tokyo_Prefecture_Kanto.html"},"all-seasons-coffee":{"p":"未查到明確資訊","pn":"","k":"小孩可（嬰幼兒含）","kn":"歡迎小孩、推車可入店能；有兒童小杯牛奶等","low":false,"pu":"","ku":"https://hugmug.jp/goout/182684"},"paiks-dabang-shinbashi":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"single-o-kanda-awaji":{"p":"未查到明確資訊","pn":"","k":"小孩可","kn":"推車可入店","low":false,"pu":"","ku":"https://tabelog.com/tokyo/A1310/A131002/13309096/"},"yeast-side-donuts":{"p":"戶外/露台可","pn":"店外有牽繩掛鉤和狗水碗，外帶專門","k":"小孩可","kn":"","low":false,"pu":"https://www.instagram.com/p/DHVcYYryz6H/","ku":"https://tabelog.com/tokyo/A1313/A131303/13303391/"},"bongen-nihonbashi":{"p":"未查到明確資訊","pn":"","k":"小孩可","kn":"","low":false,"pu":"","ku":"https://tabelog.com/tokyo/A1302/A130203/13309113/"},"roppongi-coffee":{"p":"戶外/露台可","pn":"Dogs allowed outside（戶外/露台席）","k":"未查到明確資訊","kn":"","low":false,"pu":"https://www.top-rated.online/cities/Minato/place/p/13412029/Roppongi+Coffee","ku":""},"think-coffee":{"p":"戶外/露台可","pn":"僅露台席可帶寵物（1階露台、わんちゃん同伴可）","k":"小孩可（嬰幼兒含）","kn":"子供可（嬰兒可、學齡前可、小學生可）、有兒童菜單、推車可入店、2階兒童椅1脚、6階學齡前兒童空間（授乳室・有尿布台）","low":false,"pu":"https://tabelog.com/tokyo/A1310/A131002/13287037/","ku":"https://tabelog.com/tokyo/A1310/A131002/13287037/"},"streamer-shintora":{"p":"戶外/露台可","pn":"僅露台席可帶寵物","k":"未查到明確資訊","kn":"","low":false,"pu":"https://tabelog.com/tokyo/A1314/A131401/13282864/","ku":""},"iki-espresso":{"p":"店內可","pn":"店內可帶寵物","k":"小孩可","kn":"","low":false,"pu":"https://tabelog.com/tokyo/A1312/A131201/13190426/","ku":"https://tabelog.com/tokyo/A1312/A131201/13190426/"},"mermaid-ikebukuro":{"p":"店內可","pn":"地下和1樓部分區域可帶狗","k":"小孩可","kn":"有兒童飲品；只有樓梯，推車較難使用との投稿あり","low":false,"pu":"https://restaurantguru.jp/Mermaid-Coffee-Roasters-Ikebukuro-Toshima/reviews?bylang=1","ku":"https://www.lemon8-app.com/experience/%E6%B1%A0%E8%A2%8B%E6%9D%B1%E5%8F%A3-%E3%82%AB%E3%83%95%E3%82%A7?region=jp"},"donish-kagurazaka":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"good-coffee-farms":{"p":"未查到明確資訊","pn":"","k":"小孩可","kn":"子供可（小學生可）；嬰幼兒未明示","low":false,"pu":"","ku":"https://tabelog.com/tokyo/A1302/A130202/13277170/"},"walkabout":{"p":"店內可","pn":"ペット同伴OK（店內席）","k":"未查到明確資訊","kn":"","low":false,"pu":"https://tabelog.com/tokyo/A1310/A131002/13304227/","ku":""},"roar-coffee-ginza":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"kielo-coffee-asakusa":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"maruzen-tea-asakusa":{"p":"未查到明確資訊","pn":"","k":"小孩可（嬰幼兒含）","kn":"推車可入店；1階は子供可、2階は席数分の注文が必要","low":false,"pu":"","ku":"https://tabelog.com/tokyo/A1311/A131102/13308821/"},"cafe-suu-stay":{"p":"戶外/露台可","pn":"僅露台席可（店內情報なし）","k":"小孩可","kn":"帶小孩OK／小孩可，嬰幼兒和推車未提","low":false,"pu":"https://uchinokobiyori.com/shops/tky-suu","ku":"https://tabelog.com/tokyo/A1312/A131203/13294408/"},"selection-coffee":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"depot-tokyo":{"p":"不可","pn":"グランスタ設施不可帶寵物","k":"未查到明確資訊","kn":"","low":false,"pu":"https://www.walkerplus.com/spot/ar0313s214859/data.html","ku":""},"sunday-zoo":{"p":"未查到明確資訊","pn":"","k":"有條件","kn":"推車視混雜狀況可入店","low":false,"pu":"","ku":"https://tabelog.com/tokyo/A1313/A131303/13165058/"},"byronbay-nihonbashi":{"p":"店內可","pn":"店內一部・露台席可能","k":"小孩可","kn":"小孩可，嬰幼兒和推車未提","low":false,"pu":"https://wancle.jp/tokyo/%E4%BA%BA%E5%BD%A2%E7%94%BA/","ku":"https://s.tabelog.com/tokyo/A1302/A130202/13212868/"},"rokumei-coffee":{"p":"不可","pn":"グランスタ設施不可帶寵物","k":"小孩可（嬰幼兒含）","kn":"推車可入店","low":false,"pu":"https://www.walkerplus.com/spot/ar0313s214859/data.html","ku":"https://tabelog.com/tokyo/A1302/A130201/13299403/"},"aozora-kiba":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"mikado-nihonbashi":{"p":"戶外/露台可","pn":"僅露台可帶寵物、店內不可","k":"小孩可（嬰幼兒含）","kn":"嬰兒可・學齡前可・小學生可","low":false,"pu":"https://wancle.jp/tokyo/%E4%BA%BA%E5%BD%A2%E7%94%BA/","ku":"https://tabelog.com/tokyo/A1302/A130202/13314534/"},"roastery-nozy":{"p":"戶外/露台可","pn":"寵物僅露台席可","k":"小孩可（嬰幼兒含）","kn":"子供可（嬰兒可、學齡前可、小學生可）","low":false,"pu":"https://tabelog.com/tokyo/A1303/A130301/13161140/","ku":"https://tabelog.com/tokyo/A1303/A130301/13161140/"},"fabcafe-fuji":{"p":"店內可","pn":"店內僅窗邊席可帶狗、露台席也可、大型犬可","k":"小孩可","kn":"有帶小孩來店紀錄","low":false,"pu":"https://inumag.jp/13250","ku":"https://www.instagram.com/p/DLPiJkmJNkf/"},"chooze-coffee":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"blue-bottle-kiyosumi":{"p":"戶外/露台可","pn":"屋外の席のみ可帶寵物、店內入店は介護犬を除き不可","k":"小孩可（嬰幼兒含）","kn":"推車や帶小孩也好進、ジュースやキッズホットチョコレートあり","low":false,"pu":"https://store.bluebottlecoffee.jp/pages/user-guide-faq","ku":"https://woman.excite.co.jp/article/lifestyle/rid_Hugmug_178955/pid_2.html"},"baku-coffee-roasters":{"p":"店內可","pn":"可帶寵物入店","k":"未查到明確資訊","kn":"","low":false,"pu":"https://san-tatsu.jp/articles/283066/","ku":""},"egg-baby-cafe":{"p":"未查到明確資訊","pn":"","k":"小孩可","kn":"帶小孩の来店スタイルもあると店舗スタッフが紹介（子供椅子・キッズメニューは未確認）","low":false,"pu":"","ku":"https://www.resol-hotel.jp/akihabara/discovery/akihabara_eggbabycafe"},"shi-ten-coffee":{"p":"可（店內或戶外未明）","pn":"ペット同伴OKとの紹介あり（店內・店外ベンチの別は未明）","k":"小孩可（嬰幼兒含）","kn":"有帶21個月小孩來店的好評","low":true,"pu":"https://www.kitsune-coffee.com/?p=7342","ku":"https://restaurantguru.jp/SHI-TEN-coffee-Taito/reviews/foursquare/10"},"raw-coffee":{"p":"戶外/露台可","pn":"露台席可帶寵物との犬連れ来店者紹介あり","k":"小孩可（嬰幼兒含）","kn":"有帶0歲、3歲小孩來店紀錄","low":true,"pu":"https://www.instagram.com/p/DY9STLukyxA/","ku":"https://www.instagram.com/p/DdVVHllDx_J/"},"goodcoffee-toyocho":{"p":"戶外/露台可","pn":"寵物僅露台可","k":"小孩可","kn":"小孩可，有介紹寫推車可入店","low":false,"pu":"https://tabelog.com/tokyo/A1313/A131303/13289979/","ku":"https://tabelog.com/tokyo/A1313/A131303/13289979/"},"b2-toyocho":{"p":"戶外/露台可","pn":"寵物僅露台席可","k":"小孩可（嬰幼兒含）","kn":"嬰兒可、學齡前可、小學生可；有兒童菜單；推車可入店","low":false,"pu":"https://tabelog.com/tokyo/A1313/A131303/13262333/","ku":"https://tabelog.com/tokyo/A1313/A131303/13262333/"},"hanabana-monnaka":{"p":"未查到明確資訊","pn":"","k":"小孩可","kn":"","low":false,"pu":"","ku":"https://www.hotpepper.jp/strJ004591700/"},"wood-grain-kiba":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"watson-caffe-todaimae":{"p":"未查到明確資訊","pn":"","k":"小孩可","kn":"介紹寫帶小孩可；嬰幼兒・推車可否は未明","low":true,"pu":"","ku":"https://www.instagram.com/p/Db7xBsNGjXp/"},"uni-coffee-akarenga":{"p":"店內可","pn":"店內指定エリアのみ可（バッグ・カート有無問わず）；館內其他區域須用全身遮蔽的包／推車；帶寵物走山下公園側／後側入口","k":"未查到明確資訊","kn":"","low":false,"pu":"https://www.yokohama-akarenga.jp/assets/img/upload/20260402/650.pdf","ku":""},"sawamura-roastery":{"p":"戶外/露台可","pn":"1階僅露台席可、店內不可；小型到大型犬可；需牽繩；有提供狗水","k":"小孩可","kn":"推車可入店（紹介記事）","low":false,"pu":"https://rurubu.jp/andmore/article/20350","ku":"https://tabelog.com/nagano/A2003/A200301/20026502/"},"some-of-life-brewers":{"p":"可（店內或戶外未明）","pn":"曾有官方IG寫可帶狗，後來找不到，需再確認","k":"未查到明確資訊","kn":"","low":true,"pu":"https://www.karucla.com/asobi/cafe-inu","ku":""},"maruyama-harunire":{"p":"戶外/露台可","pn":"寵物僅露台席可；店內不可（盲導犬・介助犬除く）","k":"小孩可","kn":"","low":false,"pu":"https://tabelog.com/nagano/A2003/A200301/20009458/","ku":"https://tabelog.com/nagano/A2003/A200301/20009458/"}};
+
+    function getPetKidInfo(shop) {
+      return PET_KID_INFO[shop.id] || { p: '未查到明確資訊', pn: '', k: '未查到明確資訊', kn: '', low: false, pu: '', ku: '' };
+    }
+
+    function petKidLabel(info, kind) {
+      const status = kind === 'pet' ? info.p : info.k;
+      let label;
+      if (kind === 'pet') {
+        label = status === '店內可' ? '🐶 寵物：店內可'
+          : status === '戶外/露台可' ? '🐶 寵物：露台可'
+          : status === '可（店內或戶外未明）' ? '🐶 寵物：可'
+          : status === '不可' ? '🐶 寵物：不可'
+          : '🐶 寵物：未確認';
+      } else {
+        label = status === '小孩可（嬰幼兒含）' ? '👶 小孩：可（含嬰幼兒）'
+          : status === '小孩可' ? '👶 小孩：可'
+          : status === '有條件' ? '👶 小孩：有條件'
+          : status === '不可' ? '👶 小孩：不可'
+          : '👶 小孩：未確認';
+      }
+      if (info.low && status !== '未查到明確資訊') label += '（評論寫到）';
+      return label;
+    }
+
+    function petKidBadgeStyle(status) {
+      if (['店內可', '戶外/露台可', '可（店內或戶外未明）', '小孩可', '小孩可（嬰幼兒含）'].includes(status)) {
+        return 'background:#EAF3E6;color:#3F6B35;border:1px solid #CFE3C8;';
+      }
+      if (status === '不可') return 'background:#F7E8E8;color:#8A3B3B;border:1px solid #EBCACA;';
+      if (status === '有條件') return 'background:#FFF3D6;color:#8A6420;border:1px solid #F0DFA8;';
+      return 'background:#F3EFE9;color:#8C7565;border:1px solid #E2D6C8;';
+    }
+
+    function petKidHtml(shop, detail = true) {
+      const info = getPetKidInfo(shop);
+      const badges = `
+        <div class="flex flex-wrap items-center gap-1.5 mb-2">
+          <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold" style="${petKidBadgeStyle(info.p)}">${petKidLabel(info, 'pet')}</span>
+          <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold" style="${petKidBadgeStyle(info.k)}">${petKidLabel(info, 'kid')}</span>
+        </div>`;
+      if (!detail) return badges;
+      const notes = [];
+      if (info.pn) notes.push(`🐶 ${escapeHtml(info.pn)}`);
+      if (info.kn) notes.push(`👶 ${escapeHtml(info.kn)}`);
+      const links = [];
+      if (info.pu && info.ku && info.pu === info.ku) {
+        links.push(`<a href="${escapeHtml(info.pu)}" target="_blank" rel="noopener noreferrer" class="shop-card-link underline underline-offset-2 hover:text-[#C87D4B]">接待資訊來源</a>`);
+      } else {
+        if (info.pu) links.push(`<a href="${escapeHtml(info.pu)}" target="_blank" rel="noopener noreferrer" class="shop-card-link underline underline-offset-2 hover:text-[#C87D4B]">寵物來源</a>`);
+        if (info.ku) links.push(`<a href="${escapeHtml(info.ku)}" target="_blank" rel="noopener noreferrer" class="shop-card-link underline underline-offset-2 hover:text-[#C87D4B]">小孩來源</a>`);
+      }
+      const detailLine = (notes.length || links.length)
+        ? `<div class="text-[11px] text-[#7D6658] leading-relaxed mb-2.5">${notes.join('<br>')}${links.length ? `${notes.length ? '<br>' : ''}${links.join(' · ')}` : ''}</div>`
+        : '';
+      return badges + detailLine;
+    }
+
+    function matchesPetKidFilter(shop, code) {
+      if (code === 'ALL') return true;
+      const info = getPetKidInfo(shop);
+      const petOk = ['店內可', '戶外/露台可', '可（店內或戶外未明）'].includes(info.p);
+      const kidOk = ['小孩可', '小孩可（嬰幼兒含）'].includes(info.k);
+      if (code === 'PET') return petOk;
+      if (code === 'KID') return kidOk;
+      if (code === 'BOTH') return petOk && kidOk;
+      return true;
+    }
+
+    const PET_KID_META = {
+      ALL:  { label: '全部接待', icon: '🏠', color: '#2C1E16' },
+      PET:  { label: '寵物可', icon: '🐶', color: '#3F6B35' },
+      KID:  { label: '小孩可', icon: '👶', color: '#8A6420' },
+      BOTH: { label: '寵物＋小孩皆可', icon: '🐶👶', color: '#6F3E22' }
+    };
+
+    function renderPetKidFilters() {
+      const container = document.getElementById('petkid-filters');
+      if (!container) return;
+      container.innerHTML = '<span class="text-xs font-medium text-[#8C7565] mr-1">接待：</span>' + Object.keys(PET_KID_META).map(k => {
+        const meta = PET_KID_META[k];
+        const active = selectedPetKid === k;
+        const count = shops.filter(s => matchesPetKidFilter(s, k)).length;
+        return `
+          <button type="button" data-petkid="${k}"
+            class="petkid-filter-btn px-2.5 py-1 rounded-full text-xs font-medium transition flex items-center gap-1 cursor-pointer border ${
+              active ? 'text-white border-transparent shadow-sm' : 'bg-[#FAF7F2] text-[#5C4538] border-[#E2D6C8] hover:bg-[#EFE6DA]'
+            }"
+            style="${active ? `background-color:${meta.color}` : ''}">
+            <span>${meta.icon}</span>
+            <span>${meta.label}</span>
+            <span class="opacity-75">(${count})</span>
+          </button>
+        `;
+      }).join('');
+      container.querySelectorAll('.petkid-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedPetKid = btn.dataset.petkid;
+          renderAll(true);
+        });
+      });
+    }
+
     function loadShops() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
@@ -1997,6 +2107,7 @@
     let selectedLine = 'ALL';
     let selectedRoast = 'ALL';
     let selectedRating = 'ALL';
+    let selectedPetKid = 'ALL';
     let currentView = 'map';
     let searchQuery = '';
     let searchNameOnly = false;
@@ -2167,6 +2278,7 @@
               <h3 class="text-base font-bold text-[#2C1E16] mb-1">${shop.name}</h3>
               <p class="text-xs text-[#6E5648] mb-2">${shop.lattePrice} · ${shop.roastTag}</p>
               ${topTagsHtml ? `<div class="flex flex-wrap gap-1.5 mb-1">${topTagsHtml}</div>` : ''}
+              ${petKidHtml(shop, false)}
             </div>
             <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-[#F3ECE2]">
               <button type="button" onclick="jumpToMapShop('${shop.id}')"
@@ -2192,16 +2304,24 @@
         if (!roastOk) return false;
         const ratingOk = matchesRatingFilter(shop, selectedRating);
         if (!ratingOk) return false;
+        if (!matchesPetKidFilter(shop, selectedPetKid)) return false;
         if (!q) return true;
         if (searchNameOnly) {
           return shop.name.toLowerCase().includes(q);
         }
+        const pk = getPetKidInfo(shop);
+        const pkText = [
+          petKidLabel(pk, 'pet'), petKidLabel(pk, 'kid'), pk.pn || '', pk.kn || '',
+          matchesPetKidFilter(shop, 'PET') ? '寵物可 帶狗 狗' : '',
+          matchesPetKidFilter(shop, 'KID') ? '小孩可 親子 推車 嬰兒' : ''
+        ].join(' ').toLowerCase();
         return (
           shop.name.toLowerCase().includes(q) ||
           shop.station.toLowerCase().includes(q) ||
           shop.area.toLowerCase().includes(q) ||
           shop.roastTag.toLowerCase().includes(q) ||
-          shop.notes.toLowerCase().includes(q)
+          shop.notes.toLowerCase().includes(q) ||
+          pkText.includes(q)
         );
       });
     }
@@ -2304,6 +2424,7 @@
               <span class="px-2 py-0.5 rounded-md bg-[#EFE6DA] text-[#5C4538] text-[11px] font-medium">${shop.roastTag}</span>
             </div>
             <p class="text-xs text-[#6E5648] leading-relaxed mb-2.5">${shop.notes}</p>
+            ${petKidHtml(shop)}
 
             <div class="text-[11px] text-[#7D6658] space-y-1 mb-3 pt-2 border-t border-[#F3ECE2]">
               <div>📍 ${shop.address}</div>
@@ -2441,6 +2562,7 @@
       renderLineFilters();
       renderRoastFilters();
       renderRatingFilters();
+      renderPetKidFilters();
       renderShopList(filtered);
       renderRankingView();
       const mode = fitModeOverride || (fitFiltered ? 'all' : 'none');
@@ -2520,6 +2642,7 @@
       selectedLine = 'ALL';
       selectedRoast = 'ALL';
       selectedRating = 'ALL';
+      selectedPetKid = 'ALL';
       searchQuery = '';
       searchInputEl.value = '';
       clearSearchBtn.classList.add('hidden');
