@@ -357,7 +357,7 @@
 
   <script>
     const LINE_META = {
-      ALL: { code: 'ALL', label: '全部路線', color: '#2C1E16' },
+      ALL: { code: 'ALL', label: '全部', color: '#2C1E16' },
       T:   { code: 'T',   label: '東西線',   color: '#009BBF' },
       G:   { code: 'G',   label: '銀座線',   color: '#FF9500' },
       M:   { code: 'M',   label: '丸之內線', color: '#F62E36' },
@@ -2047,14 +2047,16 @@
       if (code === 'PET') return petOk;
       if (code === 'KID') return kidOk;
       if (code === 'BOTH') return petOk && kidOk;
+      if (code === 'UNKNOWN') return info.p === '未查到明確資訊' || info.k === '未查到明確資訊';
       return true;
     }
 
     const PET_KID_META = {
-      ALL:  { label: '全部接待', icon: '🏠', color: '#2C1E16' },
+      ALL:  { label: '全部', icon: '🏠', color: '#2C1E16' },
       PET:  { label: '寵物可', icon: '🐶', color: '#3F6B35' },
       KID:  { label: '小孩可', icon: '👶', color: '#8A6420' },
-      BOTH: { label: '寵物＋小孩皆可', icon: '🐶👶', color: '#6F3E22' }
+      BOTH: { label: '寵物＋小孩皆可', icon: '🐶👶', color: '#6F3E22' },
+      UNKNOWN: { label: '未確認', icon: '❓', color: '#8C7565' }
     };
 
     function renderPetKidFilters() {
@@ -2132,7 +2134,7 @@
     }
 
     const ROAST_META = {
-      ALL:   { code: 'ALL',   label: '全部烘焙',       color: '#2C1E16', icon: '☕' },
+      ALL:   { code: 'ALL',   label: '全部',       color: '#2C1E16', icon: '☕' },
       DARK:  { code: 'DARK',  label: '深焙＋中深焙',   color: '#6F3E22', icon: '🔥' },
       LIGHT: { code: 'LIGHT', label: '中淺焙＋淺焙',   color: '#C87D4B', icon: '🌿' },
       OTHER: { code: 'OTHER', label: '中焙／其他風味', color: '#8C7565', icon: '🫘' }
@@ -2183,7 +2185,7 @@
     }
 
     const RATING_META = {
-      ALL:     { code: 'ALL',     label: '全部評分',   icon: '⭐', color: '#2C1E16' },
+      ALL:     { code: 'ALL',     label: '全部',   icon: '⭐', color: '#2C1E16' },
       HIGH45:  { code: 'HIGH45',  label: '4.5★ 以上',  icon: '🌟', color: '#D97706' },
       HIGH40:  { code: 'HIGH40',  label: '4.0★ 以上',  icon: '✨', color: '#C87D4B' },
       HIGH30:  { code: 'HIGH30',  label: '3.0★ 以上',  icon: '👍', color: '#8C4A22' },
