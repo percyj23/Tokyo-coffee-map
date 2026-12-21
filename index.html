@@ -87,7 +87,7 @@
         於是「每天認真地喝咖啡」成了我生活的一部分。
       </p>
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EFE6DA] text-[#5C4538] text-sm mb-9">
-        <span id="landing-stats">77 間咖啡店 · 48 座車站</span>
+        <span id="landing-stats">78 間咖啡店 · 49 座車站</span>
       </div>
       <button id="btn-enter-map" type="button"
               class="px-8 py-3.5 rounded-2xl bg-[#C87D4B] hover:bg-[#B56B3A] active:scale-[0.98] text-white text-base sm:text-lg tracking-wider shadow-lg hover:shadow-xl transition cursor-pointer">
@@ -122,7 +122,7 @@
             東京電車咖啡地圖
           </h1>
           <div class="flex items-center gap-2 text-xs text-[#E3D5C5]">
-            <span id="header-stats">77 間咖啡店 · 48 座車站</span>
+            <span id="header-stats">78 間咖啡店 · 49 座車站</span>
           </div>
         </div>
       </button>
@@ -175,7 +175,7 @@
       <div class="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-[#F3ECE2]" id="rating-filters">
         <!-- Rendered by JS -->
       </div>
-      <div class="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-[#F3ECE2]" id="petkid-filters">
+      <div class="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-[#F3ECE2]" id="friendly-filters">
         <!-- Rendered by JS -->
       </div>
     </section>
@@ -390,6 +390,28 @@
 
     const INITIAL_SHOPS = [
       {
+        id: 'lucent-coffee-tawaramachi',
+        date: '2026.12.21',
+        name: 'Lucent Coffee',
+        area: '田原町 / 壽 · 台東區',
+        station: '田原町駅',
+        stationCoords: [35.70988, 139.79079],
+        shopCoords: [35.7076, 139.7908],
+        lines: [LINE_META.G],
+        walkText: '田原町站徒步約 3–4 分',
+        address: '東京都台東区寿1-17-12 レモンビル 1F',
+        hours: '07:30–16:30（週二、三公休）',
+        lattePrice: '熱拿鐵 ¥700',
+        roastTag: '淺焙 ETHIOPIA Margarissa Natural · 伯爵鮮奶茶口感',
+        roastGroups: ['LIGHT'],
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '我本人有帶小孩', PETS: '評論與平台標記可' },
+        notes: '早上 7:30 就開門的極簡風自家烘焙咖啡店，淺焙豆在網路上好評如潮，菜單上還有無咖啡因的兒童飲品，店員也很親切介紹咖啡豆！熱拿鐵使用淺焙 ETHIOPIA Margarissa Natural，入口像伯爵鮮奶茶一樣香醇順口、不會有果酸感，令人一口接一口。（可帶小孩、寵物友善）',
+        threadsUrl: 'https://www.threads.com/share/GDTJSvXaQ',
+        mapUrl: '',
+        region: 'tokyo'
+      },
+      {
         id: 'peace-coffee-roasters-shinkawa',
         date: '2026.12.20',
         name: 'Peace Coffee Roasters 新川店',
@@ -404,6 +426,8 @@
         lattePrice: '熱拿鐵 (T) ¥580 + ¥60',
         roastTag: '中焙 尼加拉瓜日曬 / 深焙配方拿鐵',
         roastGroups: ['OTHER', 'DARK'],
+        friendlyTags: ['KIDS'],
+        friendlyNotes: { KIDS: '部落格實訪確認、可推嬰兒車與有兒童飲料' },
         notes: '茅場町巷弄內很有質感的人氣烘焙店，販售自家烘焙場「珈琲工房」的單品豆，拿鐵可免加價選深焙配方或中焙單品豆，CP 值很高！點了中焙尼加拉瓜日曬大杯，入口圓潤、不酸不苦，帶難以形容的舒服香氣，外帶回家放涼了也沒有苦味、依然非常順口。',
         threadsUrl: 'https://www.threads.com/share/EHGx8R8Vg',
         mapUrl: '',
@@ -428,6 +452,8 @@
         lattePrice: '熱拿鐵 ¥800 / 冰椰子拿鐵 ¥850',
         roastTag: '中深焙 NOMAD BLEND · IIAC 連 2 年金賞',
         roastGroups: ['DARK'],
+        friendlyTags: ['KIDS'],
+        friendlyNotes: { KIDS: '實測可以帶小孩' },
         notes: '晴空塔旁巷弄內的高評價咖啡店，一、三樓及頂樓都有座位，頂樓還能看到晴空塔！使用連 2 年獲得 IIAC 金賞的中深焙 NOMAD BLEND，熱拿鐵帶巧克力味與微甜特殊香氣、完全沒有焦苦味；冰椰子拿鐵甜度剛好且不蓋咖啡香，店員親切又熱情，店內還有不少可愛小玩具。',
         threadsUrl: 'https://www.threads.com/share/BpgqkSH-wi',
         mapUrl: '',
@@ -449,6 +475,8 @@
         lattePrice: '冰拿鐵 (L) ¥800 / 熱拿鐵 (R) ¥650',
         roastTag: '中深焙 DARK STAR · 微甜巧克力堅果',
         roastGroups: ['DARK'],
+        friendlyTags: ['KIDS'],
+        friendlyNotes: { KIDS: '實測可以帶小孩' },
         notes: '川越老街旁的美式咖啡店，每日早上 7:30 開門，只使用單一豆種「DARK STAR」並於店內紅外線烘豆、以少見的全手動義式咖啡機萃取！入口帶微甜巧克力味與堅果口感、無焦苦味，冰拿鐵也不易稀釋，兩杯都超順口！',
         threadsUrl: 'https://www.threads.com/share/GDs0t5fug',
         mapUrl: '',
@@ -469,6 +497,8 @@
         lattePrice: '咖啡歐蕾 ¥750',
         roastTag: '中深焙 · 滴濾濃醇順口',
         roastGroups: ['DARK'],
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '實測可以帶小孩', PETS: '評論提到可以、僅限店內前方座位' },
         notes: '舊銀行改建的地下一樓文青安靜空間（樓上是 Bank Bakery 可買麵包下樓配咖啡），內設花店「fête」與香氛選物區。沒有義式濃縮，咖啡歐蕾使用中深焙滴濾咖啡加牛奶，仍保有濃醇咖啡香與特殊香氣，整體非常順口好喝！',
         threadsUrl: 'https://www.threads.com/share/HXtf_Bjfp',
         mapUrl: '',
@@ -490,6 +520,8 @@
         lattePrice: '熱拿鐵 (R) ¥600',
         roastTag: '中偏深焙 · 可可濃醇不焦苦',
         roastGroups: ['DARK'],
+        friendlyTags: ['KIDS'],
+        friendlyNotes: { KIDS: '實測可以帶小孩' },
         notes: '世界咖啡師大賽冠軍 Paul Bassett 開設的精品咖啡店，位於西新宿野村大樓地下室（直通地鐵且有挑高玻璃天井與自家烘豆機）。熱拿鐵使用冠軍招牌中偏深焙 Signature Blend，入口濃醇可可咖啡香、完全無焦苦，融奶後咖啡味仍香醇超順口！',
         threadsUrl: 'https://www.threads.com/share/BAWQtzyW3v',
         mapUrl: '',
@@ -510,6 +542,8 @@
         lattePrice: '熱拿鐵 (L) ¥650',
         roastTag: '深焙 Dark Blend · 小布施牛乳黑巧克力',
         roastGroups: ['DARK'],
+        friendlyTags: ['KIDS'],
+        friendlyNotes: { KIDS: '實測可以帶小孩' },
         notes: '讓心情切換成 OFF 的放鬆咖啡店，使用長野縣成分無調整小布施牛乳與每日限量 12 顆可麗露（前往六本木櫸樹坂看聖誕點燈順路推薦）。深焙 Dark Blend 熱拿鐵上層奶泡厚實，入口香濃鮮甜牛奶感與厚重黑巧克力風味融合，完全不被牛奶蓋掉且滑順順口！',
         threadsUrl: 'https://www.threads.com/share/BAAx4SVeo0',
         mapUrl: '',
@@ -530,6 +564,8 @@
         lattePrice: '熱拿鐵 ¥833 / 開心果拿鐵 ¥909',
         roastTag: '偏中焙 · 85%黑巧克力 / 開心果',
         roastGroups: ['OTHER'],
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '部落格標記可推嬰兒車，另有評論稱偏窄', PETS: '寵物網站標記店內及露台皆可' },
         notes: '原宿商圈巷弄的親切小店，戶外有小空地可坐著喝咖啡。熱拿鐵偏中焙，入口有黑巧克力苦澀感而非焦苦，慢慢呈現如 85% 巧克力苦中帶酸的層次；招牌 Dirty Pistachio Latte 開心果拿鐵堅果香與濃縮完美融合、甜度適中超好喝！',
         threadsUrl: 'https://www.threads.com/share/_sFSni4ii',
         mapUrl: '',
@@ -551,6 +587,8 @@
         lattePrice: '熱拿鐵 ¥860',
         roastTag: '淺焙 HOLIDAY · 茶香鮮奶茶感',
         roastGroups: ['LIGHT'],
+        friendlyTags: ['KIDS', 'NO_PETS'],
+        friendlyNotes: { KIDS: 'Tabelog 標記歡迎兒童', NO_PETS: 'Retty 標記不可帶寵物' },
         notes: '來自美國西岸的精品咖啡，位於 NEWoMan 新宿 2 樓檢票口外（7點開到22點），風格現代潮又精緻，吧台提供多種豆子試飲！熱拿鐵用淺焙 SEASONAL BLEND-HOLIDAY，入口清香如茶，融奶後似茶味重的鮮奶茶且無果酸，滑順好喝！',
         threadsUrl: 'https://www.threads.com/share/BAcPL-bgDE',
         mapUrl: '',
@@ -592,6 +630,8 @@
         lattePrice: '熱拿鐵 ¥680（加大 +¥100）',
         roastTag: '中偏淺焙 瓜地馬拉 · 紅茶口感順口',
         roastGroups: ['LIGHT'],
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '評論提到可以、可推嬰兒車', PETS: '地區介紹提及店外長椅可帶狗' },
         notes: '人形町站出口旁的復古風格名店，咖啡豆由 PASSAGE COFFEE 供應，店內法式吐司偏軟（目前還是最愛花ナ々ナ的酥脆口感）。熱拿鐵使用瓜地馬拉中偏淺焙豆子，咖啡香不被牛奶蓋過，無果酸無焦苦且帶點紅茶口感，順口好喝！',
         threadsUrl: 'https://www.threads.com/share/BAmpq-31f_',
         mapUrl: '',
@@ -613,6 +653,8 @@
         lattePrice: '熱拿鐵 混合豆 ¥550 / 單品 ¥660',
         roastTag: '中偏淺焙 · 淺焙鮮奶茶感 CP值極高',
         roastGroups: ['LIGHT'],
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '部落格確認、可推嬰兒車與有兒童飲料', PETS: '評論影片確認可帶狗造訪' },
         notes: '幕張住宅區巷弄的工業風開闊咖啡店，提供混合豆與四種單品豆，旁邊還有更近車站的烘豆場 HAMANO COFFEE ROASTERY！混合豆中偏淺焙溫潤不酸不苦；衣索比亞單品淺焙有鮮奶茶口感、香甜無果酸且超順口，¥550–660 CP 值爆表！',
         threadsUrl: 'https://www.threads.com/share/BAV-nf-lIw',
         mapUrl: '',
@@ -633,6 +675,8 @@
         lattePrice: '熱拿鐵 ¥750',
         roastTag: '中偏深焙 · 黑巧克力渾厚不焦苦',
         roastGroups: ['DARK'],
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '實測可以帶小孩', PETS: '部落格及評論確認犬OK' },
         notes: '源自瑞典 STOCKHOLM ROAST AB，挑高北歐簡約空間座位多且店員親切，鄰近求股票長紅的日本橋日枝神社（還買了蘿蔔御守）。熱拿鐵用中偏深焙 BRAZIL TRANSATLANTIC BLEND，帶黑巧克力風味與渾厚咖啡味，完全無焦苦、順口好喝！',
         threadsUrl: 'https://www.threads.com/share/BAapLChr27',
         mapUrl: '',
@@ -653,6 +697,8 @@
         lattePrice: '熱拿鐵 ¥700',
         roastTag: '偏中焙 DOUBLE KNEE · 濃郁順口',
         roastGroups: ['OTHER'],
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '旅遊平台標記子供可', PETS: '寵物網站及旅遊平台標記寵物可' },
         notes: 'Paddlers Coffee 姊妹店！木製裝潢特色十足，戶外座位還備有暖氣機，提供蔬菜季節碗、貝果三明治等豐富餐點。使用自有品牌 DOUBLE KNEE COFFEE 委託名師烘焙的豆子，熱拿鐵偏中焙、咖啡香濃郁且口感獨特，無果酸無焦苦非常順口！',
         threadsUrl: 'https://www.threads.com/share/BAEXkYxrbJ',
         mapUrl: '',
@@ -674,6 +720,8 @@
         lattePrice: '熱拿鐵 (L) ¥870',
         roastTag: '中焙 Hakata Blend · 堅果香甜不膩',
         roastGroups: ['OTHER'],
+        friendlyTags: ['KIDS', 'NO_PETS'],
+        friendlyNotes: { KIDS: 'Tabelog 標記歡迎兒童', NO_PETS: '官網明寫店內僅限補助犬' },
         notes: '來自福岡的精品咖啡名店，鄰近東京巨蛋與神田川河畔，靠窗座位能賞河景且店員親切，提供自家豆試飲（買200g以上贈咖啡）。熱拿鐵使用中焙 Hakata Blend，濃醇堅果香無焦苦無酸味，搭牛奶帶香甜感、順口不膩！',
         threadsUrl: 'https://www.threads.com/share/BBWD0OHTxc',
         mapUrl: '',
@@ -694,6 +742,8 @@
         lattePrice: '熱拿鐵 Blend ¥690 / 單品 ¥810',
         roastTag: '冬季偏淺焙 · 果香鮮奶茶 / 莓果',
         roastGroups: ['LIGHT'],
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '媒體與指南標記子供可', PETS: '僅限戶外／露台' },
         notes: '緊鄰豐洲公園大草皮與河岸，旁有兒童遊樂區與 LaLaport，傍晚看天色漸暗與飛機飛過超舒適！冬季偏淺焙熱拿鐵：Winter Blend 無酸無焦苦、果香偏甜似鮮奶茶；衣索比亞單品帶明顯莓果風味與微酸感，兩款都很順口好喝！',
         threadsUrl: 'https://www.threads.com/share/BAbWpJCrix',
         mapUrl: '',
@@ -714,6 +764,8 @@
         lattePrice: '熱拿鐵 ¥650',
         roastTag: '中偏深焙 · 黑巧克力越喝越順口',
         roastGroups: ['DARK'],
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '評論提到可以、店內偏擠戶外較合適', PETS: '寵物網站確認店內及戶外長椅皆可' },
         notes: '目黑川步道旁的外帶咖啡站，戶外長椅可賞川景（櫻花季必來！），店員親切英文好且熱壓三明治酥脆肉量多。熱拿鐵偏中偏深焙，入口是醇厚黑巧克力感、稍微焦苦但與牛奶融合後越喝越順口！',
         threadsUrl: 'https://www.threads.com/share/BAV6P2q3cL',
         mapUrl: '',
@@ -754,6 +806,8 @@
         lattePrice: '冰／熱拿鐵 均 ¥760',
         roastTag: '中偏深焙 · 可可厚重無焦苦',
         roastGroups: ['DARK'],
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '實測可以帶小孩', PETS: '僅限外帶、報導提及常有帶狗客' },
         notes: '清澄白河巷弄內的外帶專門店，店主親切（僅收現金或 PayPay，營業日以 IG 限動為主），除美式、拿鐵外還有竹炭、芝麻拿鐵。中偏深焙冰／熱拿鐵都是厚重可可風味，冰拿鐵口感似 Dirty，完全無焦苦味且非常順口！',
         threadsUrl: 'https://www.threads.com/share/BAXX5ONWES',
         mapUrl: '',
@@ -775,6 +829,8 @@
         lattePrice: 'Double Espresso Iced ¥900 / 熱拿鐵 ¥600',
         roastTag: '中偏深焙 · 黑巧克力焦糖順口',
         roastGroups: ['DARK'],
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '實測可以帶小孩', PETS: '評論提到可以、可帶寵物入店' },
         notes: '非觀光區 Espresso 專門店，由日本義式咖啡名家吉見紀昭先生親自挑豆烘焙萃取，Lounge Bar 氛圍！Double Espresso Iced Latte 像 Dirty 別攪拌，渾厚咖啡香搭牛奶香甜；熱拿鐵初入口厚重黑巧克力香無焦苦、融合後帶焦糖風味超順口！',
         threadsUrl: 'https://www.threads.com/share/_pbgRt55D',
         mapUrl: '',
@@ -795,6 +851,8 @@
         lattePrice: '熱拿鐵 ¥800',
         roastTag: '偏中深焙 · 醇厚黑巧克力微焦苦',
         roastGroups: ['DARK'],
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: 'Tabelog 標記歡迎兒童與嬰兒車', PETS: 'Tabelog 標記露台可、推車/提袋可入內' },
         notes: '超過 75 年歷史的錢湯「宮の湯」改建！木造鞋櫃當點餐櫃台、舊鞋櫃鑰匙當號碼牌、浴槽變身脫鞋座位區，還有靜岡有機單一品種抹茶「奧綠」。熱拿鐵為偏中深焙原創配方豆，醇厚黑巧克力風味帶微焦苦但整體順口！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DgXWBjOksHJ?invite=0',
         mapUrl: '',
@@ -815,6 +873,8 @@
         lattePrice: '熱拿鐵 (L) ¥800（¥700+¥100）',
         roastTag: '中至中深焙 · 黑巧克力轉可可牛奶',
         roastGroups: ['DARK'],
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '評論提到可以、可推嬰兒車', PETS: '評論提到可以' },
         notes: '藏身西新宿安靜老舊大樓一樓的復古小店，Google Maps 超過千則評論高達 4.9 顆星！使用巴西、衣索比亞、哥倫比亞混合豆（中至中深焙），初入口厚重黑巧克力與堅果香帶微焦苦，後段融合牛奶轉為香甜圓潤的可可牛奶口感，非常有層次！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DgU1pC1khYh?invite=0',
         mapUrl: '',
@@ -836,6 +896,8 @@
         lattePrice: '熱拿鐵 (中深焙/中淺焙) ¥700',
         roastTag: 'The Merry 中深焙 / Last Island 中淺焙',
         roastGroups: ['DARK', 'LIGHT'],
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '評論提到可以、可推嬰兒車與有兒童菜單', PETS: '報導確認入口附近可帶寵物' },
         notes: '澳式風格早午餐與自家烘焙名店，8:30 開門且座位多，還有澳洲 Magic 咖啡！The Merry 中深焙帶可可堅果香與衣索比亞日曬甜感、無焦苦不酸；Last Island 中淺焙有明顯果香、微冷依然順口，兩款都超好喝！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DgRxk0_ErC9?invite=0',
         mapUrl: '',
@@ -857,6 +919,8 @@
         lattePrice: '熱拿鐵 ¥750',
         roastTag: '中焙 · 鮮奶茶茶香滑順',
         roastGroups: ['OTHER'],
+        friendlyTags: ['KIDS'],
+        friendlyNotes: { KIDS: '實測可以帶小孩' },
         notes: '日本咖啡沖煮冠軍小野光開設的名店，店員熱情英文好且外國人友善！熱拿鐵用中焙 Yellow Catuai（Orange/Brown Sugar/Almond），完全不酸不苦、口感像帶茶香的鮮奶茶，層次豐富滑順好喝（偏小杯、價位略高）。另有代代木本店與西參道分店。',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DgPwFb8kjyW?invite=0',
         mapUrl: '',
@@ -877,6 +941,8 @@
         lattePrice: '熱拿鐵 M ¥530 / L ¥630',
         roastTag: '鮮奶茶口感 · 不酸不苦順口',
         roastGroups: ['OTHER'],
+        friendlyTags: ['KIDS'],
+        friendlyNotes: { KIDS: 'Tabelog 標記歡迎兒童與嬰兒車' },
         notes: '錦系町南口巷弄復古咖啡店（IKI CULTURE WORKS 旗下），使用 NOG COFFEE 豆子並售有貝果與可租借小房間；2026 年 12 月底將暫停營業、預計 2027 年 4 月以新形式重新開幕。熱拿鐵有鮮奶茶口感且不酸不苦超順口，價格實惠！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DgKmNI5knVs?invite=0',
         mapUrl: '',
@@ -897,6 +963,8 @@
         lattePrice: '熱拿鐵 ¥737',
         roastTag: '偏深焙 · 亦有淺焙可選',
         roastGroups: ['DARK', 'LIGHT'],
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: 'Tabelog 標記歡迎兒童', PETS: '僅限戶外／露台' },
         notes: '少見營業到晚上10點的精品咖啡店，二樓有大面玻璃窗、質感輕鬆且提供 Wi-Fi！熱拿鐵為偏深焙豆子，拉花漂亮、入口圓潤順口且咖啡香濃厚完全無焦苦味；下次想試招牌花果香 MONNAKA LATTE！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DgH-Is8kvSh?invite=0',
         mapUrl: '',
@@ -917,6 +985,8 @@
         lattePrice: '熱拿鐵 (中淺焙/中焙) ¥850',
         roastTag: '中淺焙果香 / 中焙堅果',
         roastGroups: ['LIGHT', 'OTHER'],
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: 'Tabelog 標記', PETS: 'Tabelog 標記' },
         notes: '明治神宮外苑銀杏道對面剛開幕的香港精品咖啡（香港咖啡師冠軍創立），使用不對稱「2-Way Cup」感受不同杯緣口感層次。熱拿鐵可選中淺焙（衣索比亞酸甜果香順口不膩）或中焙（偏厚重典型堅果味無焦苦），兩款都很推薦！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DgFpx52Ek9g?invite=0',
         mapUrl: '',
@@ -937,6 +1007,8 @@
         lattePrice: '熱拿鐵 ¥680',
         roastTag: '中深焙 · 無焦苦帶清爽果香',
         roastGroups: ['DARK'],
+        friendlyTags: ['KIDS'],
+        friendlyNotes: { KIDS: 'Retty 標記' },
         notes: '日籍咖啡師與智利烘焙主廚夫妻共同經營，店內位子不多氛圍輕鬆舒適，還有異國小點心。熱拿鐵雖使用中深焙豆子卻完全沒有焦苦味，也沒有傳統可可堅果感，反而帶有清爽果香且非常順口！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DgCfxxAkvFE?invite=0',
         mapUrl: '',
@@ -957,6 +1029,8 @@
         lattePrice: '1.414 ¥600 / 1.618 ¥700',
         roastTag: '1.414 中深焙 / 1.618 中淺焙',
         roastGroups: ['DARK', 'LIGHT'],
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '媒體受訪明寫歡迎嬰兒車', PETS: '媒體受訪明寫店內可' },
         notes: '建築背景老闆以日本傳統建築「白銀比 1.414」命名（豆號也採 1.414 倍數），安靜住宅區內挑高且有烘豆機。1.414 中深焙醇厚無焦苦且有層次；1.618（黃金比例）中淺焙果香明顯清爽不酸，兩款都圓潤順口！（近期也在澀谷開了分店）',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DgAEaJdkvRh',
         mapUrl: '',
@@ -977,6 +1051,8 @@
         lattePrice: 'Dirty ¥790',
         roastTag: '中偏深焙 · 厚重香甜順口',
         roastGroups: ['DARK'],
+        friendlyTags: ['NO_KIDS', 'PETS'],
+        friendlyNotes: { NO_KIDS: 'Tabelog 標記可能婉拒未滿8歲及嬰兒車', PETS: '評論提到店內可以' },
         notes: 'Dirty 發源地！梅森罐裝冰鎮全脂鮮奶＋兩層濃縮咖啡且不加冰塊，美式風格店面。使用 Flower Child 配方豆（中偏深焙），不攪拌直接喝，入口厚重有咖啡香且帶特別香甜味、搭配牛奶超順口！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/Df90dxtEi3i',
         mapUrl: '',
@@ -997,6 +1073,8 @@
         hours: '09:00–18:00',
         lattePrice: '熱拿鐵 ¥600',
         roastTag: '中偏深焙 · 渾厚微苦順口',
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: 'Tabelog 標記', PETS: '官網與 Tabelog 標記僅限戶外／露台' },
         notes: 'PARK STAND TOKYO 體系分店，挑高開闊且門口有座位，販售多種麵包、蛋糕、大份量三明治 Set 與服飾周邊；期待今年冬天在木場公園旁開的第一間 Roastery！中偏深焙熱拿鐵渾厚有咖啡香、微焦苦但整體順口。',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/Df676O5EvkS',
         mapUrl: '',
@@ -1017,6 +1095,8 @@
         lattePrice: '熱拿鐵 ¥680',
         roastTag: '皇居限定淺焙 · 濃醇清爽順口',
         roastGroups: ['LIGHT'],
+        friendlyTags: ['KIDS', 'NO_PETS'],
+        friendlyNotes: { KIDS: '報導提到有12歲以下兒童飲品', NO_PETS: '皇居東御苑規定禁止寵物入園' },
         notes: '早上9點隨皇居大手門開門（內用限時30分鐘），有皇居限定點心與淺/深焙咖啡豆。皇居限定淺焙熱拿鐵愛心拉花漂亮，濃醇清爽不膩口、每天喝也可以！',
         threadsUrl: 'https://www.threads.com/share/BAenQvdnkI',
         mapUrl: '',
@@ -1056,6 +1136,8 @@
         lattePrice: '咖啡拿鐵',
         roastTag: '淺/中/深可選',
         roastGroups: ['DARK'],
+        friendlyTags: ['KIDS'],
+        friendlyNotes: { KIDS: '實測可以帶小孩' },
         notes: '本鄉通旁的淡色系溫馨咖啡吧（約 7 席），常備淺、中、深三種烘焙豆，搭配手作香蕉麵包與肉桂南瓜起司蛋糕。',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DfzO1kxEqo1',
         mapUrl: '',
@@ -1075,6 +1157,8 @@
         hours: '平日 08:00–16:00 / 週末 08:00–17:00',
         lattePrice: '精品拿鐵 / 手沖',
         roastTag: '精品咖啡',
+        friendlyTags: ['KIDS'],
+        friendlyNotes: { KIDS: '評論提到可以' },
         notes: '以懷舊小學為主題的精品咖啡館，主打精品手沖、滑順拿鐵與自製吐司烘焙點心。',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DfweRaukk_W',
         mapUrl: '',
@@ -1094,6 +1178,8 @@
         hours: '平日 08:00–19:00 / 週末 09:00–18:00',
         lattePrice: '熱拿鐵 ¥700',
         roastTag: '中偏中深焙 · 可可微果香',
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '媒體標記子供可、可推嬰兒車', PETS: '僅限戶外／露台、大型犬OK' },
         notes: '深川不動堂參道人氣店（花ナ々ナ隔壁），早上8點即開門。使用 Allpress Espresso 配方豆，帶可可香氣不苦，尾韻微果香卻不酸，滑順好喝。',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DfpG7WmElIQ',
         mapUrl: '',
@@ -1114,6 +1200,8 @@
         hours: '08:00–18:00',
         lattePrice: '熱拿鐵 ¥690',
         roastTag: '中淺焙 · 鮮奶茶尾韻',
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '實測可以帶小孩', PETS: '旅遊網站與部落格標記' },
         notes: '美式復古結合足球、單車與藝術選物，有可愛店狗與中文店員！中淺焙熱拿鐵尾韻像果香茶香鮮奶茶，超值必再訪。',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/Dfml6W_Ehmu',
         mapUrl: 'https://maps.app.goo.gl/5cWpoRdztNHJd1AJ7?g_st',
@@ -1133,6 +1221,8 @@
         hours: '09:00–19:00',
         lattePrice: '熱拿鐵 M ¥700 / L ¥800',
         roastTag: '中淺焙 · 花果味不酸',
+        friendlyTags: ['KIDS'],
+        friendlyNotes: { KIDS: '育兒媒體提到可推嬰兒車' },
         notes: '2025 Tabelog 東日本咖啡百名店，大杯容量足且布丁經典。中淺焙豆帶花果香氣，變冷後依然不酸，順口好喝。',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DflFj2LEhb8',
         mapUrl: 'https://maps.app.goo.gl/bw5oWCkDuBU7VBYm8?g_st',
@@ -1152,6 +1242,8 @@
         hours: '07:30 起營業',
         lattePrice: '熱拿鐵 M ¥380 / 冰 L ¥600',
         roastTag: '中深焙 · CP值最高',
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '僅限外帶', PETS: '僅限外帶' },
         notes: '烏森神社旁白種元咖啡，桌面投影叫號超酷。中深焙順口不焦苦，冰塊融化仍有咖啡味，¥380 心目中 CP 值最高拿鐵！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DfezlIwGOaS',
         mapUrl: '',
@@ -1172,6 +1264,8 @@
         hours: '依 WATERRAS 營業時段',
         lattePrice: '熱拿鐵 L ¥880',
         roastTag: '堅果香 · 不焦苦',
+        friendlyTags: ['KIDS'],
+        friendlyNotes: { KIDS: '商場官網明寫可推嬰兒車、有兒童餐具' },
         notes: '澳洲雪梨品牌東京旗艦店，挑高商辦空間舒適（店內禁筆電）。熱拿鐵帶堅果香與特別甜感牛奶，招牌香蕉蛋糕必點！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DfcK1dhktCr',
         mapUrl: 'https://maps.app.goo.gl/cFyypR9tK3UDX6Pz7?g_st',
@@ -1191,6 +1285,8 @@
         hours: '週四–週六 11:00–17:00',
         lattePrice: '熱拿鐵 ¥500',
         roastTag: '中深焙 · 焦糖味不苦',
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '僅限外帶', PETS: '僅限外帶' },
         notes: '住處附近的手工甜甜圈名店（蓬鬆不油膩），驚喜發現中深焙熱拿鐵有濃厚咖啡香與焦糖味、不焦苦，¥500 CP 值極高！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DfZFHPSElYV',
         mapUrl: 'https://maps.app.goo.gl/tRSBvdNPtHExBo6o6?g_st',
@@ -1211,6 +1307,8 @@
         hours: '依門市公告',
         lattePrice: '冰BONGEN招牌(深焙) ¥990',
         roastTag: '深焙 · KOPIKO咖啡糖甜',
+        friendlyTags: ['KIDS'],
+        friendlyNotes: { KIDS: 'Tabelog 標記' },
         notes: '盆栽美學排隊名店二號店（座位比本店多）。深焙冰拿鐵仍濃醇香，帶有 KOPIKO 咖啡糖的甜味且不焦苦，人生冰拿鐵之一！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DfWnjHJFLzI',
         mapUrl: 'https://maps.app.goo.gl/K6WTh1tq5kR2biGQ9?g_st',
@@ -1230,6 +1328,8 @@
         hours: '平日 08:30–18:00 / 週末 10:00–18:00',
         lattePrice: '熱拿鐵 (M) ¥720',
         roastTag: '中/中深焙 · 奶感順口',
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '實測可以帶小孩', PETS: '寵物網站標記僅限戶外／露台' },
         notes: '主打快速外帶的半開放式咖啡吧。牛奶味較明顯、順口不苦，中規中矩適合上班族日常外帶；想重一點可試 Flat White。',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DfT5evbkqWR',
         mapUrl: 'https://maps.app.goo.gl/GZ6zD2iuEJmYiVJC9?g_st',
@@ -1250,6 +1350,8 @@
         hours: '07:30 起營業（平日至 18:30）',
         lattePrice: '熱拿鐵 (M) ¥650（外帶+¥50）',
         roastTag: '中焙 · 可可味無苦感',
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '官網明寫6樓設預約制兒童空間', PETS: '寵物網站標記店內與露台皆可' },
         notes: '紐約曼哈頓品牌日本首店，採光挑高且親子友善（6樓有可預約兒童空間）。中焙熱拿鐵有可可香、順口無苦味，內用較划算！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DfPISbdEuT7',
         mapUrl: 'https://maps.app.goo.gl/yUG8w6fVhJhS4iLD7?g_st',
@@ -1270,6 +1372,8 @@
         hours: '08:00–18:00',
         lattePrice: '招牌 ¥820 / 蘋果拿鐵 ¥980',
         roastTag: '中深焙 · 牛奶糖甜',
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '實測可以帶小孩', PETS: '寵物網站標記僅限戶外／露台' },
         notes: '拉花世界冠軍創辦！21g 豆取前中段精華萃取完全不苦：招牌拿鐵帶牛奶糖甜感，限定肉桂蘋果拿鐵拉花超精緻，必內用！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DfMh05wElg9',
         mapUrl: 'https://maps.app.goo.gl/BbbCz68GY3GRwhFq6?g_st',
@@ -1290,6 +1394,8 @@
         hours: '平日 08:00–17:00 / 週末 08:00–18:00',
         lattePrice: '冰拿鐵 ¥750',
         roastTag: '中深焙 · 尾韻煙燻感',
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '親子友善名店', PETS: '寵物友善名店' },
         notes: '紐澳系親子寵物友善名店，外帶可掃 QR Code 分流超快。冰拿鐵冰塊不多且咖啡香濃醇，尾韻帶獨特煙燻味很有特色！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DfKMwdhEiZt',
         mapUrl: '',
@@ -1309,6 +1415,8 @@
         hours: '08:00 / 09:00–22:00',
         lattePrice: '熱拿鐵 (淺焙) ¥690',
         roastTag: '淺焙 · 果香鮮奶茶感',
+        friendlyTags: ['KIDS'],
+        friendlyNotes: { KIDS: '實測可以帶小孩' },
         notes: '滿滿美人魚元素與試飲吧檯，服務熱情滿分！選衣索比亞淺焙豆做熱拿鐵，入口有果香不酸，尾韻像在喝鮮奶茶超好喝！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DfHvj0Nknve',
         mapUrl: 'https://maps.app.goo.gl/DH6QkCbFnq4n2XeC8?g_st',
@@ -1329,6 +1437,8 @@
         hours: '10:00–17:00',
         lattePrice: '熱拿鐵 ¥700（冰 ¥750）',
         roastTag: '醇厚 · 入口偏苦',
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '實測可以帶小孩', PETS: '評論提到可以' },
         notes: '神樂坂巷弄內的隱密小店，氛圍舒適並有季節水果美式（如芒果美式）。熱拿鐵拉花漂亮但入口偏苦，下次改試水果美式。',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/De_WSdFkqf-',
         mapUrl: 'https://maps.app.goo.gl/EaEwZSisxH3u1Bay7?g_st',
@@ -1367,6 +1477,8 @@
         hours: '平日 07:00–19:00 / 週末 08:00–18:00',
         lattePrice: '拿鐵 ¥750 / Magic ¥800',
         roastTag: '白巧克力西瓜蜂蜜',
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '實測可以帶小孩', PETS: '寵物網站標記店內與露台皆可、大型犬OK' },
         notes: '喝到墨爾本隱藏版「Magic」（double shot 取前中段精華）！當日豆子竟有真實西瓜果香卻不酸，Magic 比拿鐵更香醇！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/De7o8X3E4Yb',
         mapUrl: 'https://maps.app.goo.gl/sgnCf7ztjrPHzHaU9?g_st',
@@ -1386,6 +1498,8 @@
         hours: '08:00–18:30',
         lattePrice: '熱拿鐵 ¥620',
         roastTag: '中焙堅果 / 中淺焙果香',
+        friendlyTags: ['NO_PETS'],
+        friendlyNotes: { NO_PETS: '報導稱麻布十番為首間寵物店，銀座店非寵物可' },
         notes: '純白極簡風卻擺了日本甲冑超酷，彩虹拉花有名！中焙堅果香溫潤、中淺焙果香不酸，¥620 自家烘焙水準超高！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/De049lMEreA',
         mapUrl: 'https://maps.app.goo.gl/kZ91dimNsiieKc317?g_st',
@@ -1405,6 +1519,8 @@
         hours: '09:00–18:00',
         lattePrice: '冰拿鐵 ¥900',
         roastTag: 'GUJI HAMBELA · 莓果味',
+        friendlyTags: ['KIDS'],
+        friendlyNotes: { KIDS: 'Tabelog 標記歡迎兒童；內用位少需注意' },
         notes: '淺草雷門旁精品咖啡（內用位少且每人需點一份，帶小孩需注意）。選無焦苦的 GUJI HAMBELA 豆，冰拿鐵大冰塊融慢且莓果香十足！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DeylWm8kgL2',
         mapUrl: 'https://maps.app.goo.gl/KDDEHVCM5KPZ4sLL6?g_st',
@@ -1424,6 +1540,8 @@
         hours: '10:00–18:00',
         lattePrice: '宇治抹茶 GELATO ¥1,800',
         roastTag: '現刷抹茶 · 濃郁不苦澀',
+        friendlyTags: ['KIDS'],
+        friendlyNotes: { KIDS: 'Tabelog 標記歡迎兒童' },
         notes: '淺草抹茶專門店，店員面前現刷介紹。宇治抹茶 Gelato 搭一球抹茶一球牛奶冰淇淋與現沖宇治抹茶，濃郁卻完全不苦澀！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DeylWm8kgL2',
         mapUrl: 'https://maps.app.goo.gl/nwx6xUhT8FZ4FggKA?g_st',
@@ -1443,6 +1561,8 @@
         hours: '09:00–16:00（依公告）',
         lattePrice: '熱拿鐵 ¥700',
         roastTag: '醇厚 · 略帶焦苦味',
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '住宿標記無年齡限制', PETS: '寵物網站標記僅限露台' },
         notes: '晴空塔旁藍色獨立建築結合旅店，店內也賣百名店 HARE GINZA 配方咖哩。熱拿鐵醇厚有香但略帶焦苦，空間舒適還巧遇台灣人！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DewIZECEkd_',
         mapUrl: 'https://maps.app.goo.gl/xrtGJ7bhRMwFyHrg8?g_st',
@@ -1462,6 +1582,8 @@
         hours: '平日 08:45–17:00 / 週末 09:15–17:30',
         lattePrice: '熱拿鐵(今日2號豆) ¥1,180',
         roastTag: '肉桂果香 · 層次豐富',
+        friendlyTags: ['KIDS'],
+        friendlyNotes: { KIDS: '實測可以帶小孩' },
         notes: '精選全球烘焙廠豆單且英文極佳！聞香挑選 2 號豆做拿鐵，帶肉桂與果香層次、口齒留香；下次想試招牌藝伎蒙布朗！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DetmkVSkqyU',
         mapUrl: 'https://maps.app.goo.gl/4bd14eweJLAt5ijX8?g_st',
@@ -1481,6 +1603,8 @@
         hours: '07:00 起營業',
         lattePrice: '熱拿鐵 ¥680 / 布丁 ¥550',
         roastTag: '濃厚偏苦 · 配焦糖布丁',
+        friendlyTags: ['NO_PETS'],
+        friendlyNotes: { NO_PETS: '官網 FAQ 明寫食品樓層寵物不可' },
         notes: '早上7點開門的咖啡百名店！拿鐵濃厚但偏苦，搭配淋上咖啡焦糖醬的苦甜大人系布丁剛剛好，來東京站必吃一顆！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DeqAQZckvb2',
         mapUrl: 'https://maps.app.goo.gl/d8ThTbzxo3Vq1Arf6?g_st',
@@ -1501,6 +1625,8 @@
         hours: '週五–週日 12:00–17:00',
         lattePrice: '熱拿鐵 (濃) ¥650',
         roastTag: '濃厚順口 · 老夫妻手作',
+        friendlyTags: ['KIDS'],
+        friendlyNotes: { KIDS: 'Tabelog 標記嬰兒車視擁擠情況' },
         notes: '木場公園旁一對熱情老夫妻經營的小店，可選一般或濃拿鐵。濃拿鐵第一口微苦但隨即散發濃厚咖啡香，非常順口！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/Dell1MYEhu4',
         mapUrl: 'https://maps.app.goo.gl/KfWMn2HqvrN2t24r5?g_st',
@@ -1521,6 +1647,8 @@
         hours: '平日 08:00 / 週末 08:30 起',
         lattePrice: '熱拿鐵 小 ¥530 / 中 ¥580',
         roastTag: '焦糖味 · 渾厚滑順不苦',
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: 'Tabelog 標記歡迎兒童', PETS: '寵物網站確認1樓部分座位室內可' },
         notes: '澳洲海邊風格咖啡店，使用自家莊園有機豆並濾除苦澀尾段！拿鐵充滿我最愛的焦糖味，渾厚滑順完全不苦，非常好喝！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DejJ_p5EjBb',
         mapUrl: 'https://maps.app.goo.gl/HEMPGgVSepCB6LUVA?g_st',
@@ -1540,6 +1668,8 @@
         hours: '07:00 起營業',
         lattePrice: '深焙 / 淺焙熱拿鐵 均 ¥680',
         roastTag: '深焙巧克力 / 淺焙果香',
+        friendlyTags: ['KIDS', 'NO_PETS'],
+        friendlyNotes: { KIDS: '評論提到嬰兒車可入店', NO_PETS: '官網 FAQ 明寫食品樓層寵物不可' },
         notes: '1974 奈良發跡的鹿商標名店，早上7點即營業。深焙有巧克力香不苦、淺焙有果香不酸，兩種都濃醇順口好喝，一定再訪！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/Dedmpl-EoEO',
         mapUrl: 'https://maps.app.goo.gl/V3Wfo1n84mjRW7VR7?g_st',
@@ -1575,8 +1705,8 @@
         shopCoords: [35.685799, 139.775169],
         lines: [LINE_META.G, LINE_META.Z, LINE_META.T, LINE_META.A],
         walkText: '三越前/日本橋徒步約 3–5 分',
-        address: '東京都中央区日本橋室町1-6-7',
-        hours: '07:00 起營業',
+        address: '東京都中央区日本橋室町1-12-15 日本橋ムロホンビル3',
+        hours: '平日 07:00–17:00 / 土日祝 10:00–18:00',
         lattePrice: '熱拿鐵 ¥600',
         roastTag: '經典洋式 · 中規中矩',
         notes: '1948 年創業的傳統日本洋式咖啡廳，早上7點即開門。熱拿鐵偏小杯中規中矩，最受歡迎的是招牌摩卡咖啡＋冰淇淋，下次要試！',
@@ -1599,6 +1729,8 @@
         lattePrice: '冰拿鐵 (少冰 12oz) ¥980',
         roastTag: '巴西豆 · 像淺焙奶油香',
         roastGroups: ['LIGHT'],
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: 'Tabelog 標記歡迎兒童', PETS: 'Tabelog 標記僅限戶外／露台' },
         notes: '原宿明治神宮前質感精品咖啡，每日兩種豆可選。選巴西豆做少冰冰拿鐵，像淺焙帶特殊奶油香卻完全不酸，還可免費補牛奶！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DeWJpb8klzF',
         mapUrl: 'https://maps.app.goo.gl/iTm1ZURvVVbEjpfG7?g_st',
@@ -1618,6 +1750,8 @@
         hours: '08:00–17:00（週二公休）',
         lattePrice: '冰拿鐵 (少冰) ¥650',
         roastTag: '濃醇順口 · 完全不苦',
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '評論提到適合帶小孩', PETS: '寵物網站標記店內及露台皆可' },
         notes: '日川時計店富士山斑馬線旁的文青咖啡館（旁有 Hostel）。少冰冰拿鐵順口有特殊香味、完全不苦，邊喝咖啡邊賞富士山超讚！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DeQ_WCDEoRD',
         mapUrl: 'https://maps.app.goo.gl/WS9ncfPSBKbBEGPW7?g_st',
@@ -1656,6 +1790,8 @@
         hours: '08:00–19:00',
         lattePrice: '熱拿鐵 Blend ¥690',
         roastTag: '經典配方 · 厚實不苦',
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '評論提到有尿布台及兒童飲料', PETS: '僅限戶外／露台' },
         notes: '朝聖日本第一家藍瓶！熱拿鐵 Blend 一如往常咖啡味厚實且不苦又順口，店外還有咖啡豆販賣機，店員英文很好。',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DeDnWiTEqOn',
         mapUrl: 'https://maps.app.goo.gl/vpwR85N7MddSsYKt8?g_st',
@@ -1675,6 +1811,8 @@
         hours: '依門市公告',
         lattePrice: '熱拿鐵 ¥600–700 / 布丁 ¥400',
         roastTag: '厚重濃醇 · 特別香氣不苦',
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '實測可以帶小孩', PETS: '媒體報導明寫可帶寵物入店' },
         notes: 'Threads 網友推薦名店，老闆很有個性。熱拿鐵厚重且有特別香味、完全不苦，搭配經典手工布丁非常合拍！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DeAuSgREhOg',
         mapUrl: 'https://maps.app.goo.gl/q6MP6ju1B3uYHfgF8?g_st',
@@ -1695,6 +1833,8 @@
         hours: '10:00–22:00',
         lattePrice: '早午餐加點熱拿鐵 +¥380',
         roastTag: '拉花漂亮 · 咖啡味偏淡',
+        friendlyTags: ['KIDS'],
+        friendlyNotes: { KIDS: '評論提到可以、無兒童椅可坐沙發席' },
         notes: '御徒町高架橋下人氣早午餐店。熱拿鐵拉花漂亮但咖啡味較淡，感覺像全自動咖啡機出品，比較推薦專程來吃早午餐與布丁！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/Dd9AvL4EjWe',
         mapUrl: 'https://maps.app.goo.gl/zjNjVvRNND1xw3ME7?g_st',
@@ -1715,6 +1855,8 @@
         hours: '平日 08:00–17:00 / 週末 09:00–17:00',
         lattePrice: '冰拿鐵 (L) ¥700',
         roastTag: '奶味較重 · 順口親民',
+        friendlyTags: ['KIDS'],
+        friendlyNotes: { KIDS: '實測可以帶小孩' },
         notes: '末廣町與仲御徒町之間的小巧咖啡吧。大杯冰拿鐵奶味較重、喝起來順口，價格親民 CP 值不錯，上班前順路外帶很方便。',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/Dd9Bsd-kjE-',
         mapUrl: 'https://maps.app.goo.gl/eDTgg6qcx4mghCir6?g_st',
@@ -1735,6 +1877,8 @@
         hours: '依門市公告',
         lattePrice: '熱拿鐵 ¥700 / 柳橙美式 ¥850',
         roastTag: '焦糖味 · 惜無大杯',
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '實測可以帶小孩', PETS: '寵物網站標記僅限戶外／露台' },
         notes: '木場公園旁的質感小店。熱拿鐵帶有喜歡的焦糖香氣且順口，也有清爽的柳橙美式，可惜沒有大杯規格可以點。',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/Dd6mP_-EkVI',
         mapUrl: 'https://maps.app.goo.gl/UErmw7YnhxZViZmD9?g_st',
@@ -1754,6 +1898,8 @@
         hours: '依門市公告',
         lattePrice: '熱拿鐵 ¥600',
         roastTag: '醇厚不苦 · 帶果香',
+        friendlyTags: ['PETS'],
+        friendlyNotes: { PETS: '部落格確認僅限戶外／露台' },
         notes: '店員仔細秤量咖啡豆與牛奶比例，用心製作每一杯。熱拿鐵喝起來醇厚不苦，還帶點果香尾韻，非常好喝！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/Dd246aIkvYe',
         mapUrl: '',
@@ -1792,6 +1938,8 @@
         hours: '08:00–18:00',
         lattePrice: '雞腿法式吐司 ¥1,300 / 熱拿鐵 +¥500',
         roastTag: '濃醇不苦 · 搭法式吐司絕配',
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: 'Hotpepper 標記歡迎兒童', PETS: '僅參道側長椅外帶可、需牽繩墊子' },
         notes: '「パンとエスプレッソと」體系花藝咖啡廳，窗外有公園遊樂場！熱拿鐵濃醇不苦，搭配雞腿法式吐司超級好吃！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DdgMHc_EjeV',
         mapUrl: 'https://maps.app.goo.gl/nypQbvB2mAa55wXA6?g_st',
@@ -1849,6 +1997,8 @@
         hours: '09:00–20:00',
         lattePrice: '飲品 / 生甜甜圈',
         roastTag: '橫濱限定',
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '評論提到部分座位可、嬰兒車至入口', PETS: '紅磚倉庫官方 PDF 明寫指定區域可' },
         notes: '位於橫濱紅磚倉庫 1 號館 1 樓的布魯克林風格空間，提供紅磚倉庫限定飲品與話題人氣「生甜甜圈」。',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/Dfrs9SMEqA8',
         mapUrl: '',
@@ -1868,6 +2018,8 @@
         hours: '07:00–20:00 / 21:00',
         lattePrice: '熱拿鐵 ¥715',
         roastTag: '中淺焙 · 佛手柑鮮奶茶感',
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '輕井澤資訊網標記歡迎兒童', PETS: '媒體確認僅限戶外／露台' },
         notes: '店內巨大烘豆機超壯觀！中淺焙衣索比亞豆帶佛手柑、茉莉花、白桃與紅茶香氣，配鮮奶呈現驚豔的「鮮奶茶」口感！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DfEe9_kEmdW',
         mapUrl: 'https://maps.app.goo.gl/CBqgVNLb8VJM8pcd6?g_st',
@@ -1887,6 +2039,8 @@
         hours: '08:30–17:00',
         lattePrice: '熱拿鐵 ¥700',
         roastTag: '中深焙 · 焦糖滑順',
+        friendlyTags: ['PETS'],
+        friendlyNotes: { PETS: '寵物網站標記犬OK' },
         notes: '靜岡 NOMAD COFFEE 旗下分店，復古電視播經典 MV 氛圍慵懶。中深焙熱拿鐵濃醇滑順不焦苦，帶迷人焦糖味！',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/Dfhc-FnEhh4',
         mapUrl: 'https://maps.app.goo.gl/476jyjdeuoc9xUZi8?g_st',
@@ -1906,6 +2060,8 @@
         hours: '08:00 起營業',
         lattePrice: '熱拿鐵 (M) ¥650',
         roastTag: '中深焙 · 醇厚微苦',
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '育兒網站確認嬰兒車可、有兒童椅', PETS: '官網明寫僅限戶外／露台' },
         notes: '輕井澤賞楓必踩在地名店，早上8點開門並售有限定咖啡豆與霜淇淋。咖啡香氣非常醇厚、拉花漂亮，但屬中深焙略有苦味。',
         threadsUrl: 'https://www.threads.com/@orlando071233/post/DfCWcv0EqxK',
         mapUrl: 'https://maps.app.goo.gl/wj1rPzZAn3KGNPWV6?g_st',
@@ -1913,7 +2069,7 @@
       }
     ];
 
-    const STORAGE_KEY = 'threads_tokyo_coffee_map_v52';
+    const STORAGE_KEY = 'threads_tokyo_coffee_map_v58';
     const REVIEWS_STORAGE_KEY = 'threads_tokyo_coffee_reviews_v1';
     // 若要讓所有訪客共享評分與留言，填入 Supabase 專案 URL 與 Anon Key 即可自動同步
     const SUPABASE_URL = '';
@@ -1977,115 +2133,6 @@
       } catch (e) {}
     }
 
-
-    // Pet / kid friendliness checked 2026-12-21. Unknown = 未確認 (not 不可).
-    // Low-confidence entries are annotated （評論寫到）.
-    const PET_KID_INFO = {"peace-coffee-roasters-shinkawa":{"p":"未查到明確資訊","pn":"","k":"小孩可","kn":"有兒童飲品、推車可、無兒童椅、無尿布台","low":false,"pu":"","ku":"https://portal.brightone.co.jp/shop/16456/"},"nomad-coffee-tokyo":{"p":"未查到明確資訊","pn":"","k":"小孩可","kn":"推車可入店、有兒童椅、有玩具、無兒童菜單","low":true,"pu":"","ku":"https://www.babyccino.app/places/ChIJFxAoxtWPGGARU3hmZb3kf0E"},"hill-pines-espresso":{"p":"未查到明確資訊","pn":"","k":"有條件","kn":"推車来店時は外露台みたいな所で利用","low":true,"pu":"","ku":"https://restaurantguru.jp/HILL-PINES-ESPRESSO-Kawagoe/reviews"},"coin-coffee-bar-shop":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"paul-bassett-shinjuku":{"p":"戶外/露台可","pn":"戶外可帶狗；店內可否未明","k":"小孩可（嬰幼兒含）","kn":"嬰兒起可","low":false,"pu":"https://retty.me/area/PRE13/ARE1/SUB106/100000015053/reports/page-4/","ku":"https://www.ozmall.co.jp/restaurant/7877/?SPID=36683"},"off-coffee-stand-aoyama":{"p":"店內可","pn":"店內外都可帶狗；ドッグ用クッキー販売（官方IG）","k":"未查到明確資訊","kn":"","low":false,"pu":"https://www.instagram.com/reel/DRuCjXAk7HO/","ku":""},"sedai-coffee-roasters":{"p":"店內可","pn":"店內・露台席ともに同伴可、大中小型犬都可、椅子の上OK、床の上OK、カート不要","k":"未查到明確資訊","kn":"","low":false,"pu":"https://wanico.jp/spots/d/297/nearby","ku":""},"verve-newoman-shinjuku":{"p":"不可","pn":"NEWoMan 館內須用推車／提籃全遮蔽移動，餐飲店內不可","k":"小孩可（嬰幼兒含）","kn":"子供可（嬰兒可、學齡前可、小學生可）","low":false,"pu":"https://wantoko.com/play/newoman-shinjuku/","ku":"https://tabelog.com/tokyo/A1304/A130403/13193550/"},"jm-coffee-ginza-lounge":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"unison-tailor-ningyocho":{"p":"未查到明確資訊","pn":"","k":"有條件","kn":"店內での推車ご使用はお断りしております","low":false,"pu":"","ku":"https://tabelog.com/tokyo/A1302/A130204/13207561/dtlmap/"},"hamano-coffee-stand":{"p":"店內可","pn":"入口附近座位僅小型犬可","k":"小孩可","kn":"有兒童果汁；不帶推車較方便との子連れ紹介","low":false,"pu":"https://www.instagram.com/p/DTkV_Blk7Yo/","ku":"https://ameblo.jp/nkr1026/entry-12656111304.html"},"sr-coffee-roaster":{"p":"店內可","pn":"店內可帶寵物（大型犬可否未明）","k":"未查到明確資訊","kn":"","low":false,"pu":"https://wancle.jp/tokyo/%E4%BA%BA%E5%BD%A2%E7%94%BA/","ku":""},"lou-nakano":{"p":"戶外/露台可","pn":"寵物僅露台席可","k":"小孩可","kn":"推車可入店","low":false,"pu":"https://tabelog.com/tokyo/A1319/A131902/13261085/","ku":"https://tabelog.com/tokyo/A1319/A131902/13261085/"},"rec-coffee-suidobashi":{"p":"未查到明確資訊","pn":"","k":"小孩可","kn":"","low":false,"pu":"","ku":"https://tabelog.com/tokyo/A1309/A130905/13241893/"},"blue-bottle-toyosu":{"p":"戶外/露台可","pn":"僅露台席可帶寵物、店內不可","k":"小孩可（嬰幼兒含）","kn":"嬰幼兒可入店；兒童飲品（ベビチーノ等）、兒童椅、有尿布台","low":false,"pu":"https://www.navitime.co.jp/poi?spot=02301-r072261","ku":"https://veryweb.jp/kids/802672/"},"sidewalk-coffee-stand":{"p":"店內可","pn":"店內和戶外長椅可同伴","k":"小孩可","kn":"","low":false,"pu":"https://dognavi.com/omise-shokai/nakameguro-cafe/","ku":"https://kenko-noco.com/nakameguro-hanamikonzatu/"},"onibus-nakameguro":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"coffee-stand-oz":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"carruatge-espresso":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"miyano-yu-nezu":{"p":"可（店內或戶外未明）","pn":"","k":"小孩可","kn":"推車可入店","low":false,"pu":"https://tabelog.com/tokyo/A1311/A131106/13258721?cid=google_yoyaku","ku":"https://tabelog.com/tokyo/A1311/A131106/13258721?cid=google_yoyaku"},"coffee-swamp-nishishinjuku":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"nog-coffee-togoshi":{"p":"店內可","pn":"Dog Friendly，店頭有抱著／推車說明，狗同伴席以前方高桌為主","k":"小孩可","kn":"有兒童飲品（嬰幼兒未明）","low":false,"pu":"https://www.instagram.com/p/DchcekIvpIV/","ku":"https://www.instagram.com/reel/DaX-rujzHlY/"},"brewman-tokyo-ginza":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"roji-coffee-kinshicho":{"p":"未查到明確資訊","pn":"","k":"小孩可（嬰幼兒含）","kn":"嬰兒可、學齡前可、小學生可、推車可入店、無兒童菜單","low":false,"pu":"","ku":"https://tabelog.com/tokyo/A1312/A131201/13290548/"},"monnaka-coffee":{"p":"戶外/露台可","pn":"僅露台席可帶寵物","k":"小孩可（嬰幼兒含）","kn":"嬰兒可、學齡前可、小學生可","low":false,"pu":"https://rurubu.jp/andmore/spot/80132981","ku":"https://tabelog.com/en/tokyo/A1313/A131303/13278294/"},"urban-coffee-roaster-tokyo":{"p":"店內可","pn":"僅入口附近4席可帶狗、無狗菜單","k":"小孩可（嬰幼兒含）","kn":"嬰兒可、學齡前可、小學生可、推車可入店","low":false,"pu":"https://www.instagram.com/p/Dd6D9_7iUxM/","ku":"https://tabelog.com/tokyo/A1306/A130603/13326040/"},"allways-cafecito-roasters":{"p":"店內可","pn":"可帶狗的咖啡店；キャリー/抱っこでの店內利用報告あり","k":"小孩可","kn":"有兒童尺寸飲品（メニュー記載、嬰幼兒未明）","low":false,"pu":"https://www.instagram.com/reel/DVNPgR_iVuf/","ku":"https://www.instagram.com/p/DRyjBsUEiZu/"},"1414-coffee-roastery":{"p":"店內可","pn":"可帶寵物","k":"小孩可（嬰幼兒含）","kn":"嬰兒可、學齡前可、小學生可、推車可入店","low":false,"pu":"https://koto.goguynet.jp/2026/05/25/1-414coffee/","ku":"https://tabelog.com/tokyo/A1312/A131201/13289848/"},"bear-pond-espresso":{"p":"店內可","pn":"店內可帶狗","k":"有條件","kn":"推車及び8歳以下の小孩は入店をお断りする場合あり","low":false,"pu":"https://ameblo.jp/nanavanilla/entry-12907417761.html","ku":"https://tabelog.com/tokyo/A1318/A131802/13093829/"},"parkstand-coffee-bakery":{"p":"戶外/露台可","pn":"僅露台席可帶寵物（僅露台席可帶寵物）","k":"小孩可","kn":"小孩可（嬰幼兒未明）","low":false,"pu":"https://tabelog.com/en/tokyo/A1313/A131303/13322367/","ku":"https://tabelog.com/en/tokyo/A1313/A131303/13322367/"},"sarutahiko-kokyo":{"p":"不可","pn":"皇居東御苑除輔助犬外不可帶動物入園","k":"小孩可","kn":"有兒童飲品（12歲以下）；推車對應未確認","low":false,"pu":"https://www.kunaicho.go.jp:443/event/higashigyoen/pdf/koukaiyouryou.pdf","ku":"https://chiba-style.com/shop/22229/"},"tiny-paradise":{"p":"戶外/露台可","pn":"店頭に犬用リードフックあり；店內同伴可否未明","k":"小孩可（嬰幼兒含）","kn":"推車・赤ちゃんや帶小孩大歓迎；Babyccino提供の案内あり","low":false,"pu":"https://www.instagram.com/p/DSD7tFQE7D2/","ku":"https://www.instagram.com/p/DPpYh3PEw8Z/"},"coffee-stain":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"coffee-elementary-school":{"p":"未查到明確資訊","pn":"","k":"小孩可（嬰幼兒含）","kn":"推車可來店；店員說帶寶寶可入店（店內較窄）","low":false,"pu":"","ku":"https://ramip-life.com/journal/cafe-restaurant/8481.html/"},"monz-cafe":{"p":"戶外/露台可","pn":"寵物僅露台席可","k":"小孩可","kn":"","low":false,"pu":"https://tabelog.com/tokyo/A1313/A131303/13161831/","ku":"https://tabelog.com/tokyo/A1313/A131303/13161831/"},"baggage-coffee":{"p":"店內可","pn":"可帶狗進店內；有店狗","k":"小孩可","kn":"店內較寬，帶小孩好進との口コミ；推車／嬰幼兒對應未確認","low":false,"pu":"https://nademo.jp/petevent_bowwowmrktv3/","ku":"https://www.tripadvisor.jp/Restaurant_Review-g1066456-d27434587-Reviews-Baggage_Cafe_Market-Shibuya_Tokyo_Tokyo_Prefecture_Kanto.html"},"all-seasons-coffee":{"p":"未查到明確資訊","pn":"","k":"小孩可（嬰幼兒含）","kn":"歡迎小孩、推車可入店能；有兒童小杯牛奶等","low":false,"pu":"","ku":"https://hugmug.jp/goout/182684"},"paiks-dabang-shinbashi":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"single-o-kanda-awaji":{"p":"未查到明確資訊","pn":"","k":"小孩可","kn":"推車可入店","low":false,"pu":"","ku":"https://tabelog.com/tokyo/A1310/A131002/13309096/"},"yeast-side-donuts":{"p":"戶外/露台可","pn":"店外有牽繩掛鉤和狗水碗，外帶專門","k":"小孩可","kn":"","low":false,"pu":"https://www.instagram.com/p/DHVcYYryz6H/","ku":"https://tabelog.com/tokyo/A1313/A131303/13303391/"},"bongen-nihonbashi":{"p":"未查到明確資訊","pn":"","k":"小孩可","kn":"","low":false,"pu":"","ku":"https://tabelog.com/tokyo/A1302/A130203/13309113/"},"roppongi-coffee":{"p":"戶外/露台可","pn":"Dogs allowed outside（戶外/露台席）","k":"未查到明確資訊","kn":"","low":false,"pu":"https://www.top-rated.online/cities/Minato/place/p/13412029/Roppongi+Coffee","ku":""},"think-coffee":{"p":"戶外/露台可","pn":"僅露台席可帶寵物（1階露台、わんちゃん同伴可）","k":"小孩可（嬰幼兒含）","kn":"子供可（嬰兒可、學齡前可、小學生可）、有兒童菜單、推車可入店、2階兒童椅1脚、6階學齡前兒童空間（授乳室・有尿布台）","low":false,"pu":"https://tabelog.com/tokyo/A1310/A131002/13287037/","ku":"https://tabelog.com/tokyo/A1310/A131002/13287037/"},"streamer-shintora":{"p":"戶外/露台可","pn":"僅露台席可帶寵物","k":"未查到明確資訊","kn":"","low":false,"pu":"https://tabelog.com/tokyo/A1314/A131401/13282864/","ku":""},"iki-espresso":{"p":"店內可","pn":"店內可帶寵物","k":"小孩可","kn":"","low":false,"pu":"https://tabelog.com/tokyo/A1312/A131201/13190426/","ku":"https://tabelog.com/tokyo/A1312/A131201/13190426/"},"mermaid-ikebukuro":{"p":"店內可","pn":"地下和1樓部分區域可帶狗","k":"小孩可","kn":"有兒童飲品；只有樓梯，推車較難使用との投稿あり","low":false,"pu":"https://restaurantguru.jp/Mermaid-Coffee-Roasters-Ikebukuro-Toshima/reviews?bylang=1","ku":"https://www.lemon8-app.com/experience/%E6%B1%A0%E8%A2%8B%E6%9D%B1%E5%8F%A3-%E3%82%AB%E3%83%95%E3%82%A7?region=jp"},"donish-kagurazaka":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"good-coffee-farms":{"p":"未查到明確資訊","pn":"","k":"小孩可","kn":"子供可（小學生可）；嬰幼兒未明示","low":false,"pu":"","ku":"https://tabelog.com/tokyo/A1302/A130202/13277170/"},"walkabout":{"p":"店內可","pn":"ペット同伴OK（店內席）","k":"未查到明確資訊","kn":"","low":false,"pu":"https://tabelog.com/tokyo/A1310/A131002/13304227/","ku":""},"roar-coffee-ginza":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"kielo-coffee-asakusa":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"maruzen-tea-asakusa":{"p":"未查到明確資訊","pn":"","k":"小孩可（嬰幼兒含）","kn":"推車可入店；1階は子供可、2階は席数分の注文が必要","low":false,"pu":"","ku":"https://tabelog.com/tokyo/A1311/A131102/13308821/"},"cafe-suu-stay":{"p":"戶外/露台可","pn":"僅露台席可（店內情報なし）","k":"小孩可","kn":"帶小孩OK／小孩可，嬰幼兒和推車未提","low":false,"pu":"https://uchinokobiyori.com/shops/tky-suu","ku":"https://tabelog.com/tokyo/A1312/A131203/13294408/"},"selection-coffee":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"depot-tokyo":{"p":"不可","pn":"グランスタ設施不可帶寵物","k":"未查到明確資訊","kn":"","low":false,"pu":"https://www.walkerplus.com/spot/ar0313s214859/data.html","ku":""},"sunday-zoo":{"p":"未查到明確資訊","pn":"","k":"有條件","kn":"推車視混雜狀況可入店","low":false,"pu":"","ku":"https://tabelog.com/tokyo/A1313/A131303/13165058/"},"byronbay-nihonbashi":{"p":"店內可","pn":"店內一部・露台席可能","k":"小孩可","kn":"小孩可，嬰幼兒和推車未提","low":false,"pu":"https://wancle.jp/tokyo/%E4%BA%BA%E5%BD%A2%E7%94%BA/","ku":"https://s.tabelog.com/tokyo/A1302/A130202/13212868/"},"rokumei-coffee":{"p":"不可","pn":"グランスタ設施不可帶寵物","k":"小孩可（嬰幼兒含）","kn":"推車可入店","low":false,"pu":"https://www.walkerplus.com/spot/ar0313s214859/data.html","ku":"https://tabelog.com/tokyo/A1302/A130201/13299403/"},"aozora-kiba":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"mikado-nihonbashi":{"p":"戶外/露台可","pn":"僅露台可帶寵物、店內不可","k":"小孩可（嬰幼兒含）","kn":"嬰兒可・學齡前可・小學生可","low":false,"pu":"https://wancle.jp/tokyo/%E4%BA%BA%E5%BD%A2%E7%94%BA/","ku":"https://tabelog.com/tokyo/A1302/A130202/13314534/"},"roastery-nozy":{"p":"戶外/露台可","pn":"寵物僅露台席可","k":"小孩可（嬰幼兒含）","kn":"子供可（嬰兒可、學齡前可、小學生可）","low":false,"pu":"https://tabelog.com/tokyo/A1303/A130301/13161140/","ku":"https://tabelog.com/tokyo/A1303/A130301/13161140/"},"fabcafe-fuji":{"p":"店內可","pn":"店內僅窗邊席可帶狗、露台席也可、大型犬可","k":"小孩可","kn":"有帶小孩來店紀錄","low":false,"pu":"https://inumag.jp/13250","ku":"https://www.instagram.com/p/DLPiJkmJNkf/"},"chooze-coffee":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"blue-bottle-kiyosumi":{"p":"戶外/露台可","pn":"屋外の席のみ可帶寵物、店內入店は介護犬を除き不可","k":"小孩可（嬰幼兒含）","kn":"推車や帶小孩也好進、ジュースやキッズホットチョコレートあり","low":false,"pu":"https://store.bluebottlecoffee.jp/pages/user-guide-faq","ku":"https://woman.excite.co.jp/article/lifestyle/rid_Hugmug_178955/pid_2.html"},"baku-coffee-roasters":{"p":"店內可","pn":"可帶寵物入店","k":"未查到明確資訊","kn":"","low":false,"pu":"https://san-tatsu.jp/articles/283066/","ku":""},"egg-baby-cafe":{"p":"未查到明確資訊","pn":"","k":"小孩可","kn":"帶小孩の来店スタイルもあると店舗スタッフが紹介（子供椅子・キッズメニューは未確認）","low":false,"pu":"","ku":"https://www.resol-hotel.jp/akihabara/discovery/akihabara_eggbabycafe"},"shi-ten-coffee":{"p":"可（店內或戶外未明）","pn":"ペット同伴OKとの紹介あり（店內・店外ベンチの別は未明）","k":"小孩可（嬰幼兒含）","kn":"有帶21個月小孩來店的好評","low":true,"pu":"https://www.kitsune-coffee.com/?p=7342","ku":"https://restaurantguru.jp/SHI-TEN-coffee-Taito/reviews/foursquare/10"},"raw-coffee":{"p":"戶外/露台可","pn":"露台席可帶寵物との犬連れ来店者紹介あり","k":"小孩可（嬰幼兒含）","kn":"有帶0歲、3歲小孩來店紀錄","low":true,"pu":"https://www.instagram.com/p/DY9STLukyxA/","ku":"https://www.instagram.com/p/DdVVHllDx_J/"},"goodcoffee-toyocho":{"p":"戶外/露台可","pn":"寵物僅露台可","k":"小孩可","kn":"小孩可，有介紹寫推車可入店","low":false,"pu":"https://tabelog.com/tokyo/A1313/A131303/13289979/","ku":"https://tabelog.com/tokyo/A1313/A131303/13289979/"},"b2-toyocho":{"p":"戶外/露台可","pn":"寵物僅露台席可","k":"小孩可（嬰幼兒含）","kn":"嬰兒可、學齡前可、小學生可；有兒童菜單；推車可入店","low":false,"pu":"https://tabelog.com/tokyo/A1313/A131303/13262333/","ku":"https://tabelog.com/tokyo/A1313/A131303/13262333/"},"hanabana-monnaka":{"p":"未查到明確資訊","pn":"","k":"小孩可","kn":"","low":false,"pu":"","ku":"https://www.hotpepper.jp/strJ004591700/"},"wood-grain-kiba":{"p":"未查到明確資訊","pn":"","k":"未查到明確資訊","kn":"","low":true,"pu":"","ku":""},"watson-caffe-todaimae":{"p":"未查到明確資訊","pn":"","k":"小孩可","kn":"介紹寫帶小孩可；嬰幼兒・推車可否は未明","low":true,"pu":"","ku":"https://www.instagram.com/p/Db7xBsNGjXp/"},"uni-coffee-akarenga":{"p":"店內可","pn":"店內指定エリアのみ可（バッグ・カート有無問わず）；館內其他區域須用全身遮蔽的包／推車；帶寵物走山下公園側／後側入口","k":"未查到明確資訊","kn":"","low":false,"pu":"https://www.yokohama-akarenga.jp/assets/img/upload/20260402/650.pdf","ku":""},"sawamura-roastery":{"p":"戶外/露台可","pn":"1階僅露台席可、店內不可；小型到大型犬可；需牽繩；有提供狗水","k":"小孩可","kn":"推車可入店（紹介記事）","low":false,"pu":"https://rurubu.jp/andmore/article/20350","ku":"https://tabelog.com/nagano/A2003/A200301/20026502/"},"some-of-life-brewers":{"p":"可（店內或戶外未明）","pn":"曾有官方IG寫可帶狗，後來找不到，需再確認","k":"未查到明確資訊","kn":"","low":true,"pu":"https://www.karucla.com/asobi/cafe-inu","ku":""},"maruyama-harunire":{"p":"戶外/露台可","pn":"寵物僅露台席可；店內不可（盲導犬・介助犬除く）","k":"小孩可","kn":"","low":false,"pu":"https://tabelog.com/nagano/A2003/A200301/20009458/","ku":"https://tabelog.com/nagano/A2003/A200301/20009458/"}};
-
-    function getPetKidInfo(shop) {
-      return PET_KID_INFO[shop.id] || { p: '未查到明確資訊', pn: '', k: '未查到明確資訊', kn: '', low: false, pu: '', ku: '' };
-    }
-
-    function petKidLabel(info, kind) {
-      const status = kind === 'pet' ? info.p : info.k;
-      let label;
-      if (kind === 'pet') {
-        label = status === '店內可' ? '🐶 寵物：店內可'
-          : status === '戶外/露台可' ? '🐶 寵物：露台可'
-          : status === '可（店內或戶外未明）' ? '🐶 寵物：可'
-          : status === '不可' ? '🐶 寵物：不可'
-          : '🐶 寵物：未確認';
-      } else {
-        label = status === '小孩可（嬰幼兒含）' ? '👶 小孩：可（含嬰幼兒）'
-          : status === '小孩可' ? '👶 小孩：可'
-          : status === '有條件' ? '👶 小孩：有條件'
-          : status === '不可' ? '👶 小孩：不可'
-          : '👶 小孩：未確認';
-      }
-      if (info.low && status !== '未查到明確資訊') label += '（評論寫到）';
-      return label;
-    }
-
-    function petKidBadgeStyle(status) {
-      if (['店內可', '戶外/露台可', '可（店內或戶外未明）', '小孩可', '小孩可（嬰幼兒含）'].includes(status)) {
-        return 'background:#EAF3E6;color:#3F6B35;border:1px solid #CFE3C8;';
-      }
-      if (status === '不可') return 'background:#F7E8E8;color:#8A3B3B;border:1px solid #EBCACA;';
-      if (status === '有條件') return 'background:#FFF3D6;color:#8A6420;border:1px solid #F0DFA8;';
-      return 'background:#F3EFE9;color:#8C7565;border:1px solid #E2D6C8;';
-    }
-
-    function petKidHtml(shop, detail = true) {
-      const info = getPetKidInfo(shop);
-      const badges = `
-        <div class="flex flex-wrap items-center gap-1.5 mb-2">
-          <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold" style="${petKidBadgeStyle(info.p)}">${petKidLabel(info, 'pet')}</span>
-          <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold" style="${petKidBadgeStyle(info.k)}">${petKidLabel(info, 'kid')}</span>
-        </div>`;
-      if (!detail) return badges;
-      const notes = [];
-      if (info.pn) notes.push(`🐶 ${escapeHtml(info.pn)}`);
-      if (info.kn) notes.push(`👶 ${escapeHtml(info.kn)}`);
-      const links = [];
-      if (info.pu && info.ku && info.pu === info.ku) {
-        links.push(`<a href="${escapeHtml(info.pu)}" target="_blank" rel="noopener noreferrer" class="shop-card-link underline underline-offset-2 hover:text-[#C87D4B]">接待資訊來源</a>`);
-      } else {
-        if (info.pu) links.push(`<a href="${escapeHtml(info.pu)}" target="_blank" rel="noopener noreferrer" class="shop-card-link underline underline-offset-2 hover:text-[#C87D4B]">寵物來源</a>`);
-        if (info.ku) links.push(`<a href="${escapeHtml(info.ku)}" target="_blank" rel="noopener noreferrer" class="shop-card-link underline underline-offset-2 hover:text-[#C87D4B]">小孩來源</a>`);
-      }
-      const detailLine = (notes.length || links.length)
-        ? `<div class="text-[11px] text-[#7D6658] leading-relaxed mb-2.5">${notes.join('<br>')}${links.length ? `${notes.length ? '<br>' : ''}${links.join(' · ')}` : ''}</div>`
-        : '';
-      return badges + detailLine;
-    }
-
-    function matchesPetKidFilter(shop, code) {
-      if (code === 'ALL') return true;
-      const info = getPetKidInfo(shop);
-      const petOk = ['店內可', '戶外/露台可', '可（店內或戶外未明）'].includes(info.p);
-      const kidOk = ['小孩可', '小孩可（嬰幼兒含）'].includes(info.k);
-      if (code === 'PET') return petOk;
-      if (code === 'KID') return kidOk;
-      if (code === 'BOTH') return petOk && kidOk;
-      if (code === 'UNKNOWN') return info.p === '未查到明確資訊' || info.k === '未查到明確資訊';
-      return true;
-    }
-
-    const PET_KID_META = {
-      ALL:  { label: '全部', icon: '🏠', color: '#2C1E16' },
-      PET:  { label: '寵物可', icon: '🐶', color: '#3F6B35' },
-      KID:  { label: '小孩可', icon: '👶', color: '#8A6420' },
-      BOTH: { label: '寵物＋小孩皆可', icon: '🐶👶', color: '#6F3E22' },
-      UNKNOWN: { label: '未確認', icon: '❓', color: '#8C7565' }
-    };
-
-    function renderPetKidFilters() {
-      const container = document.getElementById('petkid-filters');
-      if (!container) return;
-      container.innerHTML = '<span class="text-xs font-medium text-[#8C7565] mr-1">接待：</span>' + Object.keys(PET_KID_META).map(k => {
-        const meta = PET_KID_META[k];
-        const active = selectedPetKid === k;
-        const count = shops.filter(s => matchesPetKidFilter(s, k)).length;
-        return `
-          <button type="button" data-petkid="${k}"
-            class="petkid-filter-btn px-2.5 py-1 rounded-full text-xs font-medium transition flex items-center gap-1 cursor-pointer border ${
-              active ? 'text-white border-transparent shadow-sm' : 'bg-[#FAF7F2] text-[#5C4538] border-[#E2D6C8] hover:bg-[#EFE6DA]'
-            }"
-            style="${active ? `background-color:${meta.color}` : ''}">
-            <span>${meta.icon}</span>
-            <span>${meta.label}</span>
-            <span class="opacity-75">(${count})</span>
-          </button>
-        `;
-      }).join('');
-      container.querySelectorAll('.petkid-filter-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          selectedPetKid = btn.dataset.petkid;
-          renderAll(true);
-        });
-      });
-    }
-
     function loadShops() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
@@ -2109,7 +2156,7 @@
     let selectedLine = 'ALL';
     let selectedRoast = 'ALL';
     let selectedRating = 'ALL';
-    let selectedPetKid = 'ALL';
+    let selectedFriendly = 'ALL';
     let currentView = 'map';
     let searchQuery = '';
     let searchNameOnly = false;
@@ -2150,6 +2197,89 @@
       if (isLight) groups.push('LIGHT');
       if (groups.length === 0) groups.push('OTHER');
       return groups;
+    }
+
+    const FRIENDLY_META = {
+      ALL:     { code: 'ALL',     label: '全部',         icon: '🏠', color: '#2C1E16' },
+      BOTH:    { code: 'BOTH',    label: '小孩/寵物友善', icon: '👶🐶', color: '#C87D4B' },
+      KIDS:    { code: 'KIDS',    label: '可帶小孩',     icon: '👶', color: '#5A7D6C' },
+      PETS:    { code: 'PETS',    label: '寵物友善',     icon: '🐶', color: '#8C6239' },
+      UNKNOWN: { code: 'UNKNOWN', label: '尚無法確認',   icon: '❓', color: '#7D6658' }
+    };
+
+    function getShopFriendlyTags(shop) {
+      return Array.isArray(shop.friendlyTags) ? shop.friendlyTags : [];
+    }
+
+    function matchesFriendlyFilter(shop, key) {
+      const tags = getShopFriendlyTags(shop);
+      const hasKids = tags.includes('KIDS');
+      const hasPets = tags.includes('PETS');
+      const hasAnyKnown = tags.some(t => ['KIDS', 'PETS', 'NO_KIDS', 'NO_PETS'].includes(t));
+      if (key === 'ALL') return true;
+      if (key === 'BOTH') return hasKids && hasPets;
+      if (key === 'KIDS') return hasKids;
+      if (key === 'PETS') return hasPets;
+      if (key === 'UNKNOWN') return !hasAnyKnown;
+      return true;
+    }
+
+    function getShopFriendlyBadgesHtml(shop) {
+      const tags = getShopFriendlyTags(shop);
+      const notes = shop.friendlyNotes || {};
+      const hasAnyKnown = tags.some(t => ['KIDS', 'PETS', 'NO_KIDS', 'NO_PETS'].includes(t));
+      if (!hasAnyKnown) {
+        return '<span class="px-2 py-0.5 rounded-md bg-[#F3ECE2] text-[#7D6658] text-[11px] font-medium">❓ 接待資訊尚無法確認</span>';
+      }
+      const parts = [];
+      if (tags.includes('KIDS')) {
+        const s = notes.KIDS ? `（${notes.KIDS}）` : '';
+        parts.push(`<span class="px-2 py-0.5 rounded-md bg-[#E8F1EC] text-[#3E5F4E] text-[11px] font-medium">👶 可帶小孩${s}</span>`);
+      }
+      if (tags.includes('NO_KIDS')) {
+        const s = notes.NO_KIDS ? `（${notes.NO_KIDS}）` : '';
+        parts.push(`<span class="px-2 py-0.5 rounded-md bg-[#FBEAE8] text-[#9A3A31] text-[11px] font-medium">🚫 不適合小孩${s}</span>`);
+      }
+      if (tags.includes('PETS')) {
+        const s = notes.PETS ? `（${notes.PETS}）` : '';
+        parts.push(`<span class="px-2 py-0.5 rounded-md bg-[#F4ECE3] text-[#7A522C] text-[11px] font-medium">🐶 寵物友善${s}</span>`);
+      }
+      if (tags.includes('NO_PETS')) {
+        const s = notes.NO_PETS ? `（${notes.NO_PETS}）` : '';
+        parts.push(`<span class="px-2 py-0.5 rounded-md bg-[#FBEAE8] text-[#9A3A31] text-[11px] font-medium">🚫 不可帶寵物${s}</span>`);
+      }
+      return parts.join('');
+    }
+
+    function renderFriendlyFilters() {
+      const container = document.getElementById('friendly-filters');
+      if (!container) return;
+      const keys = Object.keys(FRIENDLY_META);
+      container.innerHTML = '<span class="text-xs font-medium text-[#8C7565] mr-1">接待選項：</span>' + keys.map(k => {
+        const meta = FRIENDLY_META[k];
+        const active = selectedFriendly === k;
+        const count = shops.filter(s => matchesFriendlyFilter(s, k)).length;
+        return `
+          <button type="button" data-friendly="${k}"
+            class="friendly-filter-btn px-2.5 py-1 rounded-full text-xs font-medium transition flex items-center gap-1 cursor-pointer border ${
+              active
+                ? 'text-white border-transparent shadow-sm'
+                : 'bg-[#FAF7F2] text-[#5C4538] border-[#E2D6C8] hover:bg-[#EFE6DA]'
+            }"
+            style="${active ? `background-color:${meta.color}` : ''}">
+            <span>${meta.icon}</span>
+            <span>${meta.label}</span>
+            <span class="opacity-75">(${count})</span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.friendly-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedFriendly = btn.dataset.friendly;
+          renderAll(true);
+        });
+      });
     }
 
     function renderRoastFilters() {
@@ -2280,7 +2410,6 @@
               <h3 class="text-base font-bold text-[#2C1E16] mb-1">${shop.name}</h3>
               <p class="text-xs text-[#6E5648] mb-2">${shop.lattePrice} · ${shop.roastTag}</p>
               ${topTagsHtml ? `<div class="flex flex-wrap gap-1.5 mb-1">${topTagsHtml}</div>` : ''}
-              ${petKidHtml(shop, false)}
             </div>
             <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-[#F3ECE2]">
               <button type="button" onclick="jumpToMapShop('${shop.id}')"
@@ -2306,24 +2435,18 @@
         if (!roastOk) return false;
         const ratingOk = matchesRatingFilter(shop, selectedRating);
         if (!ratingOk) return false;
-        if (!matchesPetKidFilter(shop, selectedPetKid)) return false;
+        const friendlyOk = matchesFriendlyFilter(shop, selectedFriendly);
+        if (!friendlyOk) return false;
         if (!q) return true;
         if (searchNameOnly) {
           return shop.name.toLowerCase().includes(q);
         }
-        const pk = getPetKidInfo(shop);
-        const pkText = [
-          petKidLabel(pk, 'pet'), petKidLabel(pk, 'kid'), pk.pn || '', pk.kn || '',
-          matchesPetKidFilter(shop, 'PET') ? '寵物可 帶狗 狗' : '',
-          matchesPetKidFilter(shop, 'KID') ? '小孩可 親子 推車 嬰兒' : ''
-        ].join(' ').toLowerCase();
         return (
           shop.name.toLowerCase().includes(q) ||
           shop.station.toLowerCase().includes(q) ||
           shop.area.toLowerCase().includes(q) ||
           shop.roastTag.toLowerCase().includes(q) ||
-          shop.notes.toLowerCase().includes(q) ||
-          pkText.includes(q)
+          shop.notes.toLowerCase().includes(q)
         );
       });
     }
@@ -2424,9 +2547,9 @@
             <div class="flex flex-wrap items-center gap-1.5 mb-2">
               <span class="px-2 py-0.5 rounded-md bg-[#F6EFE6] text-[#8C4A22] text-[11px] font-semibold">${shop.lattePrice}</span>
               <span class="px-2 py-0.5 rounded-md bg-[#EFE6DA] text-[#5C4538] text-[11px] font-medium">${shop.roastTag}</span>
+              ${getShopFriendlyBadgesHtml(shop)}
             </div>
             <p class="text-xs text-[#6E5648] leading-relaxed mb-2.5">${shop.notes}</p>
-            ${petKidHtml(shop)}
 
             <div class="text-[11px] text-[#7D6658] space-y-1 mb-3 pt-2 border-t border-[#F3ECE2]">
               <div>📍 ${shop.address}</div>
@@ -2564,7 +2687,7 @@
       renderLineFilters();
       renderRoastFilters();
       renderRatingFilters();
-      renderPetKidFilters();
+      renderFriendlyFilters();
       renderShopList(filtered);
       renderRankingView();
       const mode = fitModeOverride || (fitFiltered ? 'all' : 'none');
@@ -2644,7 +2767,7 @@
       selectedLine = 'ALL';
       selectedRoast = 'ALL';
       selectedRating = 'ALL';
-      selectedPetKid = 'ALL';
+      selectedFriendly = 'ALL';
       searchQuery = '';
       searchInputEl.value = '';
       clearSearchBtn.classList.add('hidden');
