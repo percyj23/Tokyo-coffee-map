@@ -87,7 +87,7 @@
         於是「每天認真地喝咖啡」成了我生活的一部分。
       </p>
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EFE6DA] text-[#5C4538] text-sm mb-9">
-        <span id="landing-stats">76 間咖啡店 · 48 座車站</span>
+        <span id="landing-stats">77 間咖啡店 · 48 座車站</span>
       </div>
       <button id="btn-enter-map" type="button"
               class="px-8 py-3.5 rounded-2xl bg-[#C87D4B] hover:bg-[#B56B3A] active:scale-[0.98] text-white text-base sm:text-lg tracking-wider shadow-lg hover:shadow-xl transition cursor-pointer">
@@ -122,7 +122,7 @@
             東京電車咖啡地圖
           </h1>
           <div class="flex items-center gap-2 text-xs text-[#E3D5C5]">
-            <span id="header-stats">76 間咖啡店 · 48 座車站</span>
+            <span id="header-stats">77 間咖啡店 · 48 座車站</span>
           </div>
         </div>
       </button>
@@ -386,6 +386,26 @@
     };
 
     const INITIAL_SHOPS = [
+      {
+        id: 'peace-coffee-roasters-shinkawa',
+        date: '2026.12.20',
+        name: 'Peace Coffee Roasters 新川店',
+        area: '新川 / 茅場町 · 中央區',
+        station: '茅場町駅',
+        stationCoords: [35.680268, 139.779376],
+        shopCoords: [35.675857, 139.785357],
+        lines: [LINE_META.T, LINE_META.H],
+        walkText: '茅場町站徒步約 8–10 分',
+        address: '東京都中央区新川1-29-10 市村ビル1F',
+        hours: '平日 08:00–18:00 / 日祝 10:00–16:00（週六休）',
+        lattePrice: '熱拿鐵 (T) ¥580 + ¥60',
+        roastTag: '中焙 尼加拉瓜日曬 / 深焙配方拿鐵',
+        roastGroups: ['OTHER', 'DARK'],
+        notes: '茅場町巷弄內很有質感的人氣烘焙店，販售自家烘焙場「珈琲工房」的單品豆，拿鐵可免加價選深焙配方或中焙單品豆，CP 值很高！點了中焙尼加拉瓜日曬大杯，入口圓潤、不酸不苦，帶難以形容的舒服香氣，外帶回家放涼了也沒有苦味、依然非常順口。',
+        threadsUrl: 'https://www.threads.com/share/EHGx8R8Vg',
+        mapUrl: '',
+        region: 'tokyo'
+      },
       {
         id: 'nomad-coffee-tokyo',
         date: '2026.12.19',
@@ -1890,7 +1910,7 @@
       }
     ];
 
-    const STORAGE_KEY = 'threads_tokyo_coffee_map_v50';
+    const STORAGE_KEY = 'threads_tokyo_coffee_map_v52';
     const REVIEWS_STORAGE_KEY = 'threads_tokyo_coffee_reviews_v1';
     // 若要讓所有訪客共享評分與留言，填入 Supabase 專案 URL 與 Anon Key 即可自動同步
     const SUPABASE_URL = '';
