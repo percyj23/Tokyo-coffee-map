@@ -87,7 +87,7 @@
         於是「每天認真地喝咖啡」成了我生活的一部分。
       </p>
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EFE6DA] text-[#5C4538] text-sm mb-9">
-        <span id="landing-stats">78 間咖啡店 · 49 座車站</span>
+        <span id="landing-stats">79 間咖啡店 · 50 座車站</span>
       </div>
       <button id="btn-enter-map" type="button"
               class="px-8 py-3.5 rounded-2xl bg-[#C87D4B] hover:bg-[#B56B3A] active:scale-[0.98] text-white text-base sm:text-lg tracking-wider shadow-lg hover:shadow-xl transition cursor-pointer">
@@ -122,7 +122,7 @@
             東京電車咖啡地圖
           </h1>
           <div class="flex items-center gap-2 text-xs text-[#E3D5C5]">
-            <span id="header-stats">78 間咖啡店 · 49 座車站</span>
+            <span id="header-stats">79 間咖啡店 · 50 座車站</span>
           </div>
         </div>
       </button>
@@ -385,10 +385,34 @@
       TJ:  { code: 'TJ',  label: '東武東上線', color: '#004098' },
       KW:  { code: 'KW',  label: '川越線',       color: '#808080' },
       TS:  { code: 'TS',  label: '東武晴空塔線', color: '#0F6EBC' },
-      KO:  { code: 'KO',  label: '京成押上線',   color: '#005AAA' }
+      KO:  { code: 'KO',  label: '京成押上線',   color: '#005AAA' },
+      JO:  { code: 'JO',  label: '橫須賀線',     color: '#006AB8' },
+      EN:  { code: 'EN',  label: '江之電',       color: '#1E7A4C' }
     };
 
     const INITIAL_SHOPS = [
+      {
+        id: '27-coffee-roasters-kamakura',
+        date: '2026.12.22',
+        name: '27 COFFEE ROASTERS KAMAKURA -Cafe & Beans',
+        area: '鎌倉小町通 · 神奈川縣鎌倉市',
+        station: '鎌倉駅',
+        stationCoords: [35.319072, 139.550436],
+        shopCoords: [35.320004, 139.551198],
+        lines: [LINE_META.JO, LINE_META.EN],
+        walkText: '鎌倉站徒步約 2 分（小町通巷弄）',
+        address: '神奈川県鎌倉市小町1-6-8 RIASCOビル 101',
+        hours: '平日 08:30–18:00 / 土日祝 08:00–18:00',
+        lattePrice: '熱拿鐵 ¥792',
+        roastTag: '淺焙 宏都拉斯 SOE / 中深焙混合豆（免加價可選）',
+        roastGroups: ['LIGHT', 'DARK'],
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '實測可以帶小孩', PETS: '僅限戶外／露台（部落格確認）' },
+        notes: '鎌倉小町通巷弄內的精品咖啡店，源自湘南辻堂老牌烘焙坊，販售多種宏都拉斯產區咖啡豆。拿鐵可免加價選中深焙混合豆或淺焙 SOE；選了宏都拉斯淺焙，入口果香明顯卻沒有果酸感，喝起來帶鮮奶茶口感、順口好喝！（今天天氣超好還看到白頭富士山🗻）',
+        threadsUrl: 'https://www.threads.com/share/FfvRbMJpK',
+        mapUrl: '',
+        region: 'kanagawa'
+      },
       {
         id: 'lucent-coffee-tawaramachi',
         date: '2026.12.21',
@@ -2070,7 +2094,7 @@
       }
     ];
 
-    const STORAGE_KEY = 'threads_tokyo_coffee_map_v60';
+    const STORAGE_KEY = 'threads_tokyo_coffee_map_v61';
     const REVIEWS_STORAGE_KEY = 'threads_tokyo_coffee_reviews_v1';
     // 若要讓所有訪客共享評分與留言，填入 Supabase 專案 URL 與 Anon Key 即可自動同步
     const SUPABASE_URL = '';
