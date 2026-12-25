@@ -87,7 +87,7 @@
         於是「每天認真地喝咖啡」成了我生活的一部分。
       </p>
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EFE6DA] text-[#5C4538] text-sm mb-9">
-        <span id="landing-stats">79 間咖啡店 · 50 座車站</span>
+        <span id="landing-stats">80 間咖啡店 · 51 座車站</span>
       </div>
       <button id="btn-enter-map" type="button"
               class="px-8 py-3.5 rounded-2xl bg-[#C87D4B] hover:bg-[#B56B3A] active:scale-[0.98] text-white text-base sm:text-lg tracking-wider shadow-lg hover:shadow-xl transition cursor-pointer">
@@ -122,7 +122,7 @@
             東京電車咖啡地圖
           </h1>
           <div class="flex items-center gap-2 text-xs text-[#E3D5C5]">
-            <span id="header-stats">79 間咖啡店 · 50 座車站</span>
+            <span id="header-stats">80 間咖啡店 · 51 座車站</span>
           </div>
         </div>
       </button>
@@ -391,6 +391,28 @@
     };
 
     const INITIAL_SHOPS = [
+      {
+        id: 'room-coffee-tokyo',
+        date: '2026.12.25',
+        name: 'Room Coffee Tokyo',
+        area: '四谷三丁目 / 四谷三栄町 · 新宿區',
+        station: '四谷三丁目駅',
+        stationCoords: [35.687944, 139.720083],
+        shopCoords: [35.68885, 139.72415],
+        lines: [LINE_META.M],
+        walkText: '四谷三丁目站徒步約 5 分',
+        address: '東京都新宿区四谷三栄町10-1 三栄杉本ビル 1階',
+        hours: '08:00–17:00（不定休）',
+        lattePrice: '熱拿鐵 ¥800',
+        roastTag: '淺焙～中淺焙 SOE（6款豆可選）· Brazil São Paulo 巧克力堅果',
+        roastGroups: ['LIGHT'],
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '實測可以帶小孩', PETS: 'dog lunch寫可以帶狗，但目前沒有實測記錄' },
+        notes: '2026 年 8 月開幕，老闆為 2025 年 World Syphonist Championship 冠軍！主打淺焙 SOE，拿鐵有 6 種淺焙至中淺焙豆子可選且統一價 ¥800。點了 Brazil São Paulo，入口帶巧克力與堅果香，無焦苦也沒有果酸，環境有質感又舒適，順口好喝！',
+        threadsUrl: 'https://www.threads.com/share/EPQd-6Vzs',
+        mapUrl: '',
+        region: 'tokyo'
+      },
       {
         id: '27-coffee-roasters-kamakura',
         date: '2026.12.22',
@@ -2094,7 +2116,7 @@
       }
     ];
 
-    const STORAGE_KEY = 'threads_tokyo_coffee_map_v61';
+    const STORAGE_KEY = 'threads_tokyo_coffee_map_v65';
     const REVIEWS_STORAGE_KEY = 'threads_tokyo_coffee_reviews_v1';
     // 若要讓所有訪客共享評分與留言，填入 Supabase 專案 URL 與 Anon Key 即可自動同步
     const SUPABASE_URL = '';
@@ -2225,11 +2247,13 @@
     }
 
     const FRIENDLY_META = {
-      ALL:     { code: 'ALL',     label: '全部',         icon: '🏠', color: '#2C1E16' },
-      BOTH:    { code: 'BOTH',    label: '小孩/寵物友善', icon: '👶🐶', color: '#C87D4B' },
-      KIDS:    { code: 'KIDS',    label: '可帶小孩',     icon: '👶', color: '#5A7D6C' },
-      PETS:    { code: 'PETS',    label: '寵物友善',     icon: '🐶', color: '#8C6239' },
-      UNKNOWN: { code: 'UNKNOWN', label: '尚無法確認',   icon: '❓', color: '#7D6658' }
+      ALL:          { code: 'ALL',          label: '全部',           icon: '🏠',   color: '#2C1E16' },
+      BOTH:         { code: 'BOTH',         label: '小孩/寵物友善',  icon: '👶🐶', color: '#C87D4B' },
+      KIDS:         { code: 'KIDS',         label: '可帶小孩',       icon: '👶',   color: '#5A7D6C' },
+      PETS:         { code: 'PETS',         label: '寵物友善',       icon: '🐶',   color: '#8C6239' },
+      UNKNOWN_KIDS: { code: 'UNKNOWN_KIDS', label: '無法確認小孩',   icon: '👶',   color: '#7D6658' },
+      UNKNOWN_PETS: { code: 'UNKNOWN_PETS', label: '無法確認寵物',   icon: '🐶',   color: '#7D6658' },
+      UNKNOWN_BOTH: { code: 'UNKNOWN_BOTH', label: '均無法確認',     icon: '❓',   color: '#6E5648' }
     };
 
     function getShopFriendlyTags(shop) {
@@ -2239,39 +2263,47 @@
     function matchesFriendlyFilter(shop, key) {
       const tags = getShopFriendlyTags(shop);
       const hasKids = tags.includes('KIDS');
+      const hasNoKids = tags.includes('NO_KIDS');
       const hasPets = tags.includes('PETS');
-      const hasAnyKnown = tags.some(t => ['KIDS', 'PETS', 'NO_KIDS', 'NO_PETS'].includes(t));
+      const hasNoPets = tags.includes('NO_PETS');
+      const kidsKnown = hasKids || hasNoKids;
+      const petsKnown = hasPets || hasNoPets;
       if (key === 'ALL') return true;
       if (key === 'BOTH') return hasKids && hasPets;
       if (key === 'KIDS') return hasKids;
       if (key === 'PETS') return hasPets;
-      if (key === 'UNKNOWN') return !hasAnyKnown;
+      if (key === 'UNKNOWN_KIDS') return !kidsKnown;
+      if (key === 'UNKNOWN_PETS') return !petsKnown;
+      if (key === 'UNKNOWN_BOTH') return !kidsKnown && !petsKnown;
       return true;
     }
 
     function getShopFriendlyBadgesHtml(shop) {
       const tags = getShopFriendlyTags(shop);
       const notes = shop.friendlyNotes || {};
-      const hasAnyKnown = tags.some(t => ['KIDS', 'PETS', 'NO_KIDS', 'NO_PETS'].includes(t));
-      if (!hasAnyKnown) {
-        return '<span class="px-2 py-0.5 rounded-md bg-[#F3ECE2] text-[#7D6658] text-[11px] font-medium">❓ 接待資訊尚無法確認</span>';
+      const kidsKnown = tags.includes('KIDS') || tags.includes('NO_KIDS');
+      const petsKnown = tags.includes('PETS') || tags.includes('NO_PETS');
+      if (!kidsKnown && !petsKnown) {
+        return '<span class="px-2 py-0.5 rounded-md bg-[#F3ECE2] text-[#7D6658] text-[11px] font-medium">❓ 接待資訊均無法確認</span>';
       }
       const parts = [];
       if (tags.includes('KIDS')) {
         const s = notes.KIDS ? `（${notes.KIDS}）` : '';
         parts.push(`<span class="px-2 py-0.5 rounded-md bg-[#E8F1EC] text-[#3E5F4E] text-[11px] font-medium">👶 可帶小孩${s}</span>`);
-      }
-      if (tags.includes('NO_KIDS')) {
+      } else if (tags.includes('NO_KIDS')) {
         const s = notes.NO_KIDS ? `（${notes.NO_KIDS}）` : '';
         parts.push(`<span class="px-2 py-0.5 rounded-md bg-[#FBEAE8] text-[#9A3A31] text-[11px] font-medium">🚫 不適合小孩${s}</span>`);
+      } else {
+        parts.push('<span class="px-2 py-0.5 rounded-md bg-[#F3ECE2] text-[#7D6658] text-[11px] font-medium">👶 無法確認小孩</span>');
       }
       if (tags.includes('PETS')) {
         const s = notes.PETS ? `（${notes.PETS}）` : '';
         parts.push(`<span class="px-2 py-0.5 rounded-md bg-[#F4ECE3] text-[#7A522C] text-[11px] font-medium">🐶 寵物友善${s}</span>`);
-      }
-      if (tags.includes('NO_PETS')) {
+      } else if (tags.includes('NO_PETS')) {
         const s = notes.NO_PETS ? `（${notes.NO_PETS}）` : '';
         parts.push(`<span class="px-2 py-0.5 rounded-md bg-[#FBEAE8] text-[#9A3A31] text-[11px] font-medium">🚫 不可帶寵物${s}</span>`);
+      } else {
+        parts.push('<span class="px-2 py-0.5 rounded-md bg-[#F3ECE2] text-[#7D6658] text-[11px] font-medium">🐶 無法確認寵物</span>');
       }
       return parts.join('');
     }
