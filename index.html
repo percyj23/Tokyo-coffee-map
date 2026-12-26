@@ -87,7 +87,7 @@
         於是「每天認真地喝咖啡」成了我生活的一部分。
       </p>
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EFE6DA] text-[#5C4538] text-sm mb-9">
-        <span id="landing-stats">80 間咖啡店 · 51 座車站</span>
+        <span id="landing-stats">81 間咖啡店 · 52 座車站</span>
       </div>
       <button id="btn-enter-map" type="button"
               class="px-8 py-3.5 rounded-2xl bg-[#C87D4B] hover:bg-[#B56B3A] active:scale-[0.98] text-white text-base sm:text-lg tracking-wider shadow-lg hover:shadow-xl transition cursor-pointer">
@@ -122,7 +122,7 @@
             東京電車咖啡地圖
           </h1>
           <div class="flex items-center gap-2 text-xs text-[#E3D5C5]">
-            <span id="header-stats">80 間咖啡店 · 51 座車站</span>
+            <span id="header-stats">81 間咖啡店 · 52 座車站</span>
           </div>
         </div>
       </button>
@@ -391,6 +391,28 @@
     };
 
     const INITIAL_SHOPS = [
+      {
+        id: 'bread-espresso-yuigahama',
+        date: '2026.12.26',
+        name: 'Bread, Espresso & パンとエスプレッソと 由比ガ浜商店',
+        area: '由比濱 / 和田塚 · 神奈川縣鎌倉市',
+        station: '和田塚駅',
+        stationCoords: [35.313705, 139.545684],
+        shopCoords: [35.315013, 139.54596],
+        lines: [LINE_META.EN],
+        walkText: '和田塚站徒步約 3 分 / 鎌倉站約 10 分',
+        address: '神奈川県鎌倉市由比ガ浜1-10-5',
+        hours: '08:00–18:00（L.O. 17:30，不定休）',
+        lattePrice: '熱拿鐵（點餐 +¥650）',
+        roastTag: '自家中深焙混合豆 · 傳統堅果巧克力風味',
+        roastGroups: ['DARK'],
+        friendlyTags: ['KIDS', 'PETS'],
+        friendlyNotes: { KIDS: '實測可以帶小孩', PETS: '僅限戶外／露台（wanico 及部落格確認）' },
+        notes: '以奶油吐司「ムー（Mou）」與自家烘焙咖啡聞名的名店鎌倉分店，由百年木造老屋改造，連當年商店賣香菸的窗口都完整保留！店內有許多繪本與鎌倉電車故事，環境舒適有年代感。熱拿鐵採自家中深焙混合豆，入口是傳統堅果巧克力風味、無焦苦感且口感滑順，搭配吐司超適合。',
+        threadsUrl: 'https://www.threads.com/share/FaXl-BHfD',
+        mapUrl: '',
+        region: 'kanagawa'
+      },
       {
         id: 'room-coffee-tokyo',
         date: '2026.12.25',
@@ -2116,7 +2138,7 @@
       }
     ];
 
-    const STORAGE_KEY = 'threads_tokyo_coffee_map_v65';
+    const STORAGE_KEY = 'threads_tokyo_coffee_map_v66';
     const REVIEWS_STORAGE_KEY = 'threads_tokyo_coffee_reviews_v1';
     // 若要讓所有訪客共享評分與留言，填入 Supabase 專案 URL 與 Anon Key 即可自動同步
     const SUPABASE_URL = '';
