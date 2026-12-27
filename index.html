@@ -87,7 +87,7 @@
         於是「每天認真地喝咖啡」成了我生活的一部分。
       </p>
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EFE6DA] text-[#5C4538] text-sm mb-9">
-        <span id="landing-stats">81 間咖啡店 · 52 座車站</span>
+        <span id="landing-stats">82 間咖啡店 · 53 座車站</span>
       </div>
       <button id="btn-enter-map" type="button"
               class="px-8 py-3.5 rounded-2xl bg-[#C87D4B] hover:bg-[#B56B3A] active:scale-[0.98] text-white text-base sm:text-lg tracking-wider shadow-lg hover:shadow-xl transition cursor-pointer">
@@ -122,7 +122,7 @@
             東京電車咖啡地圖
           </h1>
           <div class="flex items-center gap-2 text-xs text-[#E3D5C5]">
-            <span id="header-stats">81 間咖啡店 · 52 座車站</span>
+            <span id="header-stats">82 間咖啡店 · 53 座車站</span>
           </div>
         </div>
       </button>
@@ -391,6 +391,32 @@
     };
 
     const INITIAL_SHOPS = [
+      {
+        id: 'x-coffee-ginza',
+        date: '2026.12.27',
+        name: 'X coffee GINZA',
+        area: '銀座 / 銀座一丁目 · 中央區',
+        station: '銀座一丁目駅',
+        stationCoords: [35.674405, 139.766972],
+        stations: [
+          { name: '銀座一丁目駅', coords: [35.674405, 139.766972], lines: ['Y'] },
+          { name: '東銀座駅', coords: [35.669434, 139.767314], lines: ['H', 'A'] }
+        ],
+        shopCoords: [35.672733, 139.769207],
+        lines: [LINE_META.Y, LINE_META.H, LINE_META.A],
+        walkText: '銀座一丁目站 11 出口徒步約 1 分 / 東銀座站 A8 出口徒步約 4 分',
+        address: '東京都中央区銀座2-11-1 銀座ランドビル1F',
+        hours: '08:00–18:00（官網資訊；部分平台標示假日 19:00 關店）',
+        lattePrice: '熱拿鐵 ¥1,400',
+        roastTag: '淺焙 · FINCA MILAN NITRO MELON 濃郁哈密瓜牛奶感',
+        roastGroups: ['LIGHT'],
+        friendlyTags: ['KIDS'],
+        friendlyNotes: { KIDS: '實測可以帶小孩' },
+        notes: '由 KIELO COFFEE 同一團隊設立，主打頂級、創新與特殊處理的淺焙豆，X 代表 Extraordinary（規格外）。拿鐵有多款豆子可選，價格雖高但品質確實對得起價值；店內座位不多且人氣很高，有時需排隊。熱拿鐵選用淺焙 FINCA MILAN NITRO MELON，入口有濃郁的哈密瓜甜香、不會酸，也不被牛奶蓋過，宛如有質感的哈密瓜牛奶般順口好喝。',
+        threadsUrl: 'https://www.threads.com/share/De3IoCgpd',
+        mapUrl: '',
+        region: 'tokyo'
+      },
       {
         id: 'bread-espresso-yuigahama',
         date: '2026.12.26',
@@ -2138,7 +2164,7 @@
       }
     ];
 
-    const STORAGE_KEY = 'threads_tokyo_coffee_map_v66';
+    const STORAGE_KEY = 'threads_tokyo_coffee_map_v67';
     const REVIEWS_STORAGE_KEY = 'threads_tokyo_coffee_reviews_v1';
     // 若要讓所有訪客共享評分與留言，填入 Supabase 專案 URL 與 Anon Key 即可自動同步
     const SUPABASE_URL = 'https://qgivufwpfjdbujzpujmb.supabase.co';
