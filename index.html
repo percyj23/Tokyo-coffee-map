@@ -2780,7 +2780,14 @@
 
     searchInputEl.addEventListener('input', (e) => {
       searchQuery = e.target.value;
-      clearSearchBtn.classList.toggle('hidden', !searchQuery.trim());
+      const hasQuery = Boolean(searchQuery.trim());
+      clearSearchBtn.classList.toggle('hidden', !hasQuery);
+      if (hasQuery && (selectedLine !== 'ALL' || selectedRoast !== 'ALL' || selectedRating !== 'ALL' || selectedFriendly !== 'ALL')) {
+        selectedLine = 'ALL';
+        selectedRoast = 'ALL';
+        selectedRating = 'ALL';
+        selectedFriendly = 'ALL';
+      }
       renderAll(false);
     });
 
