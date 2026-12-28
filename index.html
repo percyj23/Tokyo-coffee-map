@@ -87,7 +87,7 @@
         於是「每天認真地喝咖啡」成了我生活的一部分。
       </p>
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EFE6DA] text-[#5C4538] text-sm mb-9">
-        <span id="landing-stats">82 間咖啡店 · 53 座車站</span>
+        <span id="landing-stats">83 間咖啡店 · 53 座車站</span>
       </div>
       <button id="btn-enter-map" type="button"
               class="px-8 py-3.5 rounded-2xl bg-[#C87D4B] hover:bg-[#B56B3A] active:scale-[0.98] text-white text-base sm:text-lg tracking-wider shadow-lg hover:shadow-xl transition cursor-pointer">
@@ -122,7 +122,7 @@
             東京電車咖啡地圖
           </h1>
           <div class="flex items-center gap-2 text-xs text-[#E3D5C5]">
-            <span id="header-stats">82 間咖啡店 · 53 座車站</span>
+            <span id="header-stats">83 間咖啡店 · 53 座車站</span>
           </div>
         </div>
       </button>
@@ -391,6 +391,28 @@
     };
 
     const INITIAL_SHOPS = [
+      {
+        id: 'butter-coffee-stand-nakano',
+        date: '2026.12.28',
+        name: 'Butter Coffee Stand',
+        area: '中野 / 新井 · 中野區',
+        station: '中野駅',
+        stationCoords: [35.705816, 139.66594],
+        shopCoords: [35.71009, 139.66466],
+        lines: [LINE_META.T, LINE_META.JB],
+        walkText: '北口徒步約 5–8 分',
+        address: '東京都中野区新井2-1-1',
+        hours: '08:00–19:00（不定休）',
+        lattePrice: '黑芝麻拿鐵 ¥850',
+        roastTag: '深焙 · 黑芝麻濃郁、甜度剛好不蓋咖啡香',
+        roastGroups: ['DARK'],
+        friendlyTags: ['PETS'],
+        friendlyNotes: { PETS: '寵物友善（dognavi 及 Lemon8 確認；席位建議事先確認）' },
+        notes: '純白簡約的裝潢，座位不多，除了美式與義式咖啡外，還有櫻花、南瓜、芝麻等季節限定風味拿鐵。黑芝麻拿鐵使用深焙豆子，入口芝麻味很濃郁但不會死甜，甜度剛好且咖啡香氣不被蓋過，非常順口好喝。',
+        threadsUrl: 'https://www.threads.com/share/DlMUw08Jl',
+        mapUrl: '',
+        region: 'tokyo'
+      },
       {
         id: 'x-coffee-ginza',
         date: '2026.12.27',
@@ -2164,7 +2186,7 @@
       }
     ];
 
-    const STORAGE_KEY = 'threads_tokyo_coffee_map_v67';
+    const STORAGE_KEY = 'threads_tokyo_coffee_map_v68';
     const REVIEWS_STORAGE_KEY = 'threads_tokyo_coffee_reviews_v1';
     // 若要讓所有訪客共享評分與留言，填入 Supabase 專案 URL 與 Anon Key 即可自動同步
     const SUPABASE_URL = 'https://qgivufwpfjdbujzpujmb.supabase.co';
