@@ -87,7 +87,7 @@
         於是「每天認真地喝咖啡」成了我生活的一部分。
       </p>
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EFE6DA] text-[#5C4538] text-sm mb-9">
-        <span id="landing-stats">83 間咖啡店 · 53 座車站</span>
+        <span id="landing-stats">84 間咖啡店 · 53 座車站</span>
       </div>
       <button id="btn-enter-map" type="button"
               class="px-8 py-3.5 rounded-2xl bg-[#C87D4B] hover:bg-[#B56B3A] active:scale-[0.98] text-white text-base sm:text-lg tracking-wider shadow-lg hover:shadow-xl transition cursor-pointer">
@@ -122,7 +122,7 @@
             東京電車咖啡地圖
           </h1>
           <div class="flex items-center gap-2 text-xs text-[#E3D5C5]">
-            <span id="header-stats">83 間咖啡店 · 53 座車站</span>
+            <span id="header-stats">84 間咖啡店 · 53 座車站</span>
           </div>
         </div>
       </button>
@@ -391,6 +391,32 @@
     };
 
     const INITIAL_SHOPS = [
+      {
+        id: 'unlimited-coffee-bar-oshiage',
+        date: '2026.12.29',
+        name: 'UNLIMITED COFFEE BAR',
+        area: '晴空塔 / 押上 · 墨田區',
+        station: '押上駅',
+        stationCoords: [35.710332, 139.813297],
+        stations: [
+          { name: '押上駅', coords: [35.710332, 139.813297], lines: ['Z', 'A', 'KO', 'TS'] },
+          { name: 'とうきょうスカイツリー駅', coords: [35.7099, 139.8094], lines: ['TS'] }
+        ],
+        shopCoords: [35.709098, 139.808759],
+        lines: [LINE_META.Z, LINE_META.A, LINE_META.TS, LINE_META.KO],
+        walkText: '東京晴空塔站徒步約 1 分 / 押上站徒步約 8 分',
+        address: '東京都墨田区業平1-18-2 1F',
+        hours: '火〜金 12:00–17:00（英文頁面 17:30）/ 土 10:30–19:30 / 日祝 10:30–18:30（週一休，逢假日營業）',
+        lattePrice: '熱拿鐵（10oz）¥950',
+        roastTag: '淺焙 / 中淺焙 · 2027 HOLIDAY BLEND 水果香甜有層次',
+        roastGroups: ['LIGHT'],
+        friendlyTags: ['KIDS'],
+        friendlyNotes: { KIDS: '實測可以帶小孩' },
+        notes: '老闆曾擔任世界咖啡師大賽（WBC）評審，店內有吧台與 3 張四人桌，最特別的是咖啡師會在桌邊拉花！拿鐵有兩種豆子可選，也有特別的調酒咖啡。熱拿鐵選用 2027 年 HOLIDAY BLEND（中淺至淺焙），入口有明顯水果香甜且不過酸，咖啡味也不會被牛奶蓋掉，非常有層次感。',
+        threadsUrl: 'https://www.threads.com/share/GtZGHVK9R',
+        mapUrl: '',
+        region: 'tokyo'
+      },
       {
         id: 'butter-coffee-stand-nakano',
         date: '2026.12.28',
@@ -2186,7 +2212,7 @@
       }
     ];
 
-    const STORAGE_KEY = 'threads_tokyo_coffee_map_v68';
+    const STORAGE_KEY = 'threads_tokyo_coffee_map_v69';
     const REVIEWS_STORAGE_KEY = 'threads_tokyo_coffee_reviews_v1';
     // 若要讓所有訪客共享評分與留言，填入 Supabase 專案 URL 與 Anon Key 即可自動同步
     const SUPABASE_URL = 'https://qgivufwpfjdbujzpujmb.supabase.co';
