@@ -87,7 +87,7 @@
         於是「每天認真地喝咖啡」成了我生活的一部分。
       </p>
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EFE6DA] text-[#5C4538] text-sm mb-9">
-        <span id="landing-stats">84 間咖啡店 · 53 座車站</span>
+        <span id="landing-stats">85 間咖啡店 · 54 座車站</span>
       </div>
       <button id="btn-enter-map" type="button"
               class="px-8 py-3.5 rounded-2xl bg-[#C87D4B] hover:bg-[#B56B3A] active:scale-[0.98] text-white text-base sm:text-lg tracking-wider shadow-lg hover:shadow-xl transition cursor-pointer">
@@ -122,7 +122,7 @@
             東京電車咖啡地圖
           </h1>
           <div class="flex items-center gap-2 text-xs text-[#E3D5C5]">
-            <span id="header-stats">84 間咖啡店 · 53 座車站</span>
+            <span id="header-stats">85 間咖啡店 · 54 座車站</span>
           </div>
         </div>
       </button>
@@ -391,6 +391,28 @@
     };
 
     const INITIAL_SHOPS = [
+      {
+        id: 'berth-coffee-yaesu',
+        date: '2026.12.30',
+        name: 'BERTH COFFEE 八重洲',
+        area: '東京站 / 八重洲 · 中央區',
+        station: '東京駅',
+        stationCoords: [35.681041, 139.767106],
+        shopCoords: [35.680475, 139.770346],
+        lines: [LINE_META.M, LINE_META.JO],
+        walkText: '東京站八重洲口對面（地下街直通 TOFROM YAESU）',
+        address: '東京都中央区八重洲1-9-1 TOFROM YAESU THE FRONT 1F',
+        hours: '08:00–20:00（無休）',
+        lattePrice: '熱拿鐵（R）¥700 /（L）¥830',
+        roastTag: '中焙 · 巧克力微甜、無焦苦感',
+        roastGroups: ['OTHER'],
+        friendlyTags: ['KIDS'],
+        friendlyNotes: { KIDS: '實測可以帶小孩' },
+        notes: '2026 年 11 月 1 日開幕的新分店，就在東京站八重洲口對面，早上 8 點就營業。主打自家烘焙 Tap 式快速出杯，也有一般義式咖啡品項，上班或旅遊經過很方便外帶。熱拿鐵使用中焙豆，入口有巧克力風味、微甜且無焦苦味，口感滑順，但一般杯（R）容量偏小，想喝大杯可選 L（¥830）。',
+        threadsUrl: 'https://www.threads.com/share/E7NV_0oYU',
+        mapUrl: '',
+        region: 'tokyo'
+      },
       {
         id: 'unlimited-coffee-bar-oshiage',
         date: '2026.12.29',
@@ -2212,7 +2234,7 @@
       }
     ];
 
-    const STORAGE_KEY = 'threads_tokyo_coffee_map_v69';
+    const STORAGE_KEY = 'threads_tokyo_coffee_map_v70';
     const REVIEWS_STORAGE_KEY = 'threads_tokyo_coffee_reviews_v1';
     // 若要讓所有訪客共享評分與留言，填入 Supabase 專案 URL 與 Anon Key 即可自動同步
     const SUPABASE_URL = 'https://qgivufwpfjdbujzpujmb.supabase.co';
