@@ -87,7 +87,7 @@
         於是「每天認真地喝咖啡」成了我生活的一部分。
       </p>
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EFE6DA] text-[#5C4538] text-sm mb-9">
-        <span id="landing-stats">85 間咖啡店 · 54 座車站</span>
+        <span id="landing-stats">86 間咖啡店 · 55 座車站</span>
       </div>
       <button id="btn-enter-map" type="button"
               class="px-8 py-3.5 rounded-2xl bg-[#C87D4B] hover:bg-[#B56B3A] active:scale-[0.98] text-white text-base sm:text-lg tracking-wider shadow-lg hover:shadow-xl transition cursor-pointer">
@@ -122,7 +122,7 @@
             東京電車咖啡地圖
           </h1>
           <div class="flex items-center gap-2 text-xs text-[#E3D5C5]">
-            <span id="header-stats">85 間咖啡店 · 54 座車站</span>
+            <span id="header-stats">86 間咖啡店 · 55 座車站</span>
           </div>
         </div>
       </button>
@@ -387,10 +387,37 @@
       TS:  { code: 'TS',  label: '東武晴空塔線', color: '#0F6EBC' },
       KO:  { code: 'KO',  label: '京成押上線',   color: '#005AAA' },
       JO:  { code: 'JO',  label: '橫須賀線',     color: '#006AB8' },
-      EN:  { code: 'EN',  label: '江之電',       color: '#1E7A4C' }
+      EN:  { code: 'EN',  label: '江之電',       color: '#1E7A4C' },
+      JY:  { code: 'JY',  label: '山手線',       color: '#9ACD32' }
     };
 
     const INITIAL_SHOPS = [
+      {
+        id: 'sow-coffee-roasters-takanawa',
+        date: '2026.12.31',
+        name: 'SOW COFFEE ROASTERS',
+        area: '高輪 / 泉岳寺 · 港區',
+        station: '高輪ゲートウェイ駅',
+        stationCoords: [35.635407, 139.740662],
+        stations: [
+          { name: '高輪ゲートウェイ駅', coords: [35.635407, 139.740662], lines: ['JY'] },
+          { name: '泉岳寺駅', coords: [35.638664, 139.739946], lines: ['A'] }
+        ],
+        shopCoords: [35.634266, 139.739026],
+        lines: [LINE_META.JY, LINE_META.A],
+        walkText: '高輪 Gateway 站徒步約 2 分（NEWoMan 高輪 South 4F）/ 泉岳寺站約 5 分',
+        address: '東京都港区高輪2-21-2 ニュウマン高輪 South 4F',
+        hours: '10:00–21:00（僅收無現金支付）',
+        lattePrice: '冰拿鐵（深焙豆）¥750 + ¥60',
+        roastTag: '深焙 · 傳統黑巧克力風味、無焦苦感',
+        roastGroups: ['DARK'],
+        friendlyTags: ['KIDS'],
+        friendlyNotes: { KIDS: '實測可以帶小孩' },
+        notes: '位在 NEWoMan 高輪 South 4F，裝潢新潮且店外還有一整區座位可用，店內烘豆機運作時能聞到咖啡香。拿鐵有兩種豆子可選，也有季節限定品項；逛街逛累很適合來休息，但單價偏高。冰拿鐵加價選深焙豆，是傳統黑巧克力風味、沒有焦苦味，加冰塊後咖啡味也不會被蓋掉，外帶杯也蠻有質感。',
+        threadsUrl: 'https://www.threads.com/share/EMbAL9P7l',
+        mapUrl: '',
+        region: 'tokyo'
+      },
       {
         id: 'berth-coffee-yaesu',
         date: '2026.12.30',
@@ -2234,7 +2261,7 @@
       }
     ];
 
-    const STORAGE_KEY = 'threads_tokyo_coffee_map_v70';
+    const STORAGE_KEY = 'threads_tokyo_coffee_map_v71';
     const REVIEWS_STORAGE_KEY = 'threads_tokyo_coffee_reviews_v1';
     // 若要讓所有訪客共享評分與留言，填入 Supabase 專案 URL 與 Anon Key 即可自動同步
     const SUPABASE_URL = 'https://qgivufwpfjdbujzpujmb.supabase.co';
